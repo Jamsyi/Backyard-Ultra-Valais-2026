@@ -1385,6 +1385,128 @@ body:not(.has-header) .hamburger-button .hamburger-line {
   margin-bottom: 80px;
 }
 
+/* Parcours map (full-width) */
+.parcours-map-section {
+  padding: 0;
+  background: #111;
+  color: #fff;
+}
+
+.parcours-map-bleed {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  position: relative;
+}
+
+.parcours-map {
+  width: 100%;
+  height: 80vh;
+  background: #1a1a1a;
+  position: relative;
+}
+
+.parcours-download-overlay {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+}
+
+.parcours-download-overlay .btn {
+  background: rgba(0, 0, 0, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #fff;
+  padding: 12px 20px;
+  border-radius: 6px;
+  font-weight: 600;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+}
+
+.parcours-download-overlay .btn:hover {
+  background: rgba(0, 0, 0, 0.9);
+  border-color: var(--primary-color);
+  color: var(--primary-color);
+}
+
+.custom-flag-icon {
+  background: none !important;
+  border: none !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.custom-parking-icon {
+  background: none !important;
+  border: none !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.parcours-map .leaflet-control-layers {
+  background: rgba(0, 0, 0, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 6px;
+  color: #fff;
+  backdrop-filter: blur(10px);
+}
+
+.parcours-map .leaflet-control-layers-toggle {
+  background-color: rgba(0, 0, 0, 0.8);
+  color: #fff;
+  border-radius: 6px;
+}
+
+.parcours-map .leaflet-control-layers label {
+  color: #fff;
+  font-weight: 500;
+}
+
+.gpx-hover-tooltip {
+  background: rgba(0, 0, 0, 0.9) !important;
+  border: 1px solid var(--primary-color) !important;
+  border-radius: 6px !important;
+  color: #fff !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  padding: 8px 12px !important;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3) !important;
+}
+
+.gpx-hover-tooltip::before {
+  border-top-color: var(--primary-color) !important;
+}
+
+.parcours-map-fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.92);
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  background: rgba(0, 0, 0, 0.18);
+  backdrop-filter: blur(2px);
+}
+
+.parcours-map.is-ready .parcours-map-fallback {
+  display: none;
+}
+
+.parcours-map .leaflet-control-attribution {
+  font-size: 12px;
+  background: rgba(0, 0, 0, 0.8);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
 /* Sponsors */
 .sponsors {
   background-color: var(--primary-color);

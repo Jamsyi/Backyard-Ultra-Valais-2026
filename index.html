@@ -1,9 +1,9 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <script>
       // Prevent navbar flash by setting class before render
-      document.documentElement.classList.add('has-header-page');
+      document.documentElement.classList.add("has-header-page");
     </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -29,14 +29,18 @@
     />
     <link rel="stylesheet" href="css/index_style.css" />
     <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+    <link
       rel="shortcut icon"
       href="../images/favicon.ico"
       type="image/x-icon"
     />
   </head>
   <body class="has-header">
-  </head>
-  <body>
     <nav class="navbar">
       <div class="container">
         <div class="logo">
@@ -193,7 +197,6 @@
           </div>
         </div>
       </div>
-      
     </section>
 
     <!-- Timer -->
@@ -221,15 +224,15 @@
         <div class="infos-grid">
           <div class="info-item">
             <i class="fa-solid fa-map-marker-alt fa-3x"></i>
-            <p>Lieu : [à venir]</p>
+            <p>Terrain de foot d'Ardon</p>
           </div>
           <div class="info-item">
             <i class="fa-solid fa-calendar-alt fa-3x"></i>
-            <p>Date : 03 - 05 Avril 2026</p>
+            <p>03 - 05 Avril 2026</p>
           </div>
           <div class="info-item">
             <i class="fa-solid fa-clock fa-3x"></i>
-            <p>Heure : 12:00 AM</p>
+            <p>12:00 AM</p>
           </div>
         </div>
       </div>
@@ -259,41 +262,81 @@
 
         <!-- Toggle Tabs -->
         <div class="format-tabs" role="tablist" aria-label="Choix du format">
-          <button class="format-tab active" role="tab" aria-selected="true" aria-controls="format-infinity" id="tab-infinity">
+          <button
+            class="format-tab active"
+            role="tab"
+            aria-selected="true"
+            aria-controls="format-infinity"
+            id="tab-infinity"
+          >
             <span>INFINITY</span>
           </button>
-          <button class="format-tab" role="tab" aria-selected="false" aria-controls="format-explorer" id="tab-explorer">
+          <button
+            class="format-tab"
+            role="tab"
+            aria-selected="false"
+            aria-controls="format-explorer"
+            id="tab-explorer"
+          >
             <span>EXPLORER</span>
           </button>
         </div>
 
         <!-- Panels -->
         <div class="format-panels">
-          <div id="format-infinity" class="format-panel active variant-infinity" role="tabpanel" aria-labelledby="tab-infinity">
+          <div
+            id="format-infinity"
+            class="format-panel active variant-infinity"
+            role="tabpanel"
+            aria-labelledby="tab-infinity"
+          >
             <div class="format-layout">
               <div class="format-media">
                 <div class="format-photo-wrap">
-                  <img src="images/coureurs1.jpg" alt="Coureurs au départ" class="format-photo" />
-                  <img src="images/infinity.png" alt="" class="format-icon" aria-hidden="true" />
+                  <img
+                    src="images/coureurs1.jpg"
+                    alt="Coureurs au départ"
+                    class="format-photo"
+                  />
+                  <img
+                    src="images/infinity.png"
+                    alt=""
+                    class="format-icon"
+                    aria-hidden="true"
+                  />
                 </div>
               </div>
               <div class="format-content">
-                <h2 class="format-title">INFINITY <span class="format-by">by Baobab Energy</span></h2>
+                <h2 class="format-title">
+                  INFINITY <span class="format-by">by Baobab Energy</span>
+                </h2>
                 <p class="format-description">
-                  Format phare de l'événement, celui-ci se range parfaitement dans
-                  les codes du concept de la Backyard Ultra créé par Lazarus
-                  Lake.<br />
+                  Format phare de l'événement, celui-ci se range parfaitement
+                  dans les codes du concept de la Backyard Ultra créé par
+                  Lazarus Lake.<br />
                   Le but : compléter une boucle de 6,7 km chaque heure, en moins
-                  d'une heure, jusqu'à ce qu'il ne reste plus qu'un seul participant
-                  en lice.<br />
+                  d'une heure, jusqu'à ce qu'il ne reste plus qu'un seul
+                  participant en lice.<br />
                   Ainsi, tant qu'au moins deux coureurs sont toujours en course,
                   l'épreuve est infinie, sa fin totalement imprévisible.
                 </p>
                 <div class="format-metrics">
-                  <div class="metric"><span class="label">Départ</span><span class="value">3 Avril 12:00</span></div>
-                  <div class="metric"><span class="label">Limite</span><span class="value">Aucune</span></div>
-                  <div class="metric"><span class="label">Participants</span><span class="value">Max 50</span></div>
-                  <div class="metric"><span class="label">Prix (actuel)</span><span class="value">60 CHF</span></div>
+                  <div class="metric">
+                    <span class="label">Départ</span
+                    ><span class="value">3 Avril 12:00</span>
+                  </div>
+                  <div class="metric">
+                    <span class="label">Limite</span
+                    ><span class="value">Aucune</span>
+                  </div>
+                  <div class="metric">
+                    <span class="label">Participants</span
+                    ><span class="value">Max 50</span>
+                  </div>
+                  <div class="metric">
+                    <span class="label">Prix (actuel)</span
+                    ><span class="value">60 CHF</span>
+                  </div>
                 </div>
                 <div class="tariff-card">
                   <div class="tariff-title">Tarifs progressifs</div>
@@ -310,54 +353,86 @@
                     <div class="tariff-col">
                       <div class="tier-name">Standard</div>
                       <div class="tier-price">65 CHF</div>
-                       <div class="tier-dates">01.02 - 07.03</div>
+                      <div class="tier-dates">01.02 - 07.03</div>
                     </div>
                     <div class="tariff-col">
                       <div class="tier-name">Last Chance</div>
                       <div class="tier-price">70 CHF</div>
-                     <div class="tier-dates">08.03 - 02.04</div>
+                      <div class="tier-dates">08.03 - 02.04</div>
                     </div>
                   </div>
                 </div>
                 <div class="btn-container text-center">
-                  <a class="btn btn-light inscription-link" href="/inscriptions">S'inscrire au format INFINITY</a>
+                  <a class="btn btn-light inscription-link" href="/inscriptions"
+                    >S'inscrire au format INFINITY</a
+                  >
                 </div>
               </div>
             </div>
           </div>
 
-          <div id="format-explorer" class="format-panel variant-explorer" role="tabpanel" aria-labelledby="tab-explorer">
+          <div
+            id="format-explorer"
+            class="format-panel variant-explorer"
+            role="tabpanel"
+            aria-labelledby="tab-explorer"
+          >
             <div class="format-layout">
               <div class="format-media">
                 <div class="format-photo-wrap">
-                  <img src="images/coureurs1.jpg" alt="Coureurs au départ" class="format-photo" />
-                  <img src="images/explorer.png" alt="" class="format-icon" aria-hidden="true" />
+                  <img
+                    src="images/coureurs1.jpg"
+                    alt="Coureurs au départ"
+                    class="format-photo"
+                  />
+                  <img
+                    src="images/explorer.png"
+                    alt=""
+                    class="format-icon"
+                    aria-hidden="true"
+                  />
                 </div>
               </div>
               <div class="format-content">
-                <h3 class="format-title">EXPLORER <span class="format-by">by Le Relais du Petit Bourg</span></h3>
+                <h3 class="format-title">
+                  EXPLORER
+                  <span class="format-by">by Le Relais du Petit Bourg</span>
+                </h3>
                 <p class="format-description">
-                  Comme notre format INFINITY est limité à seulement 50 participants
-                  cette année encore, nous nous sommes demandé comment nous
-                  pourrions accueillir plus de monde. C'est comme ça qu'est né le
-                  format EXPLORER : une course pour découvrir l'ultra-endurance et
-                  la Backyard Ultra, ou tout simplement pour sortir de ses sentiers
-                  battus le temps d'une journée.<br />
+                  Comme notre format INFINITY est limité à seulement 50
+                  participants cette année encore, nous nous sommes demandé
+                  comment nous pourrions accueillir plus de monde. C'est comme
+                  ça qu'est né le format EXPLORER : une course pour découvrir
+                  l'ultra-endurance et la Backyard Ultra, ou tout simplement
+                  pour sortir de ses sentiers battus le temps d'une journée.<br />
                   Les règles sont les mêmes que pour le format INFINITY. Seule
-                  différence : vous vous inscrivez ici pour, au maximum, 7 boucles,
-                  ce qui fait tout de même plus de 46 km. De plus, vous n'aurez
-                  accès qu'à la zone de repos extérieure et non la zone intérieure.
+                  différence : vous vous inscrivez ici pour, au maximum, 7
+                  boucles, ce qui fait tout de même plus de 46 km. De plus, vous
+                  n'aurez accès qu'à la zone de repos extérieure et non la zone
+                  intérieure.
                 </p>
                 <div class="format-metrics">
-                  <div class="metric"><span class="label">Départ</span><span class="value">4 Avril 11:20</span></div>
-                  <div class="metric"><span class="label">Limite</span><span class="value">7 Boucles</span></div>
-                  <div class="metric"><span class="label">Participants</span><span class="value">Max 50</span></div>
-                  <div class="metric"><span class="label">Prix (actuel)</span><span class="value">35 CHF</span></div>
+                  <div class="metric">
+                    <span class="label">Départ</span
+                    ><span class="value">4 Avril 11:20</span>
+                  </div>
+                  <div class="metric">
+                    <span class="label">Limite</span
+                    ><span class="value">7 Boucles</span>
+                  </div>
+                  <div class="metric">
+                    <span class="label">Participants</span
+                    ><span class="value">Max 50</span>
+                  </div>
+                  <div class="metric">
+                    <span class="label">Prix (actuel)</span
+                    ><span class="value">35 CHF</span>
+                  </div>
                 </div>
                 <div class="tariff-card">
                   <div class="tariff-title">Tarifs progressifs</div>
                   <div class="tariff-bar">
-                    <div class="tariff-fill" style="width:2%"></div>
+                    <div class="tariff-fill" style="width: 2%"></div>
                     <div class="tariff-marker"></div>
                   </div>
                   <div class="tariff-grid">
@@ -379,7 +454,9 @@
                   </div>
                 </div>
                 <div class="btn-container text-center">
-                  <a class="btn btn-light inscription-link" href="/inscriptions">S'inscrire au format EXPLORER</a>
+                  <a class="btn btn-light inscription-link" href="/inscriptions"
+                    >S'inscrire au format EXPLORER</a
+                  >
                 </div>
               </div>
             </div>
@@ -387,91 +464,32 @@
         </div>
       </div>
     </section>
-    <!--Map-->
-    <!--
-    <section class="map">
-      <div class="container">
-        <div class="map-text text-md">
-          <div class="map-heading text-xxl">Parcours</div>
-          <p class="map-description">
-            La course se déroulera dans la zone agricole d'Ardon. Le parcours
-            empruntera des terrains variés, alternant chemins en terre, routes
-            en gravier et portions goudronnées. <br /><br />
-            La zone de départ/arrivé se situe au couvert des Aprages (terrain de
-            foot).
-          </p>
+
+    <!-- Parcours -->
+    <section class="parcours-map-section" aria-label="Parcours">
+      <div class="parcours-map-bleed">
+        <div
+          id="parcours-map"
+          class="parcours-map"
+          role="application"
+          aria-label="Carte du parcours"
+        >
+          <div class="parcours-map-fallback" id="parcours-map-fallback">
+            Chargement de la carte…
+          </div>
         </div>
-        <iframe
-          src="https://www.google.com/maps/d/u/3/embed?mid=1y_wwXuTnXfuRD6yio5k3iN9Y22Plajw&ehbc=2E312F"
-          width="100%"
-          height="640"
-        ></iframe>
-        <div class="btn-container text-center">
+
+        <div class="parcours-download-overlay">
           <a
             class="btn btn-light"
-            href="../BackyardUltraValais2025_parcours.gpx"
-            download="BUV2025_parcours.gpx"
+            href="buv26_parcours.gpx"
+            download="BUV2026_parcours.gpx"
           >
-            <i class="fa-solid fa-download"></i> Télécharger le parcours
+            <i class="fa-solid fa-download"></i> Télécharger le parcours (GPX)
           </a>
         </div>
       </div>
-    </section> -->
-
-    <!-- Sponsors -->
-    <!--
-    <section class="sponsors">
-      <div class="container">
-        <div class="sponsors-grid">
-          <a href="https://axa.ch" target="_blank">
-            <img src="../sponsors/axa.png" alt="AXA" style="width: 140px" />
-          </a>
-          <a href="https://dropspot.ch" target="_blank">
-            <img
-              src="../sponsors/dropspot.png"
-              alt="Dropspot"
-              style="width: 140px"
-            />
-          </a>
-          <a href="https://lathion-voyages.ch" target="_blank">
-            <img
-              src="../sponsors/lathion.png"
-              alt="Lathion"
-              style="width: 210px"
-            />
-          </a>
-          <a href="https://lescoteauxdusoleil.ch" target="_blank">
-            <img
-              src="../sponsors/lescoteauxdusoleil.jpg"
-              alt="Coteaux-du-soleil"
-              style="width: 150px"
-            />
-          </a>
-        </div>
-        <div class="sponsors-grid">
-          <a href="https://oiken.ch" target="_blank">
-            <img src="../sponsors/oiken.png" alt="Oiken" style="width: 180px" />
-          </a>
-          <a href="https://rmed.ch" target="_blank">
-            <img src="../sponsors/rmed.png" alt="rmed" style="width: 160px" />
-          </a>
-          <a href="https://raiffeisen.ch" target="_blank">
-            <img
-              src="../sponsors/raiffeisen.png"
-              alt="abbay"
-              style="width: 180px"
-            />
-          </a>
-          <a href="https://www.nutri-sion.com" target="_blank">
-            <img
-              src="../sponsors/nutrision.png"
-              alt="abbay"
-              style="width: 180px"
-            />
-          </a>
-        </div>
-      </div>
-    </section> -->
+    </section>
 
     <!--Footer-->
     <footer class="footer bg-black">
@@ -523,7 +541,7 @@
 
         var days = Math.floor(distance / (1000 * 60 * 60 * 24));
         var hours = Math.floor(
-          (distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)
+          (distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60),
         );
         var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
         var seconds = Math.floor((distance % (1000 * 60)) / 1000);
@@ -597,6 +615,13 @@
 
       autoChangeInterval = setInterval(nextImage, 10000);
     </script>
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
+    <script src="https://unpkg.com/leaflet-gpx@1.7.0/gpx.js"></script>
+    <script src="js/parcours-map.js"></script>
     <script src="js/main.js"></script>
   </body>
 </html>
