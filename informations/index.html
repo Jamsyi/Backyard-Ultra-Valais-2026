@@ -71,11 +71,11 @@
                 class="parent-link"
                 aria-haspopup="true"
                 aria-expanded="false"
-                >Résultats</a
+                >Participants</a
               >
               <ul class="dropdown-menu">
-                <li><a href="/resultats/2025">2025</a></li>
-                <li><a href="/resultats/2026">2026</a></li>
+                <li><a href="/participants/2025">2025</a></li>
+                <li><a href="/participants/2026">2026</a></li>
               </ul>
             </li>
             <li class="has-submenu">
@@ -136,11 +136,11 @@
             class="parent-link"
             aria-haspopup="true"
             aria-expanded="false"
-            >Résultats</a
+            >Participants</a
           >
           <ul class="dropdown-menu">
-            <li><a href="/resultats/2025">2025</a></li>
-            <li><a href="/resultats/2026">2026</a></li>
+            <li><a href="/participants/2025">2025</a></li>
+            <li><a href="/participants/2026">2026</a></li>
           </ul>
         </li>
         <li class="has-submenu">
@@ -194,6 +194,86 @@
     <!-- Main Content -->
     <section class="info-content">
       <div class="container">
+        <!-- Registration Check Section -->
+        <div class="info-section">
+          <h2 class="section-title">Liste d'attente</h2>
+          <p class="section-text">
+            Entrez ton email et ta date de naissance pour consulter ta place
+            dans la liste d'attente.
+          </p>
+
+          <form id="registration-check-form" class="registration-check-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="email-input">Email</label>
+                <input
+                  type="email"
+                  id="email-input"
+                  name="email"
+                  required
+                  placeholder="votre@email.com"
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="birthdate-input">Date de naissance</label>
+                <input
+                  type="date"
+                  id="birthdate-input"
+                  name="birthdate"
+                  required
+                />
+              </div>
+            </div>
+
+            <button type="submit" class="btn-submit">
+              <i class="fa-solid fa-search"></i> Vérifier mon placement
+            </button>
+          </form>
+
+          <!-- Loading indicator -->
+          <div
+            id="loading-indicator"
+            class="loading-indicator"
+            style="display: none"
+          >
+            <i class="fa-solid fa-spinner fa-spin"></i> Recherche en cours...
+          </div>
+
+          <!-- Error message -->
+          <div
+            id="error-message"
+            class="message-box error-message"
+            style="display: none"
+          ></div>
+
+          <!-- Success result -->
+          <div
+            id="registration-result"
+            class="registration-result"
+            style="display: none"
+          >
+            <div class="result-header">
+              <i class="fa-solid fa-circle-check"></i>
+              <h3>Inscription trouvée</h3>
+            </div>
+            <div class="result-content">
+              <div class="result-item">
+                <span class="result-label">Nom:</span>
+                <span class="result-value" id="result-name"></span>
+              </div>
+              <div class="result-item">
+                <span class="result-label">Format:</span>
+                <span class="result-value" id="result-format"></span>
+              </div>
+              <div class="result-item">
+                <span class="result-label">Position:</span>
+                <span class="result-value" id="result-rank"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
         <div class="info-section">
           <h2 class="section-title">Guide du coureur</h2>
           <p class="section-text">
@@ -987,6 +1067,7 @@
     </footer>
 
     <script src="../js/main.js"></script>
+    <script src="../js/registration-check.js"></script>
     <script
       src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
       integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="

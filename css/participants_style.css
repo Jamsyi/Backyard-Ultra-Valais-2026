@@ -1,0 +1,113 @@
+/**
+ * Participants Page Styles
+ * Shared styles for 2025 and 2026 participants pages
+ */
+
+/* Fixed column widths for consistent layout across pages */
+.results-table table th:nth-child(1),
+.results-table table td:nth-child(1) {
+  width: 130px;
+  text-align: center;
+}
+
+.results-table table th:nth-child(2),
+.results-table table td:nth-child(2) {
+  width: 180px;
+}
+
+.results-table table th:nth-child(3),
+.results-table table td:nth-child(3) {
+  width: 130px;
+}
+
+.results-table table th:nth-child(4),
+.results-table table td:nth-child(4) {
+  width: 160px;
+  text-align: center;
+}
+
+/* Explorer theme overrides (jaune) */
+.explorer-theme {
+  --primary-color: #f1c40f;
+}
+
+.explorer-theme .results-table {
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.4),
+    0 0 40px rgba(241, 196, 15, 0.15);
+  border: 1px solid rgba(241, 196, 15, 0.25);
+}
+
+.explorer-theme .rank {
+  color: #f1c40f;
+  text-shadow: 0 0 10px rgba(241, 196, 15, 0.5);
+}
+
+/* Reduce horizontal gap between Nom and Prénom columns */
+.results-table table th,
+.results-table table td {
+  padding: 0.55rem 0.8rem;
+}
+
+/* Tighten specifically for Nom (2) and Prénom (3) columns */
+.results-table table th:nth-child(2),
+.results-table table td:nth-child(2),
+.results-table table th:nth-child(3),
+.results-table table td:nth-child(3) {
+  padding-left: 0.35rem;
+  padding-right: 0.35rem;
+  white-space: nowrap;
+}
+
+/* Flag images styling */
+.flag-icon {
+  height: 18px;
+  width: auto;
+  border-radius: 3px;
+  vertical-align: middle;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  cursor: help;
+  position: relative;
+}
+
+/* Custom tooltip on hover */
+.flag-icon:hover::after {
+  content: attr(title);
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.85);
+  color: white;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  white-space: nowrap;
+  z-index: 1000;
+  pointer-events: none;
+  margin-bottom: 5px;
+}
+
+/* Tooltip arrow */
+.flag-icon:hover::before {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 5px solid transparent;
+  border-top-color: rgba(0, 0, 0, 0.85);
+  z-index: 1000;
+  pointer-events: none;
+  margin-bottom: -5px;
+}
+/* Center the Origine (5th) column and ensure flags are centered */
+.results-table table th:nth-child(5),
+.results-table table td:nth-child(5) {
+  text-align: center;
+  vertical-align: middle;
+}
+.results-table table td:nth-child(5) .flag-icon {
+  display: inline-block;
+  margin: 0 auto;
+}
