@@ -1,112 +1,117 @@
-N° dossard;Prénom;Nom;Genre;Canton;Club / Entreprise / Groupe;Afficher localisation
+ï»¿NÂ° dossard;PrÃ©nom;Nom;Genre;Canton;Club / Entreprise / Groupe;Afficher localisation
 1;Christophe;Baud;Homme;;;
 2;Sebastien;Ohl;Homme;France;Evian off course;Oui
 3;Bastien;Quinodoz;Homme;Valais;;Oui
-4;Natan;Métraux;Homme;Vaud;;Oui
+4;Natan;MÃ©traux;Homme;Vaud;;Oui
 5;Quentin;Blatter;Homme;;;
-6;Matteo;Solari;Homme;Genève;PACE X EVO;Oui
+;;;;;;
 7;Gregory;Mila;Homme;Vaud;;Oui
 8;Jonathan;Lim;Homme;;Triple impact;
-9;José;Pereira Cardoso;Homme;;;
+9;JosÃ©;Pereira Cardoso;Homme;;;
 10;Matthias;Jean;Homme;;STAY IN MOTION;
-11;Angus;Lawson;Homme;Genève;;Oui
-12;Timothée;Brunstein-Laplace;Homme;Neuchâtel;;Oui
+11;Angus;Lawson;Homme;GenÃ¨ve;;Oui
+12;RaphaÃ«l;Dupertuis;Homme;NeuchÃ¢tel;Les TraÃ®ne-Savates;Oui
 13;Valentin;Zeberli;Homme;;;
-14;Steve;Perrenoud;Homme;Fribourg;;Oui
+;;;;;;
 15;Louan;Faivre;Homme;;Team trail les ecorses;
-16;Luca;Jörg;Homme;Genève;PACE x EVO;Oui
-17;Michaël;Panchard;Homme;Valais;;Oui
+;;;;;;
+17;MichaÃ«l;Panchard;Homme;Valais;;Oui
 18;Corentin;Baussier;Homme;Vaud;;Oui
 19;Thierry;Polla;Homme;Vaud;;Oui
-20;Clément;Francois;Homme;Vaud;Morges Run Club;Oui
-21;Cédric;Viaccoz;Homme;Valais;;Oui
-22;Pierre;Birbaum;Homme;Valais;;Oui
+20;ClÃ©ment;Francois;Homme;Vaud;Morges Run Club;Oui
+;;;;;;
+;;;;;;
 23;Vincent;De Oliveira;Homme;;;
-24;Nathan;Perruchoud;Homme;Valais;;Oui
+;;;;;;
 25;Nicolas;Calamo;Homme;Valais;TRT;Oui
 26;Daniella;Smith;Femme;;Lausanne Run Club;
 27;Lionel;Putallaz;Homme;Valais;OUFTI;Oui
 28;Tim;Blattmann;Homme;Vaud;;Oui
-29;Noélie;Brandt;Femme;Vaud;;Oui
+29;NoÃ©lie;Brandt;Femme;Vaud;;Oui
 30;Luca;Rinsoz;Homme;Berne;;Oui
 31;Marie;Rossel;Femme;Berne;;Oui
-32;Mélanie;Fusco;Femme;;Vertical Sports;
-33;Julien;Pellet;Homme;Genève;;Oui
+32;MÃ©lanie;Fusco;Femme;;Vertical Sports;
+33;Julien;Pellet;Homme;GenÃ¨ve;;Oui
 34;Alexis;Lepain;Homme;;;
-35;Clément;Zitoun;Homme;Vaud;Morges Run Club;Oui
+35;ClÃ©ment;Zitoun;Homme;Vaud;Morges Run Club;Oui
 36;Maude;Zurczak;Femme;Valais;;Oui
-37;Valérie;Lavanchy;Femme;Berne;;Oui
+37;ValÃ©rie;Lavanchy;Femme;Berne;;Oui
 38;Corentin;Jakob;Homme;Vaud;Run club villeneuve;Oui
-39;Milan;Naessens;Homme;;;
-40;Jérémy;Tricot;Homme;Vaud;Lausanne Run Club;Oui
+;;;;;;
+;;;;;;
 41;Jean-Luc;Beney;Homme;Valais;;Oui
 42;Fabien;Toppazzini;Homme;Valais;ZONE5;Oui
 43;Adrien;Maurer;Homme;;;
-44;Aurélien;Beaud;Homme;Fribourg;;Oui
-45;Milo;Hänggeli;Homme;Fribourg;;Oui
-46;Arnaud;Schuller;Homme;Fribourg;;Oui
-47;Dorian;Métraux;Homme;Vaud;métraux running team;Oui
+44;AurÃ©lien;Beaud;Homme;Fribourg;;Oui
+45;Milo;HÃ¤nggeli;Homme;Fribourg;;Oui
+;;;;;;
+47;Dorian;MÃ©traux;Homme;Vaud;mÃ©traux running team;Oui
 48;Pauline;Riand-Gorgerat;Femme;Valais;;Oui
 49;Julia;Zbinden;Femme;Fribourg;CA Marly;Oui
+50;Jean Felix;Putallaz;Homme;;;Oui
 ;;;;;;
-;;;;;;
-;;;;;;
-;;;;;;
-;;;;;;
-;;;;;;
-;;;;;;
-;;;;;;
-;;;;;;
-;;;;;;
+51;Guillaume;Ott;Homme;Vaud;;Oui
+52;Vaina;Queloz;Femme;Berne;Vainaxrun;Oui
+53;Benjamin;Teba;Homme;;;
+54;Morgane;Krebs;Femme;;;
+55;Christophe;Krebs;Homme;Vaud;;Oui
+56;Nicolas;Vouilloz;Homme;;Ã‡a roule, Ã§a rÃªve, c'est Nathan;
+57;Dylan;Granger;Homme;Valais;;Oui
+58;TimothÃ©;Calvo;Homme;Vaud;;Oui
 ;;;;;;
 61;Maxime;Ebiner;Homme;Valais;;Oui
 62;Daniil;Korolev;Homme;;;
 63;Ivan;Petruccelli;Homme;Berne;Vainaxrun;Oui
-64;Sandy;Schneiter;Femme;Genève;;Oui
+64;Sandy;Schneiter;Femme;GenÃ¨ve;;Oui
 65;Sarah;Beausire;Femme;Vaud;;Oui
-66;Louise;Beaudoire;Femme;;;
+;;;;;;
 67;Charles;Baillard;Homme;;;
-68;Emérence;Declercq;Femme;Vaud;Lausanne Run Club;Oui
+68;EmÃ©rence;Declercq;Femme;Vaud;Lausanne Run Club;Oui
 69;Antoine;Morard;Homme;Valais;;Oui
-70;Bérénice;Constantin;Femme;Valais;;Oui
-71;Thibault;Métraux;Homme;Vaud;métraux running team;Oui
-72;Grégory;Hatt;Homme;Valais;Fam@;Oui
-73;Loïc;Diaz;Homme;;;
+70;BÃ©rÃ©nice;Constantin;Femme;Valais;;Oui
+71;Thibault;MÃ©traux;Homme;Vaud;mÃ©traux running team;Oui
+72;GrÃ©gory;Hatt;Homme;Valais;Fam@;Oui
+73;LoÃ¯c;Diaz;Homme;;;
 74;Julie;Darbellay;Femme;;;
 75;Manon;Schindfessel;Femme;Valais;;Oui
 76;Killian;Forest;Homme;France;;Oui
-77;Maëlle;Solioz;Femme;;;
+77;MaÃ«lle;Solioz;Femme;;;
 78;Muriel;Comina;Femme;;;
-79;Patrick;Affolter;Homme;Genève;Rolex Sport;Oui
-80;Timéo;Solioz;Homme;;;
+79;Patrick;Affolter;Homme;GenÃ¨ve;Rolex Sport;Oui
+80;TimÃ©o;Solioz;Homme;;;
 81;Virginie;Ogay;Femme;Fribourg;;Oui
 82;Lolita;Ortega;Femme;Jura;;Oui
-83;Ricardo;Dias;Homme;Genève;Léman Running;Oui
-84;Morgane;Krebs;Femme;;;
-85;Stéphane;Sanchi;Homme;Vaud;;Oui
-86;Christophe;Krebs;Homme;;;
+83;Ricardo;Dias;Homme;GenÃ¨ve;LÃ©man Running;Oui
+;;;;;;
+85;StÃ©phane;Sanchi;Homme;Vaud;;Oui
+;;;;;;
 87;Emilie;Thurre;Femme;;;
 88;Lucille;Batt;Femme;Valais;;Oui
-89;Hélène;Tille;Femme;Vaud;;Oui
+89;HÃ©lÃ¨ne;Tille;Femme;Vaud;;Oui
 90;Jonathan;Dubath;Homme;Vaud;Happy Run Club;Oui
-91;Julien;Compagnon;Homme;Suisse;Gens-miches;Oui
+91;Julien;Compagnon;Homme;;Gens-miches;Oui
 92;Florian;Beccarelli;Homme;Valais;World sport energy;Oui
 93;Thomas;Milliot;Homme;;;
 94;Amael;Frossard;Homme;;;
-95;Anaïs;Moulin;Femme;Valais;;Oui
+;;;;;;
 96;Vincent;Doan;Homme;;;
-97;Michaël;Nicollier;Homme;Valais;;Oui
+97;MichaÃ«l;Nicollier;Homme;Valais;;Oui
 98;Julien;Oudet;Homme;;;
 99;Christian;Neuenschwander;Homme;Vaud;;Oui
 100;Mathilde;Cotter;Femme;Valais;;Oui
 101;Manon;Jaccoud;Femme;;;
-102;Aurèle;Blatter;Homme;Valais;Lestroismalandrins;Oui
+102;AurÃ¨le;Blatter;Homme;Valais;Lestroismalandrins;Oui
 103;Pauline;Balmer;Femme;Valais;;Oui
 104;Jeremy;Didi;Homme;Vaud;;Oui
-105;Léonard;Genton;Homme;Vaud;;Oui
-106;Théo;Marendaz;Homme;Vaud;;Oui
+105;LÃ©onard;Genton;Homme;Vaud;;Oui
+106;ThÃ©o;Marendaz;Homme;Vaud;;Oui
 107;Iago;Di Stefano;Homme;;;
-108;Chloé;Bertholet;Femme;Valais;;Oui
+108;ChloÃ©;Bertholet;Femme;Valais;;Oui
 109;Doriane;Vlek;Femme;Valais;;Oui
 110;Emma;Maiorano;Femme;Vaud;Vevey Run Club;Oui
-111;Vaina;Queloz;Femme;Berne;Vainaxrun;Oui
+;;;;;;
+112;Justine;Dafflon;Femme;;;
+113;Matteo;Lacorte;Homme;Valais;;Oui
+114;Lindsay;Toussaint;Femme;Vaud;;Oui
+115;Simon;MarÃ©chal;Homme;ZÃ¼rich;;Oui
+116;CÃ©lia;Lambiel;Femme;;;

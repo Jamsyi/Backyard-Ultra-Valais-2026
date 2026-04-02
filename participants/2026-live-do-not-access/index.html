@@ -30,6 +30,7 @@
     <link rel="stylesheet" href="../../css/index_style.css" />
     <link rel="stylesheet" href="../../css/informations_style.css" />
     <link rel="stylesheet" href="../../css/resultats_style.css" />
+    <link rel="stylesheet" href="../../css/participants_style.css" />
     <link
       rel="shortcut icon"
       href="../../images/favicon.ico"
@@ -290,7 +291,29 @@
     <section class="info-content">
       <div class="container">
         <div class="info-section">
-          <h2 class="section-title">Format INFINITY</h2>
+          <h2
+            class="section-title"
+            style="
+              display: flex;
+              align-items: center;
+              justify-content: space-between;
+              flex-wrap: wrap;
+              gap: 10px;
+            "
+          >
+            <span>Format INFINITY <span class="live-badge">LIVE</span></span>
+            <span
+              id="last-update"
+              style="
+                font-size: 0.6em;
+                color: #999;
+                font-weight: 500;
+                text-transform: none;
+                font-style: italic;
+              "
+              >Dernière mise à jour : --:--:--</span
+            >
+          </h2>
           <p class="section-text">
             Backyard Ultra Valais 2026 - Seconde édition
           </p>
@@ -308,15 +331,18 @@
                   <th>Nom</th>
                   <th>Prénom</th>
                   <th>Genre</th>
-                  <th>Boucles</th>
-                  <th>Distance (km)</th>
+                  <th>Origine</th>
+                  <th>Club</th>
+                  <th>Dossard</th>
+                  <th>Tour</th>
+                  <th>Temps moyen</th>
+                  <th>Temps total</th>
                 </tr>
               </thead>
               <tbody>
                 <!-- Les résultats seront chargés dynamiquement ici -->
               </tbody>
             </table>
-            <p class="last-update" id="last-update">Chargement...</p>
           </div>
         </div>
 
@@ -339,8 +365,12 @@
                   <th>Nom</th>
                   <th>Prénom</th>
                   <th>Genre</th>
-                  <th>Boucles</th>
-                  <th>Distance (km)</th>
+                  <th>Origine</th>
+                  <th>Club</th>
+                  <th>Dossard</th>
+                  <th>Tour</th>
+                  <th>Temps moyen</th>
+                  <th>Temps total</th>
                 </tr>
               </thead>
               <tbody class="results-table-explorer">

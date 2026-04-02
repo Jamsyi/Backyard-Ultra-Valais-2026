@@ -9,9 +9,9 @@
  */
 
 // ⚙️ CONFIGURATION - REMPLACEZ CES VALEURS
-const SHEET_ID = '1BkRs3OAGL1TZFS9Tnff1PeBTomVtM-aVSupHkckVK6M'; // Ex: '1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms'
-const SHEET_NAME = 'Infinity'; // Nom de l'onglet principal (Format INFINITY)
-const SHEET_NAME_EXPLORER = 'Explorer'; // Nom du 2e onglet (Format Explorer)
+const SHEET_ID = '1DS4JretTSJHXETuwAp1chZJ0parXfIzHnrm7sj9ZxIQ'; // Ex: '1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms'
+const SHEET_NAME = 'infinity'; // Nom de l'onglet principal (Format INFINITY)
+const SHEET_NAME_EXPLORER = 'explorer'; // Nom du 2e onglet (Format Explorer)
 const API_KEY = 'VOTRE_API_KEY_ICI'; // Optionnel mais recommandé pour éviter les limites de quota
 
 // Constructeur d'URL pour l'API Google Sheets (GViz)
@@ -19,9 +19,42 @@ function getSheetUrl(sheetName) {
   return `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(sheetName)}`;
 }
 
+// Variables pour mettre en cache les données des participants
+let participantsCache = null;
+
+async function getParticipantsData() {
+  if (participantsCache) return participantsCache;
+  try {
+    // Utilisation d'un chemin relatif pour fonctionner en local et sur serveur
+    const response = await fetch('../../participants/les des participants.csv');
+    const text = await response.text();
+    const lines = text.split('\n');
+    participantsCache = {};
+    
+    for (let i = 1; i < lines.length; i++) {
+      const line = lines[i].trim();
+      if (!line) continue;
+      
+      const parts = line.split(';');
+      // Format: N° dossard;Prénom;Nom;Genre;Canton;Club / Entreprise / Groupe;Afficher localisation
+      const dossardStr = parts[0].trim();
+      participantsCache[dossardStr] = {
+        genre: (parts[3] || '').trim(),
+        origine: (parts[4] || '').trim(),
+        club: (parts[5] || '').trim()
+      };
+    }
+    return participantsCache;
+  } catch (error) {
+    console.error('Erreur lors du chargement du CSV des participants:', error);
+    return {};
+  }
+}
+
 // Fonction pour charger les résultats depuis Google Sheets
 async function loadLiveResults(sheetName = SHEET_NAME) {
   try {
+    const participantsData = await getParticipantsData();
     const response = await fetch(getSheetUrl(sheetName));
     const text = await response.text();
     
@@ -29,24 +62,74 @@ async function loadLiveResults(sheetName = SHEET_NAME) {
     const json = JSON.parse(text.substr(47).slice(0, -2));
     
     const rows = json.table.rows;
-    const results = [];
+    let results = [];
     
-    // Parser les données (en sautant l'en-tête si nécessaire)
+    // Parser les données (en sautant l'en-tête)
     rows.forEach((row, index) => {
-      // Si la première ligne est l'en-tête, on la saute
-      if (index === 0 && row.c[0]?.v === 'Rang') return;
+      if (!row || !row.c) return;
+      if (index === 0 && row.c[0] && typeof row.c[0].v === 'string' && row.c[0].v.toLowerCase().includes('dossard')) return;
       
-      // Ignorer les lignes vides (où toutes les colonnes importantes sont null)
-      if (!row.c || !row.c[0] || !row.c[1] || !row.c[2]) return;
+      const dossard = row.c[0]?.v != null ? String(row.c[0].v).trim() : '';
+      if (!dossard) return;
+
+      const prenom = row.c[1]?.v || '';
+      const nom = row.c[2]?.v || '';
+      
+      // Ignorer les lignes sans nom ni prénom
+      if (!nom.toString().trim() && !prenom.toString().trim()) return;
+
+      const statut = row.c[3]?.v || '';
+      // On privilégie la version formatée (.f) du temps si disponible (ex: 01:23:45), sinon la valeur brute (.v)
+      const tempsMoyen = row.c[4]?.f || row.c[4]?.v || '-';
+      const tempsTotal = row.c[5]?.f || row.c[5]?.v || '-';
+      
+      let tours = 0;
+      // Compter les tours (colonnes 6 à ... qui contiennent une valeur)
+      for(let i = 6; i < row.c.length; i++) {
+        if(row.c[i] && row.c[i].v !== null && row.c[i].v !== '') {
+          tours++;
+        }
+      }
+      
+      const pInfo = participantsData[dossard] || { genre: '', origine: '', club: '' };
       
       results.push({
-        rang: row.c[0]?.v || '',
-        nom: row.c[1]?.v || '',
-        prenom: row.c[2]?.v || '',
-        genre: row.c[3]?.v || '',
-        boucles: row.c[4]?.v || 0,
-        distance: row.c[5]?.v || 0
+        dossard,
+        nom,
+        prenom,
+        genre: pInfo.genre,
+        origine: pInfo.origine,
+        club: pInfo.club,
+        statut,
+        tours: statut.toLowerCase() === 'dns' ? 'DNS' : tours,
+        tempsMoyen,
+        tempsTotal
       });
+    });
+    
+    // On trie les résultats: d'abord par nombre de tours (descendant) puis par nom (alphabétique)
+    results.sort((a, b) => {
+      const toursA = a.tours === 'DNS' ? -1 : a.tours;
+      const toursB = b.tours === 'DNS' ? -1 : b.tours;
+      
+      if (toursA !== toursB) {
+        return toursB - toursA;
+      }
+      
+      // Ex aequo: tri alphabétique sur le nom de famille
+      return a.nom.toString().localeCompare(b.nom.toString(), 'fr', { sensitivity: 'base' });
+    });
+
+    // Attribuer les rangs avec gestion des ex aequo
+    let prevTours = null;
+    let prevRank = 1;
+
+    results.forEach((r, i) => {
+      if (r.tours !== prevTours) {
+        prevRank = i + 1; // 1, 2, 2, 4... etc.
+        prevTours = r.tours;
+      }
+      r.rang = prevRank;
     });
     
     return results;
@@ -63,6 +146,24 @@ function displayResults(results, tbodySelector = '.results-table tbody') {
   
   tbody.innerHTML = '';
   
+  const flagMap = {
+    'france': 'France.webp',
+    'valais': 'Valais.png',
+    'vaud': 'Vaud.png',
+    'genève': 'Geneva.png',
+    'geneve': 'Geneva.png',
+    'neuchâtel': 'Neuchatel.png',
+    'neuchatel': 'Neuchatel.png',
+    'fribourg': 'Fribourg.png',
+    'berne': 'Berne.png',
+    'jura': 'Jura.png',
+    'belgique': 'Belgique.png',
+    'tessin': 'Tessin.png',
+    'suisse': 'Suisse.webp',
+    'zurich': 'Zurich.png',
+    'zürich': 'Zurich.png'
+  };
+  
   results.forEach((result, index) => {
     const tr = document.createElement('tr');
     
@@ -74,28 +175,49 @@ function displayResults(results, tbodySelector = '.results-table tbody') {
     // Animation d'entrée progressive
     tr.style.animationDelay = `${index * 0.05}s`;
     
+    // Format Genre (H/Homme -> M, F/Femme -> F)
+    const genreLet = result.genre.toLowerCase().startsWith('f') ? 'F' : 'M';
+    const genreClass = genreLet.toLowerCase();
+    
+    // Origin / Flag
+    let originHtml = result.origine;
+    const originKey = result.origine.toLowerCase().trim();
+    if (flagMap[originKey]) {
+      originHtml = `<img src="../flags/${flagMap[originKey]}" class="flag-icon" alt="${result.origine}" title="${result.origine}" />`;
+    }
+    
+    // Bubble DNF
+    let rankHtml = result.rang;
+    if (result.statut && result.statut.toString().toUpperCase().trim() === 'DNF') {
+      rankHtml += ' <span style="background: #ff4444; color: white; padding: 2px 6px; border-radius: 12px; font-size: 0.7em; margin-left: 5px; font-weight: bold; box-shadow: 0 2px 5px rgba(255, 68, 68, 0.4);">DNF</span>';
+    }
+    
     tr.innerHTML = `
-      <td class="rank">${result.rang}</td>
+      <td class="rank">${rankHtml}</td>
       <td>${result.nom}</td>
       <td>${result.prenom}</td>
-      <td><span class="gender-badge gender-${result.genre.toLowerCase()}">${result.genre}</span></td>
-      <td>${result.boucles === 'DNS' ? 'DNS' : result.boucles}</td>
-      <td>${result.distance === 'DNS' ? '-' : result.distance}</td>
+      <td><span class="gender-badge gender-${genreClass}">${genreLet}</span></td>
+      <td>${originHtml}</td>
+      <td>${result.club}</td>
+      <td>${result.dossard}</td>
+      <td>${result.tours}</td>
+      <td>${result.tempsMoyen}</td>
+      <td>${result.tempsTotal}</td>
     `;
     
     tbody.appendChild(tr);
   });
   
   // Mettre à jour les stats et le graphique UNIQUEMENT pour la table principale
-  if (tbodySelector === '.results-table tbody') {
+  if (tbodySelector === '.results-table tbody' && typeof updateStats === 'function') {
     updateStats(results);
   }
 }
 
 // Fonction pour mettre à jour les statistiques
 function updateStats(results) {
-  const maxDistance = Math.max(...results.map(r => typeof r.distance === 'number' ? r.distance : 0));
-  const maxLaps = Math.max(...results.map(r => typeof r.boucles === 'number' ? r.boucles : 0));
+  const maxLaps = Math.max(...results.map(r => typeof r.tours === 'number' ? r.tours : 0));
+  const maxDistance = maxLaps * 6.706; // 6.706 km par boucle Backyard
   
   // Mettre à jour le graphique si présent
   if (typeof updateChart === 'function') {
@@ -103,13 +225,15 @@ function updateStats(results) {
   }
   
   // Afficher les stats
-  const statsElements = {
-    distance: document.querySelector('.facility-text p'),
-    laps: document.querySelector('.facility-item:last-child .facility-text p')
-  };
+  const statDistance = document.getElementById('stat-distance');
+  const statDuration = document.getElementById('stat-duration');
   
-  if (statsElements.distance) {
-    statsElements.distance.textContent = `${maxDistance} km`;
+  if (statDistance) {
+    statDistance.textContent = `${maxDistance.toFixed(2)} km`;
+  }
+  
+  if (statDuration) {
+    statDuration.textContent = `${maxLaps} heures`;
   }
 }
 
@@ -119,7 +243,7 @@ function updateChart(results) {
   const lapsCount = {};
   
   results.forEach(result => {
-    const laps = result.boucles === 'DNS' ? '0' : String(result.boucles);
+    const laps = result.tours === 'DNS' ? '0' : String(result.tours);
     lapsCount[laps] = (lapsCount[laps] || 0) + 1;
   });
   
@@ -183,7 +307,7 @@ function showLastUpdate() {
   const updateTime = document.getElementById('last-update');
   if (updateTime) {
     const now = new Date();
-    updateTime.textContent = `Dernière mise à jour: ${now.toLocaleTimeString('fr-FR')}`;
+    updateTime.textContent = `Dernière mise à jour : ${now.toLocaleTimeString('fr-FR')}`;
   }
 }
 
