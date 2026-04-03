@@ -217,7 +217,8 @@ function displayResults(results, tbodySelector = '.results-table tbody') {
 // Fonction pour mettre à jour les statistiques
 function updateStats(results) {
   const maxLaps = Math.max(...results.map(r => typeof r.tours === 'number' ? r.tours : 0));
-  const maxDistance = maxLaps * 6.706; // 6.706 km par boucle Backyard
+  const totalLaps = results.reduce((sum, r) => sum + (typeof r.tours === 'number' ? r.tours : 0), 0);
+  const totalDistance = totalLaps * 6.706; // 6.706 km par boucle Backyard
   
   // Mettre à jour le graphique si présent
   if (typeof updateChart === 'function') {
@@ -229,7 +230,7 @@ function updateStats(results) {
   const statDuration = document.getElementById('stat-duration');
   
   if (statDistance) {
-    statDistance.textContent = `${maxDistance.toFixed(2)} km`;
+    statDistance.textContent = `${totalDistance.toFixed(2)} km`;
   }
   
   if (statDuration) {
