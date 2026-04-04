@@ -173,10 +173,12 @@ function displayResults(results, tbodySelector = '.results-table tbody') {
   results.forEach((result, index) => {
     const tr = document.createElement('tr');
     
-    // Ajouter les classes pour le podium
-    if (result.rang === 1) tr.classList.add('rank-1');
-    else if (result.rang === 2) tr.classList.add('rank-2');
-    else if (result.rang === 3) tr.classList.add('rank-3');
+    // Ajouter les classes pour le podium (uniquement pour format INFINITY)
+    if (tbodySelector !== '.results-table-explorer') {
+      if (result.rang === 1) tr.classList.add('rank-1');
+      else if (result.rang === 2) tr.classList.add('rank-2');
+      else if (result.rang === 3) tr.classList.add('rank-3');
+    }
     
     // Animation d'entrée progressive
     tr.style.animationDelay = `${index * 0.05}s`;
@@ -192,10 +194,23 @@ function displayResults(results, tbodySelector = '.results-table tbody') {
       originHtml = `<img src="../flags/${flagMap[originKey]}" class="flag-icon" alt="${result.origine}" title="${result.origine}" />`;
     }
     
-    // Bubble DNF
-    let rankHtml = result.rang;
-    if (result.statut && result.statut.toString().toUpperCase().trim() === 'DNF') {
-      rankHtml += ' <span style="background: #ff4444; color: white; padding: 2px 6px; border-radius: 12px; font-size: 0.7em; margin-left: 5px; font-weight: bold; box-shadow: 0 2px 5px rgba(255, 68, 68, 0.4);">DNF</span>';
+    // Bubble DNF ou rang
+    let rankHtml = '';
+    if (tbodySelector === '.results-table-explorer') {
+      // Pour les explorers: aucun chiffre de position
+      rankHtml = '';
+    } else {
+      rankHtml = result.rang;
+    }
+    
+    const statutValue = result.statut ? result.statut.toString().toUpperCase().trim() : '';
+
+    if (statutValue === 'DNF') {
+      rankHtml += ' <span style="background: #ff4444; color: white; padding: 2px 6px; border-radius: 12px; font-size: 0.7em; font-weight: bold; box-shadow: 0 2px 5px rgba(255, 68, 68, 0.4);">DNF</span>';
+    } else if (statutValue === 'FINISHER' || result.tours >= 7) {
+      rankHtml += ' <span style="background: #f7c627; color: white; padding: 2px 6px; border-radius: 12px; font-size: 0.7em; font-weight: bold; box-shadow: 0 2px 5px rgba(76, 175, 80, 0.4);">FINISHER</span>';
+    } else if (statutValue === 'DNS' || result.tours === 'DNS') {
+      rankHtml += ' <span style="background: #888888; color: white; padding: 2px 6px; border-radius: 12px; font-size: 0.7em; font-weight: bold; box-shadow: 0 2px 5px rgba(136, 136, 136, 0.4);">DNS</span>';
     }
     
     tr.innerHTML = `
