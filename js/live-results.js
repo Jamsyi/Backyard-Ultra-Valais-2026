@@ -107,7 +107,7 @@ async function loadLiveResults(sheetName = SHEET_NAME) {
       });
     });
     
-    // On trie les résultats: d'abord par nombre de tours (descendant) puis par nom (alphabétique)
+    // On trie les résultats: d'abord par nombre de tours (descendant), puis par statut (Non-DNF avant DNF), puis par nom (alphabétique)
     results.sort((a, b) => {
       const toursA = a.tours === 'DNS' ? -1 : a.tours;
       const toursB = b.tours === 'DNS' ? -1 : b.tours;
@@ -116,7 +116,13 @@ async function loadLiveResults(sheetName = SHEET_NAME) {
         return toursB - toursA;
       }
       
-      // Ex aequo: tri alphabétique sur le nom de famille
+      // Ex aequo: un coureur encore en course (non-DNF) passe avant un DNF
+      const isDnfA = a.statut && a.statut.toString().toUpperCase().trim() === 'DNF';
+      const isDnfB = b.statut && b.statut.toString().toUpperCase().trim() === 'DNF';
+      if (isDnfA && !isDnfB) return 1;
+      if (!isDnfA && isDnfB) return -1;
+      
+      // Ex aequo total: tri alphabétique sur le nom de famille
       return a.nom.toString().localeCompare(b.nom.toString(), 'fr', { sensitivity: 'base' });
     });
 
