@@ -91,6 +91,70 @@ async function loadLiveResults(sheetName = SHEET_NAME) {
         }
       }
       
+      let allure = '-';
+      if (tours > 0 && tempsMoyen && tempsMoyen !== '-') {
+        const timeStr = String(tempsMoyen).trim();
+        const timeParts = timeStr.split(':');
+        let totalMinutes = 0;
+        
+        if (timeParts.length === 3) {
+          // Format typique: mm:ss:ms. (ex: 39:16:49 pour 39 min et 16 secondes)
+          totalMinutes = parseInt(timeParts[0], 10) + (parseInt(timeParts[1], 10) / 60);
+        } else if (timeParts.length === 2) {
+          // Si le premier chiffre est grand (ex: 45:30), ce sont des mm:ss. 
+          // S'il est petit (ex: 01:05), ce sont des HH:mm.
+          const part0 = parseInt(timeParts[0], 10);
+          const part1 = parseInt(timeParts[1], 10);
+          if (part0 > 3) {
+            totalMinutes = part0 + (part1 / 60);
+          } else {
+            totalMinutes = part0 * 60 + part1;
+          }
+        } else {
+          // Peut-être un format JS decimal de Google Sheets. 1 jour = 24h.
+          const decimalVal = parseFloat(timeStr);
+          if (!isNaN(decimalVal) && decimalVal < 100) { 
+             totalMinutes = decimalVal * 24 * 60;
+          }
+        }
+        
+        if (!isNaN(totalMinutes) && totalMinutes > 0) {
+          const allureDec = totalMinutes / 6.767;
+          let allureMin = Math.floor(allureDec);
+          let allureSec = Math.round((allureDec - allureMin) * 60);
+          if (allureSec === 60) {
+            allureSec = 0;
+            allureMin++;
+          }
+          allure = `${allureMin}:${allureSec.toString().padStart(2, '0')}`;
+        }
+      }
+      
+      let formattedTempsTotal = tempsTotal;
+      if (tempsTotal && tempsTotal !== '-') {
+        const timeStr = String(tempsTotal).trim();
+        const timeParts = timeStr.split(':');
+        
+        if (timeParts.length === 3) {
+          // Format typique: mm:ss:ms (ex: 1296:15:00 -> 1296 mins, 15 secs)
+          const totalMins = parseInt(timeParts[0], 10);
+          const secs = parseInt(timeParts[1], 10);
+          const hh = Math.floor(totalMins / 60);
+          const mm = totalMins % 60;
+          formattedTempsTotal = `${hh.toString().padStart(2, '0')}:${mm.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+        } else if (timeParts.length === 2) {
+          const part0 = parseInt(timeParts[0], 10);
+          const part1 = parseInt(timeParts[1], 10);
+          if (part0 > 24) {
+            const hh = Math.floor(part0 / 60);
+            const mm = part0 % 60;
+            formattedTempsTotal = `${hh.toString().padStart(2, '0')}:${mm.toString().padStart(2, '0')}:${part1.toString().padStart(2, '0')}`;
+          } else {
+            formattedTempsTotal = `${part0.toString().padStart(2, '0')}:${part1.toString().padStart(2, '0')}:00`;
+          }
+        }
+      }
+      
       const pInfo = participantsData[dossard] || { genre: '', origine: '', club: '' };
       
       results.push({
@@ -103,7 +167,8 @@ async function loadLiveResults(sheetName = SHEET_NAME) {
         statut,
         tours: statut.toLowerCase() === 'dns' ? 'DNS' : tours,
         tempsMoyen,
-        tempsTotal
+        tempsTotal: formattedTempsTotal,
+        allure
       });
     });
     
@@ -224,26 +289,25 @@ function displayResults(results, tbodySelector = '.results-table tbody') {
       <td>${result.tours}</td>
       <td>${result.tempsMoyen}</td>
       <td>${result.tempsTotal}</td>
+      <td>${result.allure}</td>
     `;
     
     tbody.appendChild(tr);
   });
   
-  // Mettre à jour les stats et le graphique UNIQUEMENT pour la table principale
-  if (tbodySelector === '.results-table tbody' && typeof updateStats === 'function') {
-    updateStats(results);
-  }
+  // Mettre à jour les stats et le graphique sont maintenant gérés globalement dans loadAndDisplay
 }
 
 // Fonction pour mettre à jour les statistiques
-function updateStats(results) {
-  const maxLaps = Math.max(...results.map(r => typeof r.tours === 'number' ? r.tours : 0));
-  const totalLaps = results.reduce((sum, r) => sum + (typeof r.tours === 'number' ? r.tours : 0), 0);
+function updateStats(infinityResults, explorerResults = []) {
+  const allResults = [...infinityResults, ...explorerResults];
+  const maxLaps = Math.max(...infinityResults.map(r => typeof r.tours === 'number' ? r.tours : 0));
+  const totalLaps = allResults.reduce((sum, r) => sum + (typeof r.tours === 'number' ? r.tours : 0), 0);
   const totalDistance = totalLaps * 6.706; // 6.706 km par boucle Backyard
   
   // Mettre à jour le graphique si présent
   if (typeof updateChart === 'function') {
-    updateChart(results);
+    updateChart(infinityResults, explorerResults);
   }
   
   // Afficher les stats
@@ -260,19 +324,31 @@ function updateStats(results) {
 }
 
 // Fonction pour mettre à jour le graphique
-function updateChart(results) {
+function updateChart(infinityResults, explorerResults = []) {
   // Compter le nombre de personnes par boucle
   const lapsCount = {};
   
-  results.forEach(result => {
+  // Le graphique ne doit afficher que les résultats du format INFINITY
+  infinityResults.forEach(result => {
     const laps = result.tours === 'DNS' ? '0' : String(result.tours);
     lapsCount[laps] = (lapsCount[laps] || 0) + 1;
   });
   
+  // S'assurer qu'on affiche bien de 0 au max pour que le graph soit continu
+  const maxLapsInGraph = Math.max(0, ...Object.keys(lapsCount).map(Number));
+  
   // Mettre à jour le graphique Chart.js si disponible
   if (window.lapsChart) {
-    window.lapsChart.data.labels = Object.keys(lapsCount);
-    window.lapsChart.data.datasets[0].data = Object.values(lapsCount);
+    const labels = [];
+    const data = [];
+    
+    for (let i = 0; i <= maxLapsInGraph; i++) {
+        labels.push(i.toString());
+        data.push(lapsCount[i] || 0);
+    }
+    
+    window.lapsChart.data.labels = labels;
+    window.lapsChart.data.datasets[0].data = data;
     window.lapsChart.update();
   }
 }
@@ -319,6 +395,12 @@ async function loadAndDisplay() {
     }
     console.log(`✅ ${explorerResults.length} résultats (EXPLORER)`);
   }
+  
+  // A la fin de tout le chargement, on met à jour les stats globales avec les deux listes de participants
+  if (typeof updateStats === 'function') {
+    updateStats(infinityResults || [], explorerResults || []);
+  }
+
   } catch (error) {
     console.error('❌ Erreur lors du chargement des résultats:', error);
   }
