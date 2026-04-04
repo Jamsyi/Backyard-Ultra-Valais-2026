@@ -207,7 +207,7 @@ function displayResults(results, tbodySelector = '.results-table tbody') {
 
     if (statutValue === 'DNF') {
       rankHtml += ' <span style="background: #ff4444; color: white; padding: 2px 6px; border-radius: 12px; font-size: 0.7em; font-weight: bold; box-shadow: 0 2px 5px rgba(255, 68, 68, 0.4);">DNF</span>';
-    } else if (statutValue === 'FINISHER' || result.tours >= 7) {
+    } else if (statutValue === 'FINISHER' || (tbodySelector === '.results-table-explorer' && result.tours >= 7)) {
       rankHtml += ' <span style="background: #f7c627; color: white; padding: 2px 6px; border-radius: 12px; font-size: 0.7em; font-weight: bold; box-shadow: 0 2px 5px rgba(76, 175, 80, 0.4);">FINISHER</span>';
     } else if (statutValue === 'DNS' || result.tours === 'DNS') {
       rankHtml += ' <span style="background: #888888; color: white; padding: 2px 6px; border-radius: 12px; font-size: 0.7em; font-weight: bold; box-shadow: 0 2px 5px rgba(136, 136, 136, 0.4);">DNS</span>';
