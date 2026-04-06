@@ -232,7 +232,6 @@ function displayResults(results, tbodySelector = '.results-table tbody') {
     'tessin': 'Tessin.png',
     'suisse': 'Suisse.webp',
     'zurich': 'Zurich.png',
-    'zürich': 'Zurich.png'
   };
   
   results.forEach((result, index) => {
