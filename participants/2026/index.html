@@ -299,8 +299,7 @@
           </p>
 
           
-            <p>Chargement des résultats en direct...</p>
-          </div>
+            
 
           <div class="results-table">
             <table>
@@ -972,7 +971,33 @@
                 </tr>
               </tbody>
             </table>
+            </div>
+
+<h2 class="section-title">Statistiques de l'édition</h2>
+          <div class="facilities-grid">
+            <div class="facility-item">
+              <i class="fa-solid fa-clock" style="color: orange"></i>
+              <div class="facility-text">
+                <strong>Durée totale</strong>
+                <p id="stat-duration">48 heures</p>
+              </div>
+            </div>
+            <div class="facility-item">
+              <i class="fa-solid fa-route" style="color: orange"></i>
+              <div class="facility-text">
+                <strong>Distance cumulée</strong>
+                <p id="stat-distance">7166.25 km</p>
+              </div>
+            </div>
           </div>
+
+          <h3 class="section-subtitle">
+            Répartition des coureurs par boucle complétée
+          </h3>
+          <div class="chart-container">
+            <canvas id="lapsChart"></canvas>
+          </div>
+
         </div>
 
         <div class="info-section explorer-theme">
@@ -982,8 +1007,7 @@
           </p>
 
           
-            <p>Chargement des résultats en direct...</p>
-          </div>
+            
 
           <div class="results-table" id="explorer-table">
             <table>
@@ -1695,36 +1719,9 @@
               </tbody>
             </table>
           </div>
-        </div>
-
-        <div class="info-section">
-          <h2 class="section-title">Statistiques de l'édition</h2>
-          <div class="facilities-grid">
-            <div class="facility-item">
-              <i class="fa-solid fa-clock" style="color: orange"></i>
-              <div class="facility-text">
-                <strong>Durée totale</strong>
-                <p id="stat-duration">48 heures</p>
-              </div>
-            </div>
-            <div class="facility-item">
-              <i class="fa-solid fa-route" style="color: orange"></i>
-              <div class="facility-text">
-                <strong>Distance cumulée</strong>
-                <p id="stat-distance">7166.25 km</p>
-              </div>
-            </div>
-          </div>
-
-          <h3 class="section-subtitle">
-            Répartition des coureurs par boucle complétée
-          </h3>
-          <div class="chart-container">
-            <canvas id="lapsChart"></canvas>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
     <!--Footer-->
     <footer class="footer bg-black">
