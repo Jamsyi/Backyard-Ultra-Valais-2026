@@ -287,9 +287,9 @@ function displayResults(results, tbodySelector = '.results-table tbody') {
       <td>${result.club}</td>
       <td>${result.dossard}</td>
       <td>${result.tours}</td>
+      <td>${result.allure}</td>
       <td>${result.tempsMoyen}</td>
       <td>${result.tempsTotal}</td>
-      <td>${result.allure}</td>
     `;
     
     tbody.appendChild(tr);
