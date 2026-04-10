@@ -13,7 +13,7 @@
  */
 
 // ====== CONFIGURE ME (Newsletter) ======
-var NEWSLETTER_SHEET_ID = "1B_anNLLmTvwQ-y7_GITXvjYU4EJZaaG4mD7VvtKOstg"; // e.g. 1AbCdEf... from Sheet URL
+var NEWSLETTER_SHEET_ID = "1SNfXPwxZIyXrhtmtX6OigW0N1gT7CfT1_erfod4rs-M";. 1AbCdEf... from Sheet URL
 var NEWSLETTER_SHEET_NAME = "Newsletter";
 // =======================================
 

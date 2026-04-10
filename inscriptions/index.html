@@ -1,6 +1,20 @@
 <!doctype html>
 <html lang="fr">
   <head>
+    <!-- Google tag (gtag.js) -->
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=G-9SWHYCJD28"
+    ></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+
+      gtag("config", "G-9SWHYCJD28");
+    </script>
     <script>
       // Prevent navbar flash by setting class before render
       document.documentElement.classList.add("has-header-page");
@@ -180,64 +194,18 @@
 
     <main class="inscriptions-fullscreen" role="main">
       <div class="blur-shell" aria-labelledby="inscriptions-title">
-        <h1 id="inscriptions-title" class="page-head">Inscriptions 2026</h1>
-        <p class="sub-head">Choisis ton format</p>
-        <div class="formats-wrapper">
-          <a
-            href="#"
-            class="inscription-format"
-            data-img="../images/infinity.png"
-            data-price="65"
-            aria-disabled="true"
-            tabindex="0"
-          >
-            <div class="format-content">
-              <img
-                src="../images/infinity.png"
-                alt="Format Infinity"
-                class="format-logo"
-              />
-              <h2>INFINITY <span class="format-by">by Baobab Energy</span></h2>
-              <p>Boucles illimitées. Solo. Dernier debout.</p>
-            </div>
-          </a>
-          <a
-            href="#"
-            class="inscription-format"
-            data-img="../images/explorer.png"
-            data-price="40"
-            aria-disabled="true"
-            tabindex="0"
-          >
-            <div class="format-content">
-              <img
-                src="../images/explorer.png"
-                alt="Format Explorer"
-                class="format-logo"
-              />
-              <h2>
-                EXPLORER
-                <span class="format-by">by Le Relais du Petit Bourg</span>
-              </h2>
-              <p>Format découverte sur nombre de boucles limité.</p>
-            </div>
-          </a>
-        </div>
-        <p class="soon-note"></p>
+        <h1 id="inscriptions-title" class="page-head">Inscriptions Automne</h1>
+
         <!-- Formulaire caché -->
-        <div class="registration-form-wrapper" hidden>
-          <button
-            type="button"
-            class="back-to-formats"
-            aria-label="Retour aux formats"
-          >
-            ← Retour
-          </button>
-          <h2 class="form-title">
-            Inscription <span class="selected-format-label"></span>
-          </h2>
+        <div class="registration-form-wrapper">
+          <h2 class="form-title">Inscription</h2>
           <form id="inscription-form" action="#" method="post" novalidate>
-            <input type="hidden" name="format" id="selected-format-input" />
+            <input
+              type="hidden"
+              name="format"
+              id="selected-format-input"
+              value="Automne"
+            />
             <!-- Honeypot anti-spam field (leave empty) -->
             <div
               style="
@@ -409,7 +377,7 @@
             </fieldset>
             <div class="form-actions">
               <!-- Infinity-only optional Poké Bowl: single embedded box with toggle + conditional options -->
-              <div class="form-row" id="poke-bowl-box" hidden>
+              <div class="form-row" id="poke-bowl-box">
                 <label
                   >Souhaites-tu profiter d'un Poké Bowl cuisiné par Happy Bowl
                   (Sion) ?</label
@@ -483,9 +451,15 @@
                   >.
                 </p>
               </div>
-              <button type="button" id="go-payment-btn" class="submit-btn">
-                Passer au paiement
-                <span class="price-tag" id="payment-price"></span>
+              <button
+                type="button"
+                id="go-payment-btn"
+                class="submit-btn"
+                disabled
+                style="opacity: 0.5; cursor: not-allowed"
+              >
+                Inscriptions fermées
+                <!-- <span class="price-tag" id="payment-price">65 CHF</span> -->
               </button>
               <p class="form-hint">* Champs obligatoires.</p>
             </div>
@@ -708,14 +682,6 @@
     <script src="../js/main.js"></script>
     <script>
       (function () {
-        // Scope to format cards only (avoid payment cards)
-        const formatLinks = document.querySelectorAll(
-          ".formats-wrapper .inscription-format",
-        );
-        const formatsWrapper = document.querySelector(".formats-wrapper");
-        const soonNote = document.querySelector(".soon-note");
-        const pageHead = document.getElementById("inscriptions-title");
-        const subHeadEl = document.querySelector(".sub-head");
         const formWrapper = document.querySelector(
           ".registration-form-wrapper",
         );
@@ -724,24 +690,63 @@
         const defaultGoPaymentText = goPaymentBtn
           ? goPaymentBtn.textContent
           : "Passer au paiement";
-        const selectedFormatInput = document.getElementById(
-          "selected-format-input",
-        );
-        const selectedFormatLabel = document.querySelector(
-          ".selected-format-label",
-        );
-        const paymentPriceSpan = document.getElementById("payment-price");
-        const paymentSectionPrice = document.getElementById(
-          "payment-section-price",
-        );
-        const summary = document.getElementById("selected-summary");
-        const summaryFormat = document.getElementById("summary-format");
-        const summaryPrice = document.getElementById("summary-price");
-        const backBtn = document.querySelector(".back-to-formats");
         const waitlistNote = document.getElementById("waitlist-note");
-        // Persist selected format & price across steps (incl. dev button)
-        let currentFormatName = "";
-        let currentBasePrice = 0;
+
+        const BOWL_FEE = 15;
+        const BASE_PRICE = 65;
+
+        // --- Poke Bowl UI Logic ---
+        const bowlBox = document.getElementById("poke-bowl-box");
+        const optionsRow = document.getElementById("poke-bowl-options");
+
+        if (bowlBox && optionsRow) {
+          const wantsRadios = bowlBox.querySelectorAll(
+            'input[name="poke_bowl_wants"]',
+          );
+          const dishRadios = optionsRow.querySelectorAll(
+            'input[name="poke_bowl"]',
+          );
+
+          function updateOptionsVisibility() {
+            const wants = bowlBox.querySelector(
+              'input[name="poke_bowl_wants"]:checked',
+            )?.value;
+            const show = wants === "Oui";
+
+            optionsRow.hidden = !show;
+            optionsRow.style.display = show ? "" : "none";
+
+            if (show) {
+              optionsRow.removeAttribute("hidden");
+              dishRadios.forEach((r) => (r.required = true));
+            } else {
+              optionsRow.setAttribute("hidden", "");
+              dishRadios.forEach((r) => {
+                r.required = false;
+                r.checked = false;
+              });
+            }
+            updateGoPaymentPrice();
+          }
+
+          wantsRadios.forEach((r) => {
+            r.addEventListener("change", updateOptionsVisibility);
+          });
+        }
+
+        function updateGoPaymentPrice() {
+          let total = BASE_PRICE;
+          const wants = bowlBox?.querySelector(
+            'input[name="poke_bowl_wants"]:checked',
+          )?.value;
+          if (wants === "Oui") {
+            total += BOWL_FEE;
+          }
+          const priceTag = document.getElementById("payment-price");
+          if (priceTag) {
+            priceTag.textContent = total + " CHF";
+          }
+        }
 
         function showWaitlistOnly() {
           const choiceWrapper = document.querySelector(
@@ -758,74 +763,6 @@
           }
         }
 
-        // Dynamic pricing by date (inclusive ranges)
-        function makeLocalDate(y, m, d) {
-          // Use local noon to avoid DST midnight edge-cases
-          return new Date(y, m - 1, d, 12, 0, 0, 0);
-        }
-
-        const PRICING = {
-          INFINITY: [
-            {
-              label: "Early Bird",
-              price: 60,
-              start: makeLocalDate(2026, 1, 9),
-              end: makeLocalDate(2026, 1, 31),
-            },
-            {
-              label: "Standard",
-              price: 65,
-              start: makeLocalDate(2026, 2, 1),
-              end: makeLocalDate(2026, 3, 7),
-            },
-            {
-              label: "Last Chance",
-              price: 70,
-              start: makeLocalDate(2026, 3, 8),
-              end: makeLocalDate(2026, 4, 2),
-            },
-          ],
-          EXPLORER: [
-            {
-              label: "Early Bird",
-              price: 35,
-              start: makeLocalDate(2026, 1, 9),
-              end: makeLocalDate(2026, 1, 31),
-            },
-            {
-              label: "Standard",
-              price: 40,
-              start: makeLocalDate(2026, 2, 1),
-              end: makeLocalDate(2026, 3, 7),
-            },
-            {
-              label: "Last Chance",
-              price: 45,
-              start: makeLocalDate(2026, 3, 8),
-              end: makeLocalDate(2026, 4, 2),
-            },
-          ],
-        };
-
-        function resolveFormatKey(name) {
-          const n = String(name || "").toUpperCase();
-          if (n.includes("INFINITY")) return "INFINITY";
-          if (n.includes("EXPLORER")) return "EXPLORER";
-          return "";
-        }
-
-        function getPriceInfo(formatName, now = new Date()) {
-          const key = resolveFormatKey(formatName);
-          const tiers = PRICING[key] || [];
-          if (!tiers.length) return { label: "", price: 0 };
-          for (const t of tiers) {
-            if (now >= t.start && now <= t.end) return t;
-          }
-          // Fallbacks: before first → first tier; after last → last tier
-          if (now < tiers[0].start) return tiers[0];
-          return tiers[tiers.length - 1];
-        }
-
         function initPaymentCards() {
           const choiceWrapper = document.querySelector(
             ".payment-choices-wrapper",
@@ -835,17 +772,17 @@
           );
           const twintDetails = document.getElementById("payment-details-twint");
           const bankDetails = document.getElementById("payment-details-bank");
-          const cards = document.querySelectorAll(
-            ".payment-choice-card.inscription-format",
-          );
+          const cards = document.querySelectorAll(".payment-choice-card");
+
           if (!choiceWrapper || !detailsWrapper || !cards.length) return;
+
           // Reset view
           detailsWrapper.hidden = true;
           choiceWrapper.hidden = false;
-          if (formWrapper) formWrapper.hidden = true;
-          if (formWrapper) formWrapper.style.display = "none";
-          if (formatsWrapper) formatsWrapper.style.display = "none";
-          if (soonNote) soonNote.style.display = "none";
+          if (formWrapper) {
+            formWrapper.hidden = true;
+            formWrapper.style.display = "none";
+          }
           twintDetails && (twintDetails.hidden = true);
           bankDetails && (bankDetails.hidden = true);
           if (waitlistNote) {
@@ -853,109 +790,72 @@
             waitlistNote.style.display = "none";
           }
 
-          // If INFINITY format selected, only show waitlist note
-          try {
-            const fmt =
-              currentFormatName ||
-              (summaryFormat && summaryFormat.textContent) ||
-              "";
-            if (["INFINITY", "EXPLORER"].includes(resolveFormatKey(fmt))) {
-              showWaitlistOnly();
-              return;
-            }
-          } catch (_) {}
           function showDetails(method) {
             choiceWrapper.hidden = true;
             detailsWrapper.hidden = false;
-            if (formWrapper) formWrapper.hidden = true;
-            if (formWrapper) formWrapper.style.display = "none";
-            if (formatsWrapper) formatsWrapper.style.display = "none";
-            if (soonNote) soonNote.style.display = "none";
+            if (formWrapper) {
+              formWrapper.hidden = true;
+              formWrapper.style.display = "none";
+            }
             if (waitlistNote) {
               waitlistNote.hidden = true;
               waitlistNote.style.display = "none";
             }
-            // Compute and display totals and format labels
-            const fmt =
-              currentFormatName ||
-              (summaryFormat && summaryFormat.textContent) ||
-              "";
-            const paySummaryPriceEl = document.getElementById(
-              "payment-summary-price",
-            );
-            const base =
-              parseFloat(
-                String(paySummaryPriceEl?.textContent || "").replace(
-                  /[^0-9.]/g,
-                  "",
-                ),
-              ) ||
-              0 ||
-              currentBasePrice ||
-              parseFloat(
-                String(
-                  (summaryPrice && summaryPrice.textContent) || "0",
-                ).replace(/[^0-9.]/g, ""),
-              ) ||
-              0;
-            // Add Poké Bowl fee (+15 CHF) only if INFINITY and user selected "Oui"
+
+            // Calculate final price with optionally bowl fee
+            let totalBase = BASE_PRICE;
             const wantsBowl =
               (document.querySelector('input[name="poke_bowl_wants"]:checked')
                 ?.value || "") === "Oui";
-            const allowsBowl = /(INFINITY|EXPLORER)/.test(
-              String(fmt).toUpperCase(),
-            );
-            const bowlFee = allowsBowl && wantsBowl ? 15 : 0;
+            const bowlFee = wantsBowl ? BOWL_FEE : 0;
+
             const twTotalEl = document.getElementById("twint-total");
             const bkTotalEl = document.getElementById("bank-total");
             const twFmtEl = document.getElementById("twint-format");
             const bkFmtEl = document.getElementById("bank-format");
             const twExtrasEl = document.getElementById("twint-extras");
             const bkExtrasEl = document.getElementById("bank-extras");
+
             const feeTwint = 1;
             const feeBank = 0;
-            // Always compute both totals to avoid any 0 display
-            const twTotal = Math.round(base + bowlFee + feeTwint);
-            const bkTotal = Math.round(base + bowlFee + feeBank);
+
+            const twTotal = Math.round(totalBase + bowlFee + feeTwint);
+            const bkTotal = Math.round(totalBase + bowlFee + feeBank);
+
             if (twTotalEl) twTotalEl.textContent = String(twTotal);
             if (bkTotalEl) bkTotalEl.textContent = String(bkTotal);
+
+            const fmt = "Automne";
             if (twFmtEl) twFmtEl.textContent = fmt;
             if (bkFmtEl) bkFmtEl.textContent = fmt;
-            // Extras line for Poké Bowl under total price
+
             let extrasText = "";
-            if (allowsBowl && wantsBowl) {
+            if (wantsBowl) {
               const dish = (
                 document.querySelector('input[name="poke_bowl"]:checked')
                   ?.value || ""
               ).trim();
               extrasText = `Poké Bowl${dish ? ` – ${dish}` : ""} (+15 CHF)`;
             }
+
             if (twExtrasEl) {
-              if (extrasText) {
-                twExtrasEl.textContent = extrasText;
-                twExtrasEl.hidden = false;
-              } else {
-                twExtrasEl.hidden = true;
-              }
+              twExtrasEl.textContent = extrasText;
+              twExtrasEl.hidden = !extrasText;
             }
             if (bkExtrasEl) {
-              if (extrasText) {
-                bkExtrasEl.textContent = extrasText;
-                bkExtrasEl.hidden = false;
-              } else {
-                bkExtrasEl.hidden = true;
-              }
+              bkExtrasEl.textContent = extrasText;
+              bkExtrasEl.hidden = !extrasText;
             }
+
             if (method === "twint") {
               if (twintDetails) twintDetails.hidden = false;
               if (bankDetails) bankDetails.hidden = true;
-              // Bind popup window for TWINT payment
+
               const twLink = document.getElementById("twint-pay-link");
               if (twLink && !twLink.dataset.popupBound) {
                 twLink.addEventListener("click", (e) => {
                   e.preventDefault();
                   const url = twLink.href;
-                  // Compute a smaller popup anchored to the right side
                   const winX =
                     typeof window.screenX === "number" ? window.screenX : 0;
                   const winY =
@@ -964,11 +864,6 @@
                     typeof window.outerWidth === "number"
                       ? window.outerWidth
                       : window.innerWidth;
-                  const outerH =
-                    typeof window.outerHeight === "number"
-                      ? window.outerHeight
-                      : window.innerHeight;
-                  const margin = 16;
                   const popupW = Math.max(
                     360,
                     Math.min(520, Math.floor(window.innerWidth * 0.35)),
@@ -977,23 +872,11 @@
                     480,
                     Math.min(720, Math.floor(window.innerHeight * 0.85)),
                   );
-                  let left = winX + outerW - popupW - margin;
-                  let top = winY + margin;
-                  // Fallbacks to keep on screen
-                  if (left < 0) left = margin;
-                  if (top < 0) top = margin;
-                  const features = [
-                    "toolbar=no",
-                    "location=no",
-                    "status=no",
-                    "menubar=no",
-                    "scrollbars=yes",
-                    "resizable=yes",
-                    `width=${popupW}`,
-                    `height=${popupH}`,
-                    `left=${left}`,
-                    `top=${top}`,
-                  ].join(",");
+                  let left = winX + outerW - popupW - 16;
+                  let top = winY + 16;
+                  if (left < 0) left = 16;
+                  if (top < 0) top = 16;
+                  const features = `toolbar=no,location=no,status=no,menubar=no,scrollbars=yes,resizable=yes,width=${popupW},height=${popupH},left=${left},top=${top}`;
                   const w = window.open(url, "twintPayment", features);
                   if (w) {
                     try {
@@ -1007,11 +890,13 @@
               if (twintDetails) twintDetails.hidden = true;
               if (bankDetails) bankDetails.hidden = false;
             }
+
             window.scrollTo({
               top: detailsWrapper.offsetTop - 80,
               behavior: "smooth",
             });
           }
+
           cards.forEach((card) => {
             const method = card.getAttribute("data-method") || "";
             card.addEventListener("click", (e) => {
@@ -1025,366 +910,136 @@
               }
             });
           });
-          // Back button removed per request; payment step remains focused
         }
-
-        function selectFormat(link) {
-          const formatName = link.querySelector("h2").textContent.trim();
-          // Dynamic date-based price with fallback to data-price
-          const tier = getPriceInfo(formatName);
-          const fallbackPrice =
-            parseFloat(
-              String(link.dataset.price || "").replace(/[^0-9.]/g, ""),
-            ) || 0;
-          const priceNum =
-            typeof tier.price === "number" && tier.price > 0
-              ? tier.price
-              : fallbackPrice;
-          const priceStr = String(priceNum);
-          // Update state for later steps
-          currentFormatName = formatName;
-          currentBasePrice = priceNum;
-          selectedFormatInput.value = formatName;
-          selectedFormatLabel.textContent = formatName;
-          paymentPriceSpan.textContent = priceStr + " CHF";
-          if (paymentSectionPrice) paymentSectionPrice.textContent = priceStr;
-          // Guard summary elements (they may be absent), avoid runtime errors
-          if (summaryFormat) summaryFormat.textContent = formatName;
-          if (summaryPrice) summaryPrice.textContent = priceStr;
-          if (summary) summary.hidden = false;
-          // Show the form: remove both hidden attribute and any inline display:none
-          formWrapper.hidden = false;
-          if (formWrapper) {
-            try {
-              formWrapper.removeAttribute("hidden");
-            } catch (_) {}
-            formWrapper.style.display = "";
-          }
-          formatsWrapper.style.display = "none";
-          soonNote.style.display = "none";
-          // Show Poké Bowl section for Infinity and Explorer
-          // Poké Bowl: single embedded box + conditional options
-          const bowlBox = document.getElementById("poke-bowl-box");
-          const optionsRow = document.getElementById("poke-bowl-options");
-          // Allow Poké Bowl for both INFINITY and EXPLORER
-          const allowsBowl = /(INFINITY|EXPLORER)/.test(
-            formatName.toUpperCase(),
-          );
-          if (bowlBox && optionsRow) {
-            // Show only for allowed formats
-            if (allowsBowl) {
-              bowlBox.hidden = false;
-              bowlBox.style.display = "";
-              try {
-                bowlBox.removeAttribute("hidden");
-              } catch (_) {}
-            } else {
-              bowlBox.hidden = true;
-              bowlBox.style.display = "none";
-              try {
-                bowlBox.setAttribute("hidden", "");
-              } catch (_) {}
-            }
-            optionsRow.hidden = true;
-            optionsRow.style.display = "none";
-            try {
-              optionsRow.setAttribute("hidden", "");
-            } catch (_) {}
-            // Reset and wire radios
-            const wantsRadios = bowlBox.querySelectorAll(
-              'input[name="poke_bowl_wants"]',
-            );
-            const dishRadios = optionsRow.querySelectorAll(
-              'input[name="poke_bowl"]',
-            );
-            wantsRadios.forEach((r) => {
-              r.checked = false;
-              r.disabled = !allowsBowl;
-              r.required = allowsBowl;
-            });
-            dishRadios.forEach((r) => {
-              r.checked = false;
-              r.required = false;
-              r.disabled = !allowsBowl;
-            });
-            function updateOptionsVisibility() {
-              const wants = bowlBox.querySelector(
-                'input[name="poke_bowl_wants"]:checked',
-              )?.value;
-              const show = wants === "Oui";
-              optionsRow.hidden = !show;
-              optionsRow.style.display = show ? "" : "none";
-              try {
-                if (show) optionsRow.removeAttribute("hidden");
-                else optionsRow.setAttribute("hidden", "");
-              } catch (_) {}
-              dishRadios.forEach((r) => {
-                r.required = show;
-                if (!show) r.checked = false;
-              });
-            }
-            if (allowsBowl) {
-              wantsRadios.forEach((r) =>
-                r.addEventListener("change", updateOptionsVisibility),
-              );
-            }
-          }
-          window.scrollTo({
-            top: formWrapper.offsetTop - 80,
-            behavior: "smooth",
-          });
-        }
-
-        // Block INFINITY registrations: show message and prevent selection
-        const INFINITY_CLOSED_MSG =
-          "Les inscriptions au format INFINITY sont fermées.";
-        formatLinks.forEach((link) => {
-          const isInfinity = (link.querySelector("h2")?.textContent || "")
-            .toUpperCase()
-            .includes("INFINITY");
-          if (isInfinity) {
-            // Visual: grey out the Infinity card
-            link.classList.add("infinity-closed");
-            // Reinstate disabled semantics if removed elsewhere
-            try {
-              link.setAttribute("aria-disabled", "true");
-            } catch (_) {}
-          }
-          function showClosedMessage() {
-            if (soonNote) {
-              soonNote.textContent = INFINITY_CLOSED_MSG;
-              soonNote.style.display = "";
-              soonNote.style.color = "#d93025";
-              soonNote.style.fontWeight = "600";
-            }
-          }
-          // Use capture to intercept before global handlers in main.js
-          link.addEventListener(
-            "click",
-            (e) => {
-              e.preventDefault();
-              if (isInfinity) {
-                // Block other click handlers from running
-                try {
-                  e.stopImmediatePropagation();
-                } catch (_) {}
-                try {
-                  e.stopPropagation();
-                } catch (_) {}
-                showClosedMessage();
-                return; // Block selection
-              }
-              // Permettre l'ouverture même si aria-disabled = true
-              selectFormat(link);
-            },
-            true,
-          );
-          link.addEventListener("keypress", (e) => {
-            if (e.key === "Enter" || e.key === " ") {
-              e.preventDefault();
-              if (isInfinity) {
-                showClosedMessage();
-                return; // Block selection
-              }
-              selectFormat(link);
-            }
-          });
-        });
-
-        backBtn.addEventListener("click", () => {
-          formWrapper.hidden = true;
-          if (formWrapper) formWrapper.style.display = "none";
-          paymentSection.hidden = true;
-          if (paymentSection) paymentSection.style.display = "none";
-          formatsWrapper.style.display = "";
-          soonNote.style.display = "";
-          if (pageHead) pageHead.style.display = "";
-          if (subHeadEl) subHeadEl.style.display = "";
-          summary.hidden = true;
-          const bowlBox = document.getElementById("poke-bowl-box");
-          const optionsRow = document.getElementById("poke-bowl-options");
-          if (bowlBox && optionsRow) {
-            bowlBox.hidden = true;
-            optionsRow.hidden = true;
-            const wantsRadios = bowlBox.querySelectorAll(
-              'input[name="poke_bowl_wants"]',
-            );
-            const dishRadios = optionsRow.querySelectorAll(
-              'input[name="poke_bowl"]',
-            );
-            wantsRadios.forEach((r) => {
-              r.checked = false;
-              r.disabled = false;
-              r.required = false;
-            });
-            dishRadios.forEach((r) => {
-              r.checked = false;
-              r.required = false;
-              r.disabled = false;
-            });
-          }
-          window.scrollTo({
-            top: formatsWrapper.offsetTop - 80,
-            behavior: "smooth",
-          });
-        });
 
         function showPaymentSection() {
           if (goPaymentBtn) {
             goPaymentBtn.disabled = false;
-            goPaymentBtn.textContent = defaultGoPaymentText;
+            goPaymentBtn.textContent = "Passer au paiement";
           }
-          // Clear other steps: hide formats and form, hide soon note and summary
-          if (formatsWrapper) formatsWrapper.style.display = "none";
-          if (soonNote) soonNote.style.display = "none";
-          if (summary) summary.hidden = true;
-          formWrapper.hidden = true;
-          if (formWrapper) formWrapper.style.display = "none";
-          if (pageHead) pageHead.style.display = "none";
-          if (subHeadEl) subHeadEl.style.display = "none";
+          if (formWrapper) {
+            formWrapper.hidden = true;
+            formWrapper.style.display = "none";
+          }
+
           paymentSection.hidden = false;
-          if (paymentSection) paymentSection.style.display = "";
-          // Populate payment summary with selected format and base price
-          try {
-            const psFmt = document.getElementById("payment-summary-format");
-            const psPrice = document.getElementById("payment-summary-price");
-            const fmt = currentFormatName || summaryFormat?.textContent || "";
-            const base =
-              currentBasePrice ||
-              parseFloat(
-                String(summaryPrice?.textContent || "0").replace(
-                  /[^0-9.]/g,
-                  "",
-                ),
-              ) ||
-              0;
-            if (psFmt) psFmt.textContent = fmt;
-            if (psPrice) psPrice.textContent = String(base);
-          } catch (_) {}
-          // If INFINITY format selected, show waitlist and skip methods
-          try {
-            const fmt = currentFormatName || summaryFormat?.textContent || "";
-            if (["INFINITY", "EXPLORER"].includes(resolveFormatKey(fmt))) {
-              showWaitlistOnly();
-            } else {
-              try {
-                initPaymentCards();
-              } catch (_) {}
-            }
-          } catch (_) {
-            try {
-              initPaymentCards();
-            } catch (_) {}
-          }
+          paymentSection.style.display = "";
+
+          const psFmt = document.getElementById("payment-summary-format");
+          const psPrice = document.getElementById("payment-summary-price");
+          let totalBase = BASE_PRICE;
+          const wantsBowl =
+            (document.querySelector('input[name="poke_bowl_wants"]:checked')
+              ?.value || "") === "Oui";
+          if (wantsBowl) totalBase += BOWL_FEE;
+
+          if (psFmt) psFmt.textContent = "Automne";
+          if (psPrice) psPrice.textContent = String(totalBase);
+
+          initPaymentCards();
+
           window.scrollTo({
             top: paymentSection.offsetTop - 80,
             behavior: "smooth",
           });
         }
 
-        // Dev payment button removed
+        if (goPaymentBtn) {
+          goPaymentBtn.addEventListener("click", () => {
+            const form = document.getElementById("inscription-form");
+            if (!form.checkValidity()) {
+              form.reportValidity();
+              return;
+            }
 
-        goPaymentBtn.addEventListener("click", () => {
-          const form = document.getElementById("inscription-form");
-          // Valider le formulaire avant de passer au paiement
-          if (!form.checkValidity()) {
-            form.reportValidity();
-            return;
-          }
-          // Envoi au Google Apps Script avant affichage paiement
-          goPaymentBtn.disabled = true;
-          goPaymentBtn.textContent = "Envoi…";
-          // Construire les données à envoyer (JSON). Si un fichier est présent, on l'encode en base64.
-          const fd = new FormData(form);
-          const consent = form.querySelector("#agree-rules")?.checked
-            ? "yes"
-            : "no";
-          const payload = {};
-          for (const [k, v] of fd.entries()) {
-            if (k === "parental_doc") continue;
-            payload[k] = typeof v === "string" ? v : String(v);
-          }
-          payload["agree_rules"] = consent;
-          const fileInput = form.querySelector("#parental_doc");
-          const file =
-            fileInput && fileInput.files && fileInput.files[0]
-              ? fileInput.files[0]
-              : null;
+            goPaymentBtn.disabled = true;
+            goPaymentBtn.textContent = "Envoi…";
 
-          // Fallback si URL non configurée
-          const url =
-            typeof GOOGLE_SHEETS_WEB_APP_URL !== "undefined" &&
-            GOOGLE_SHEETS_WEB_APP_URL
-              ? GOOGLE_SHEETS_WEB_APP_URL
-              : "";
+            const fd = new FormData(form);
+            const payload = {};
+            for (const [k, v] of fd.entries()) {
+              if (k === "parental_doc") continue;
+              payload[k] = typeof v === "string" ? v : String(v);
+            }
+            payload["agree_rules"] = form.querySelector("#agree-rules")?.checked
+              ? "yes"
+              : "no";
 
-          const proceedToPayment = () => {
-            showPaymentSection();
-          };
+            const fileInput = form.querySelector("#parental_doc");
+            const file =
+              fileInput && fileInput.files && fileInput.files[0]
+                ? fileInput.files[0]
+                : null;
 
-          if (!url) {
-            console.warn(
-              "GOOGLE_SHEETS_WEB_APP_URL manquant - passage direct au paiement",
-            );
-            proceedToPayment();
-            return;
-          }
+            const url =
+              typeof GOOGLE_SHEETS_WEB_APP_URL !== "undefined" &&
+              GOOGLE_SHEETS_WEB_APP_URL
+                ? GOOGLE_SHEETS_WEB_APP_URL
+                : "";
 
-          const sendPayload = (pl) => {
-            fetch(url, {
-              method: "POST",
-              headers: { "Content-Type": "text/plain;charset=UTF-8" }, // CORS-safelisted; le serveur parse JSON même en text/plain
-              body: JSON.stringify(pl),
-              mode: "no-cors",
-            })
-              .then(() => {
-                proceedToPayment();
+            const proceedToPayment = () => showPaymentSection();
+
+            if (!url) {
+              console.warn(
+                "GOOGLE_SHEETS_WEB_APP_URL manquant - passage direct au paiement",
+              );
+              proceedToPayment();
+              return;
+            }
+
+            const sendPayload = (pl) => {
+              fetch(url, {
+                method: "POST",
+                headers: { "Content-Type": "text/plain;charset=UTF-8" },
+                body: JSON.stringify(pl),
+                mode: "no-cors",
               })
-              .catch((err) => {
-                console.warn("Erreur envoi formulaire", err);
-                proceedToPayment();
-              });
-          };
+                .then(() => proceedToPayment())
+                .catch((err) => {
+                  console.warn("Erreur envoi formulaire", err);
+                  proceedToPayment();
+                });
+            };
 
-          if (file) {
-            const reader = new FileReader();
-            reader.onload = () => {
-              try {
-                const result = String(reader.result || "");
-                const comma = result.indexOf(",");
-                const base64 = comma >= 0 ? result.slice(comma + 1) : result;
-                payload.parental_doc = {
-                  filename: file.name,
-                  contentType: file.type || "application/octet-stream",
-                  base64: base64,
-                };
-              } catch (e) {
-                console.warn("Lecture fichier échouée", e);
-              }
-              sendPayload(payload);
-            };
-            reader.onerror = () => {
-              console.warn("Impossible de lire le fichier parental_doc");
-              sendPayload(payload);
-            };
-            reader.readAsDataURL(file);
-          } else {
-            // Remove Poké Bowl fields unless INFINITY and 'Oui'
-            try {
-              const fmt = (payload.format || "").toUpperCase();
+            if (file) {
+              const reader = new FileReader();
+              reader.onload = () => {
+                try {
+                  const result = String(reader.result || "");
+                  const comma = result.indexOf(",");
+                  const base64 = comma >= 0 ? result.slice(comma + 1) : result;
+                  payload.parental_doc = {
+                    filename: file.name,
+                    contentType: file.type || "application/octet-stream",
+                    base64: base64,
+                  };
+                } catch (e) {
+                  console.warn("Lecture fichier échouée", e);
+                }
+                sendPayload(payload);
+              };
+              reader.onerror = () => {
+                console.warn("Impossible de lire le fichier parental_doc");
+                sendPayload(payload);
+              };
+              reader.readAsDataURL(file);
+            } else {
               const wants = payload.poke_bowl_wants || "";
-              const allowsBowl = /(INFINITY|EXPLORER)/.test(fmt);
-              if (!allowsBowl || wants !== "Oui") {
+              if (wants !== "Oui") {
                 delete payload.poke_bowl_wants;
                 delete payload.poke_bowl;
               }
-            } catch (_) {}
-            sendPayload(payload);
-          }
-        });
-        // Sécurité: forcer masquage initial
+              sendPayload(payload);
+            }
+          });
+        }
+
+        // Setup initial visibility
         paymentSection.hidden = true;
-        formWrapper.hidden = true;
+        if (formWrapper) {
+          formWrapper.hidden = false;
+          formWrapper.style.display = "";
+        }
       })();
     </script>
   </body>
