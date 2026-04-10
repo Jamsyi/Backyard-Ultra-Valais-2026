@@ -1,7 +1,7 @@
 console.log("JavaScript file is loaded correctly.")
 
 const GOOGLE_SHEETS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycby3MvEKMPdH2f0r-WZ7mkndA0PhyKU2xs9GLNVu0PEIXjNmicb06DOPBCWEUT05yg7oGA/exec';
-const NEWSLETTER_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbwQ-n1irhuLnm8MGaXaTLxsmH0u5l9VoxtdebdGF7bkbzTIiwc9iyWoWDp8E28hfXoHtA/exec';
+const NEWSLETTER_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbyA74MiCBtLOKK0fTARqzoyX46BdVVnq2JNUQHQbj5ivakJQot6LsiYnPtCLAZD5dtr1w/exec';
 // Expose to window for scripts that reference window.GOOGLE_SHEETS_WEB_APP_URL, etc.
 try {
     window.GOOGLE_SHEETS_WEB_APP_URL = GOOGLE_SHEETS_WEB_APP_URL;
