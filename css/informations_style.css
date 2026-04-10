@@ -169,13 +169,16 @@ body.results-page .page-header {
 
 /* About page futuristic enhancements */
 .about-page .team-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 24px;
   margin-top: 30px;
 }
 
 .about-page .team-card {
+  width: calc(33.333% - 16px);
+  min-width: 250px;
   position: relative;
   background:
     radial-gradient(
@@ -248,21 +251,20 @@ body.results-page .page-header {
   margin-top: 45px;
 }
 
-/* Make single collaborator card match the width of other cards and center it */
-.collaborators-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 24px;
-  margin-top: 30px;
-}
-.collaborators-grid .team-card {
-  max-width: 300px;
+/* Make single/double collaborator cards match the width of other cards and center them */
+  .collaborators-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 18px;
+    margin-top: 30px;
+  }
+  .collaborators-grid .team-card {
+    /* Retain exactly the same width logic as the grid items */
+    max-width: none;
 }
 
 @media (max-width: 768px) {
-  .collaborators-grid {
-    display: block;
-  }
   .collaborators-grid .team-card {
     width: 100%;
     max-width: none;
@@ -285,8 +287,9 @@ body.results-page .page-header {
 }
 
 @media (max-width: 768px) {
-  .about-page .team-grid {
-    grid-template-columns: 1fr;
+  .about-page .team-card {
+    width: 100%;
+    margin-bottom: 12px;
   }
 }
 
@@ -1230,3 +1233,8 @@ body.results-page .page-header {
     font-size: 2rem;
   }
 }
+
+
+
+
+
