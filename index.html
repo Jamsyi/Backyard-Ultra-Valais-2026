@@ -204,7 +204,7 @@
           <h1 class="hero-title">
             <span class="title-top">BACKYARD ULTRA</span>
               <span class="title-bottom">VALAIS</span>
-              <span class="title-edition" style="color: #ff9800; font-size: 0.35em; font-family: 'Russo One', sans-serif; letter-spacing: 0.1em; display: block; margin-top: 10px; text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);">AUTUMN EDITION</span>
+              <span class="title-edition" style="color: var(--primary-color); font-size: 0.35em; font-family: 'Russo One', sans-serif; letter-spacing: 0.1em; display: block; margin-top: 10px; text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);">AUTUMN EDITION</span>
           </h1>
           <div class="hero-actions">
               <a
@@ -214,9 +214,10 @@
                 >Classement 2026</a
               >
               
+              
               <!-- Newsletter Button & Bubble -->
               <div style="position: relative; display: inline-block; width: 280px; max-width: 100%; box-sizing: border-box;">
-                <a href="#" id="newsletter-toggle-btn" class="inscription-btn" style="display: inline-block; width: 100%; background-color: #ff9800; border-color: #ff9800; color: white; cursor: pointer; box-sizing: border-box; text-decoration: none; text-align: center; font-family: inherit; margin: 0;">
+                <a href="#" id="newsletter-toggle-btn" class="inscription-btn" style="display: inline-block; width: 100%; background-color: var(--primary-color); border-color: var(--primary-color); color: white; cursor: pointer; box-sizing: border-box; text-decoration: none; text-align: center; font-family: inherit; margin: 0;">
                   Newsletter
                 </a>
                 <div id="newsletter-bubble" style="display: none; position: absolute; top: calc(100% + 15px); left: 50%; transform: translateX(-50%); background: #222; color: #fff; padding: 15px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.5); z-index: 100; min-width: 260px; text-align: center;">
@@ -224,7 +225,7 @@
                   <p style=" margin-bottom: 10px; line-height: 1.3;">Reçois les infos relatives à l'Autumn Edition !</p>
                   <form id="subscribe-form" style="display: flex; gap: 8px; margin-bottom: 0;">
                     <input type="email" id="subscribe-email" placeholder="Votre email" required style="flex: 1; padding: 8px; border: 1px solid #444; background: #333; color: white; border-radius: 4px; " />
-                    <button type="button" class="subscribe-btn" style="background: #ff9800; color: white; border: none; padding: 0 12px; border-radius: 4px; cursor: pointer;"><i class="fa-solid fa-paper-plane"></i></button>
+                    <button type="button" class="subscribe-btn" style="background: var(--primary-color); color: white; border: none; padding: 0 12px; border-radius: 4px; cursor: pointer;"><i class="fa-solid fa-paper-plane"></i></button>
                   </form>
                   <div class="subscribe-status" style=" color: #aaa; margin-top: 8px; min-height: 1.2em;"></div>
                 </div>
@@ -289,7 +290,7 @@
           </div>
           <div class="info-item">
             <i class="fa-solid fa-clock fa-3x"></i>
-            <p>TBD</p>
+            <p>10h00</p>
           </div>
         </div>
       </div>
@@ -356,7 +357,7 @@
                     class="format-photo"
                   />
                   <img
-                    src="images/infinity.png"
+                    src="images/infinity-automn.png"
                     alt=""
                     class="format-icon"
                     aria-hidden="true"
@@ -365,7 +366,7 @@
               </div>
               <div class="format-content">
                 <h2 class="format-title">
-                  INFINITY <span class="format-by">by Baobab Energy</span>
+                  INFINITY
                 </h2>
                 <p class="format-description">
                   Format phare de l'événement, celui-ci se range parfaitement
@@ -380,7 +381,7 @@
                 <div class="format-metrics">
                   <div class="metric">
                     <span class="label">Départ</span
-                    ><span class="value">3 Avril 12:00</span>
+                    ><span class="value">17 Octobre 10:00</span>
                   </div>
                   <div class="metric">
                     <span class="label">Limite</span
@@ -388,35 +389,11 @@
                   </div>
                   <div class="metric">
                     <span class="label">Participants</span
-                    ><span class="value">Max 50</span>
+                    ><span class="value">Max 100</span>
                   </div>
                   <div class="metric">
-                    <span class="label">Prix (actuel)</span
-                    ><span class="value">60 CHF</span>
-                  </div>
-                </div>
-                <div class="tariff-card">
-                  <div class="tariff-title">Tarifs progressifs</div>
-                  <div class="tariff-bar">
-                    <div class="tariff-fill" style="width: 2%"></div>
-                    <div class="tariff-marker"></div>
-                  </div>
-                  <div class="tariff-grid">
-                    <div class="tariff-col">
-                      <div class="tier-name">Early Bird</div>
-                      <div class="tier-price">60 CHF</div>
-                      <div class="tier-dates">10.01 - 31.01</div>
-                    </div>
-                    <div class="tariff-col">
-                      <div class="tier-name">Standard</div>
-                      <div class="tier-price">65 CHF</div>
-                      <div class="tier-dates">01.02 - 07.03</div>
-                    </div>
-                    <div class="tariff-col">
-                      <div class="tier-name">Last Chance</div>
-                      <div class="tier-price">70 CHF</div>
-                      <div class="tier-dates">08.03 - 02.04</div>
-                    </div>
+                    <span class="label">Prix</span
+                    ><span class="value">70 CHF</span>
                   </div>
                 </div>
                 <div class="btn-container text-center">
@@ -453,25 +430,16 @@
               <div class="format-content">
                 <h3 class="format-title">
                   EXPLORER
-                  <span class="format-by">by Le Relais du Petit Bourg</span>
                 </h3>
                 <p class="format-description">
-                  Comme notre format INFINITY est limité à seulement 50
-                  participants cette année encore, nous nous sommes demandé
-                  comment nous pourrions accueillir plus de monde. C'est comme
-                  ça qu'est né le format EXPLORER : une course pour découvrir
-                  l'ultra-endurance et la Backyard Ultra, ou tout simplement
-                  pour sortir de ses sentiers battus le temps d'une journée.<br />
-                  Les règles sont les mêmes que pour le format INFINITY. Seule
-                  différence : vous vous inscrivez ici pour, au maximum, 7
-                  boucles, ce qui fait tout de même plus de 46 km. De plus, vous
-                  n'aurez accès qu'à la zone de repos extérieure et non la zone
-                  intérieure.
+                  Une course pour découvrir l'ultra-endurance et la Backyard Ultra, ou tout simplement pour sortir de ses sentiers battus le temps d'une journée.<br />
+                  Les règles sont les mêmes que pour le format INFINITY. Seule différence : vous vous inscrivez ici pour, au maximum, 7 boucles, soit quasi 47 km, un peu plus qu'un marathon.<br />
+                  Un format ou les uns et les autres se motivent dans une ambiance solidaire pour accomplir un maximum de boucle !
                 </p>
                 <div class="format-metrics">
                   <div class="metric">
                     <span class="label">Départ</span
-                    ><span class="value">4 Avril 11:20</span>
+                    ><span class="value">18 Octobre 11:20</span>
                   </div>
                   <div class="metric">
                     <span class="label">Limite</span
@@ -482,32 +450,8 @@
                     ><span class="value">Max 50</span>
                   </div>
                   <div class="metric">
-                    <span class="label">Prix (actuel)</span
-                    ><span class="value">35 CHF</span>
-                  </div>
-                </div>
-                <div class="tariff-card">
-                  <div class="tariff-title">Tarifs progressifs</div>
-                  <div class="tariff-bar">
-                    <div class="tariff-fill" style="width: 2%"></div>
-                    <div class="tariff-marker"></div>
-                  </div>
-                  <div class="tariff-grid">
-                    <div class="tariff-col">
-                      <div class="tier-name">Early Bird</div>
-                      <div class="tier-price">35 CHF</div>
-                      <div class="tier-dates">10.01 - 31.01</div>
-                    </div>
-                    <div class="tariff-col">
-                      <div class="tier-name">Standard</div>
-                      <div class="tier-price">40 CHF</div>
-                      <div class="tier-dates">01.02 - 07.03</div>
-                    </div>
-                    <div class="tariff-col">
-                      <div class="tier-name">Last Chance</div>
-                      <div class="tier-price">45 CHF</div>
-                      <div class="tier-dates">08.03 - 02.04</div>
-                    </div>
+                    <span class="label">Prix</span
+                    ><span class="value">45 CHF</span>
                   </div>
                 </div>
                 <div class="btn-container text-center">
@@ -539,7 +483,7 @@
         <div class="parcours-download-overlay">
           <a
             class="btn btn-light"
-            href="buv26_parcours.gpx"
+            href="buv26_saillon_parcours.gpx"
             download="BUV2026_parcours.gpx"
           >
             <i class="fa-solid fa-download"></i> Télécharger le parcours (GPX)
@@ -589,7 +533,7 @@
       </div>
     </footer>
     <script>
-      var countDownDate = new Date("Oct 17, 2026 12:00:00").getTime();
+      var countDownDate = new Date("Oct 17, 2026 10:00:00").getTime();
 
       var x = setInterval(function () {
         var now = new Date().getTime();

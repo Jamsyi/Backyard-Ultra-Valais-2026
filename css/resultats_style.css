@@ -3,7 +3,9 @@
   margin: 2rem 0;
   overflow-x: auto;
   border-radius: 12px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4), 0 0 40px rgba(241, 132, 40, 0.15);
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.4),
+    0 0 40px rgba(241, 132, 40, 0.15);
   background: #1a1a1a;
   border: 1px solid rgba(241, 132, 40, 0.2);
 }
@@ -17,9 +19,9 @@
 .results-table thead {
   background: linear-gradient(
     135deg,
-    color-mix(in srgb, var(--primary-color) 70%, black),
-    var(--primary-color),
-    color-mix(in srgb, var(--primary-color) 85%, white)
+    color-mix(in srgb, #f18428 70%, black),
+    #f18428,
+    color-mix(in srgb, #f18428 85%, white)
   );
   background-size: 200% 200%;
   animation: gradientMove 4s ease infinite;
@@ -177,7 +179,9 @@
   border-radius: 12px;
   padding: 1.5rem;
   margin: 2rem 0;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4), 0 0 40px rgba(241, 132, 40, 0.15);
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.4),
+    0 0 40px rgba(241, 132, 40, 0.15);
   border: 1px solid rgba(241, 132, 40, 0.2);
   max-width: 100%;
 }

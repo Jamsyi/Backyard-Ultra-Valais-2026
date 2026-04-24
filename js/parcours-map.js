@@ -57,7 +57,7 @@
       className: 'custom-flag-icon'
     });
 
-    const gpx = new L.GPX('buv26_parcours.gpx', {
+    const gpx = new L.GPX('buv26_saillon_parcours.gpx', {
       async: true,
       marker_options: {
         startIcon: startFlagIcon,
