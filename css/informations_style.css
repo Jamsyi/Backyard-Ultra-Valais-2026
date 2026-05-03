@@ -767,7 +767,8 @@ body.results-page .page-header {
 
 .format-detail-bubble:hover {
   border-color: color-mix(in srgb, var(--primary-color) 50%, transparent);
-  box-shadow: 0 4px 12px color-mix(in srgb, var(--primary-color) 20%, transparent);
+  box-shadow: 0 4px 12px
+    color-mix(in srgb, var(--primary-color) 20%, transparent);
   transform: translateX(5px);
 }
 
@@ -1069,7 +1070,8 @@ body.results-page .page-header {
   outline: none;
   border-color: var(--primary-color);
   background: rgba(255, 255, 255, 0.08);
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--primary-color) 15%, transparent);
+  box-shadow: 0 0 0 4px
+    color-mix(in srgb, var(--primary-color) 15%, transparent);
 }
 
 .form-group input::placeholder {
@@ -1099,7 +1101,8 @@ body.results-page .page-header {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  box-shadow: 0 4px 12px color-mix(in srgb, var(--primary-color) 30%, transparent);
+  box-shadow: 0 4px 12px
+    color-mix(in srgb, var(--primary-color) 30%, transparent);
 }
 
 .btn-submit:hover {
@@ -1109,7 +1112,8 @@ body.results-page .page-header {
     var(--primary-color)
   );
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px color-mix(in srgb, var(--primary-color) 50%, transparent);
+  box-shadow: 0 6px 20px
+    color-mix(in srgb, var(--primary-color) 50%, transparent);
 }
 
 .btn-submit:active {
