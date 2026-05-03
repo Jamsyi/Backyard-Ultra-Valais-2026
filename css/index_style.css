@@ -15,8 +15,8 @@
 }
 /* Format inscription buttons: color-coded per format */
 .formats .variant-infinity .inscription-link {
-  background: #ff5a1f !important;
-  border-color: #ff5a1f !important;
+  background: var(--primary-color) !important;
+  border-color: var(--primary-color) !important;
   color: #ffffff !important;
   cursor: pointer !important;
 }

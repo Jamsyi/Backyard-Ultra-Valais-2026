@@ -125,6 +125,11 @@ body.results-page .page-header {
   margin-bottom: 15px;
 }
 
+/* Guide du coureur: ensure text is white (not default black) */
+.info-section.guide-coureur .section-text {
+  color: #fff;
+}
+
 .info-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -447,7 +452,7 @@ body.results-page .page-header {
 .btn-primary:hover {
   transform: translateY(-2px);
   box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
-  background: #e07520;
+  background: var(--primary-color-light);
 }
 
 /* Modal reused styles for Informations page */
@@ -472,8 +477,8 @@ body.results-page .page-header {
   border-radius: 12px;
   box-shadow:
     0 12px 30px rgba(0, 0, 0, 0.5),
-    0 0 0 2px rgba(241, 132, 40, 0.25);
-  border: 1px solid rgba(241, 132, 40, 0.25);
+    0 0 0 2px color-mix(in srgb, var(--primary-color) 25%, transparent);
+  border: 1px solid color-mix(in srgb, var(--primary-color) 25%, transparent);
   overflow: hidden;
 }
 .modal-header {
@@ -719,7 +724,7 @@ body.results-page .page-header {
 }
 
 .chat-answer {
-  background-color: #f57f3b;
+  background-color: var(--primary-color);
   color: #fff;
   margin-left: auto;
   border-bottom-right-radius: 4px;
@@ -755,14 +760,14 @@ body.results-page .page-header {
   border-radius: 12px;
   padding: 15px 20px;
   margin-bottom: 15px;
-  border: 1px solid rgba(255, 107, 53, 0.2);
+  border: 1px solid color-mix(in srgb, var(--primary-color) 20%, transparent);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
   transition: all 0.3s ease;
 }
 
 .format-detail-bubble:hover {
-  border-color: rgba(255, 107, 53, 0.5);
-  box-shadow: 0 4px 12px rgba(255, 107, 53, 0.2);
+  border-color: color-mix(in srgb, var(--primary-color) 50%, transparent);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--primary-color) 20%, transparent);
   transform: translateX(5px);
 }
 
@@ -783,11 +788,11 @@ body.results-page .page-header {
 .format-full.format-infinity {
   background: linear-gradient(
     135deg,
-    rgba(255, 107, 53, 0.08),
-    rgba(224, 112, 32, 0.12)
+    color-mix(in srgb, var(--primary-color) 8%, transparent),
+    color-mix(in srgb, var(--primary-color-light) 12%, transparent)
   );
-  border: 2px solid rgba(255, 107, 53, 0.4);
-  box-shadow: 0 0 30px rgba(255, 107, 53, 0.15);
+  border: 2px solid color-mix(in srgb, var(--primary-color) 40%, transparent);
+  box-shadow: 0 0 30px color-mix(in srgb, var(--primary-color) 15%, transparent);
 }
 
 /* EXPLORER format - Yellow theme */
@@ -834,7 +839,7 @@ body.results-page .page-header {
   background: rgba(42, 42, 42, 0.6);
   padding: 15px 20px;
   border-radius: 10px;
-  border: 1px solid rgba(255, 107, 53, 0.2);
+  border: 1px solid color-mix(in srgb, var(--primary-color) 20%, transparent);
   flex: 1 1 auto;
   min-width: 300px;
 }
@@ -950,7 +955,7 @@ body.results-page .page-header {
   width: 100%;
   border-collapse: collapse;
   background: #2a2a2a;
-  border: 1px solid rgba(255, 107, 53, 0.25);
+  border: 1px solid color-mix(in srgb, var(--primary-color) 25%, transparent);
   border-radius: 10px;
   overflow: hidden;
 }
@@ -1064,7 +1069,7 @@ body.results-page .page-header {
   outline: none;
   border-color: var(--primary-color);
   background: rgba(255, 255, 255, 0.08);
-  box-shadow: 0 0 0 4px rgba(255, 107, 53, 0.15);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--primary-color) 15%, transparent);
 }
 
 .form-group input::placeholder {
@@ -1094,7 +1099,7 @@ body.results-page .page-header {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  box-shadow: 0 4px 12px rgba(255, 107, 53, 0.3);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--primary-color) 30%, transparent);
 }
 
 .btn-submit:hover {
@@ -1104,7 +1109,7 @@ body.results-page .page-header {
     var(--primary-color)
   );
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(255, 107, 53, 0.5);
+  box-shadow: 0 6px 20px color-mix(in srgb, var(--primary-color) 50%, transparent);
 }
 
 .btn-submit:active {
@@ -1121,7 +1126,7 @@ body.results-page .page-header {
   padding: 16px;
   background: rgba(255, 255, 255, 0.05);
   border-radius: 8px;
-  border: 2px solid rgba(255, 107, 53, 0.3);
+  border: 2px solid color-mix(in srgb, var(--primary-color) 30%, transparent);
   text-align: center;
   color: var(--primary-color);
   font-size: 1.05rem;

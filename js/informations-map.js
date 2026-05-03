@@ -13,6 +13,10 @@
     return;
   }
 
+  const primaryColor = getComputedStyle(document.documentElement)
+    .getPropertyValue('--primary-color')
+    .trim() || '#c0256d';
+
   // Create dark map
   const map = L.map('parcours-map-info', {
     center: [46.25, 7.2],
@@ -67,7 +71,7 @@
         wptIconUrls: false
       },
       polyline_options: {
-        color: '#f18428',
+        color: primaryColor,
         weight: 5,
         opacity: 1
       }
