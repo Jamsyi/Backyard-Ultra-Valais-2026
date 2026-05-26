@@ -65,7 +65,7 @@
       async: true,
       marker_options: {
         startIcon: startFlagIcon,
-        startPopup: '🏁 Point de départ',
+        startPopup: 'Départ',
         endIconUrl: null,
         shadowUrl: null,
         wptIconUrls: false
@@ -80,6 +80,24 @@
       
       // Add interactive tooltip to track
       const gpxLayer = e.target;
+
+      // Add hover tooltip on start marker (green flag)
+      gpxLayer.eachLayer(function(layer) {
+        if (!(layer instanceof L.Marker)) return;
+        const icon = layer.getIcon && layer.getIcon();
+        const className = icon && icon.options && icon.options.className;
+        const html = icon && icon.options && icon.options.html;
+        const isStartFlag =
+          (typeof className === 'string' && className.includes('custom-flag-icon')) ||
+          (typeof html === 'string' && html.includes('fa-flag'));
+        if (!isStartFlag) return;
+        layer.bindTooltip('Départ', {
+          permanent: false,
+          direction: 'top',
+          offset: [0, -10],
+          className: 'gpx-start-tooltip'
+        });
+      });
       
       gpxLayer.eachLayer(function(layer) {
         if (layer instanceof L.Polyline) {

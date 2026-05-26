@@ -199,3 +199,13 @@
     padding: 1rem;
   }
 }
+
+/* Bouton PDF "Récap" */
+.btn-recap {
+  width: min(360px, 100%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  box-sizing: border-box;
+}

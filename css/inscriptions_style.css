@@ -116,6 +116,43 @@
   border-radius: 999px;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45);
 }
+
+/* Inscriptions page: price badge placement inside the format choice cards */
+.inscriptions-page
+  .formats-wrapper
+  .inscription-format[data-format-choice="true"]
+  .status-tag {
+  position: static;
+  margin: 0;
+  flex: 0 0 auto;
+}
+
+.inscriptions-page
+  .formats-wrapper
+  .inscription-format[data-format-choice="true"] {
+  padding-bottom: 1.9rem;
+}
+
+.inscriptions-page
+  .formats-wrapper
+  .inscription-format[data-format-choice="true"]
+  .format-choice-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.9rem;
+  margin: 0 0 0.75rem;
+}
+
+.inscriptions-page
+  .formats-wrapper
+  .inscription-format[data-format-choice="true"]
+  .format-choice-head
+  h2 {
+  margin: 0;
+  flex: 1 1 auto;
+  min-width: 0;
+}
 .soon-note {
   text-align: center;
   margin: 2.8rem 0 0;
@@ -259,6 +296,57 @@ fieldset.form-row {
 .form-hint {
   font-size: 0.7rem;
   opacity: 0.55;
+}
+
+/* Small info tooltip (hover/focus) */
+.inscriptions-page .info-tip {
+  display: inline-flex;
+  align-items: center;
+  position: relative;
+  margin-left: 0.35rem;
+}
+
+.inscriptions-page .info-mark {
+  background: transparent;
+  border: none;
+  color: var(--secondary-color);
+  padding: 0;
+  margin: 0;
+  line-height: 1;
+  cursor: help;
+  font-size: 0.95rem;
+}
+
+.inscriptions-page .info-mark:focus {
+  outline: 2px solid var(--secondary-color);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.inscriptions-page .tooltip-bubble {
+  position: absolute;
+  left: 100%;
+  top: 50%;
+  transform: translate(10px, -50%);
+  width: min(320px, 70vw);
+  background: #111;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 10px;
+  padding: 0.6rem 0.75rem;
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+  box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.8);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+  z-index: 10;
+}
+
+.inscriptions-page .info-tip:hover .tooltip-bubble,
+.inscriptions-page .info-tip:focus-within .tooltip-bubble {
+  opacity: 1;
 }
 @media (max-width: 680px) {
   .form-title {
@@ -638,6 +726,32 @@ fieldset.form-row {
   font-weight: 700;
   font-size: 1.05rem;
   letter-spacing: 0.3px;
+}
+
+/* Donation highlighted box */
+#donation-row {
+  background: #222;
+  border: 1px solid rgba(241, 132, 40, 0.25);
+  border-radius: 10px;
+  padding: 14px;
+  margin-bottom: 12px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25), 0 0 0 2px rgba(241, 132, 40, 0.12);
+}
+
+#donation-row > label {
+  color: var(--primary-color);
+  font-weight: 600;
+}
+
+#donation-row .donation-help {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.35;
+  opacity: 0.85;
+}
+
+#donation-row input[type="number"] {
+  width: min(260px, 100%);
 }
 
 #parental-upload-row {

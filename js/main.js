@@ -275,7 +275,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Swap to registration form on format click
     try {
-        const formatCards = document.querySelectorAll('.inscription-format');
+        const formatCards = document.querySelectorAll('.inscription-format[data-format-choice="true"]');
         const formWrapper = document.querySelector('.registration-form-wrapper');
         const formatsWrapper = document.querySelector('.formats-wrapper');
         const soonNote = document.querySelector('.soon-note');
@@ -290,6 +290,8 @@ document.addEventListener('DOMContentLoaded', () => {
             formatsWrapper.setAttribute('hidden','');
             soonNote && soonNote.setAttribute('hidden','');
             formWrapper.hidden = false;
+            // Some pages also toggle display inline; clear it when showing
+            formWrapper.style.display = '';
             formatLabelSpan.textContent = formatName.toUpperCase();
             hiddenFormatInput.value = formatName;
         }
@@ -297,6 +299,7 @@ document.addEventListener('DOMContentLoaded', () => {
         function showFormats() {
             if (!formWrapper || !formatsWrapper) return;
             formWrapper.hidden = true;
+            formWrapper.style.display = 'none';
             formatsWrapper.removeAttribute('hidden');
             soonNote && soonNote.removeAttribute('hidden');
             hiddenFormatInput.value = '';
@@ -307,8 +310,9 @@ document.addEventListener('DOMContentLoaded', () => {
             card.addEventListener('click', (e) => {
                 e.preventDefault();
                 const title = card.querySelector('h2');
-                if (!title) return;
-                showForm(title.textContent.trim());
+                const picked = (card.getAttribute('data-format') || (title ? title.textContent : '') || '').trim();
+                if (!picked) return;
+                showForm(picked);
             });
             card.removeAttribute('aria-disabled'); // allow interaction now
         });
