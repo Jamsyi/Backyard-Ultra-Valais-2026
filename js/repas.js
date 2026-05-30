@@ -35,7 +35,7 @@
   function updateTotalPreview() {
     if (!totalPreview) return;
     const sum = valInt(qtyP) + valInt(qtyS) + valInt(qtyV);
-    totalPreview.textContent = String(sum * 15);
+    totalPreview.textContent = String(sum * 16);
   }
   [qtyP, qtyS, qtyV].forEach(el => el && el.addEventListener('input', updateTotalPreview));
   updateTotalPreview();
@@ -116,7 +116,7 @@
       btn.textContent = prevText;
       return;
     }
-    const amountVal = qty * 15;
+    const amountVal = qty * 16;
     // Build URL-encoded payload (proven reliable with GAS)
     const paramsLog = new URLSearchParams();
     paramsLog.set('form_type', 'repas');
@@ -176,7 +176,7 @@
     const qS = valInt(qtyS);
     const qV = valInt(qtyV);
     const qty = qP + qS + qV || 1; // default to 1 if all zeros
-    const amountVal = qty * 15;
+    const amountVal = qty * 16;
     // Fire-and-forget log as well on bypass
     const jours = getSelectedDays();
     // Build URL-encoded payload for bypass

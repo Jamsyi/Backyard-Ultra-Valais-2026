@@ -194,84 +194,47 @@
     <!-- Main Content -->
     <section class="info-content">
       <div class="container">
-        <!-- Registration Check Section -->
-        <div class="info-section">
+        <div class="info-section waitlist-checker" id="waitlist-checker">
           <h2 class="section-title">Liste d'attente</h2>
           <p class="section-text">
-            Entrez ton email et ta date de naissance pour consulter ta place
-            dans la liste d'attente.
+            Vérifie ton emplacement dans la liste d'attente en entrant ton
+            adresse e-mail et ta date de naissance.
           </p>
 
-          <form id="registration-check-form" class="registration-check-form">
-            <div class="form-row">
-              <div class="form-group">
-                <label for="email-input">Email</label>
-                <input
-                  type="email"
-                  id="email-input"
-                  name="email"
-                  required
-                  placeholder="votre@email.com"
-                />
-              </div>
-
-              <div class="form-group">
-                <label for="birthdate-input">Date de naissance</label>
-                <input
-                  type="date"
-                  id="birthdate-input"
-                  name="birthdate"
-                  required
-                />
-              </div>
+          <form class="waitlist-form" id="waitlist-check-form" novalidate>
+            <div class="waitlist-field">
+              <label for="waitlist-email">E-mail</label>
+              <input
+                id="waitlist-email"
+                name="email"
+                type="email"
+                autocomplete="email"
+                required
+              />
             </div>
-
-            <button type="submit" class="btn-submit">
-              <i class="fa-solid fa-search"></i> Recercher
-            </button>
+            <div class="waitlist-field">
+              <label for="waitlist-birthdate">Date de naissance</label>
+              <input
+                id="waitlist-birthdate"
+                name="birthdate"
+                type="date"
+                required
+              />
+            </div>
+            <div class="waitlist-actions">
+              <button type="submit" class="btn-primary" id="waitlist-submit">
+                Vérifier
+              </button>
+            </div>
           </form>
 
-          <!-- Loading indicator -->
           <div
-            id="loading-indicator"
-            class="loading-indicator"
-            style="display: none"
-          >
-            <i class="fa-solid fa-spinner fa-spin"></i> Recherche en cours...
-          </div>
-
-          <!-- Error message -->
-          <div
-            id="error-message"
-            class="message-box error-message"
-            style="display: none"
+            class="waitlist-result"
+            id="waitlist-check-result"
+            role="status"
+            aria-live="polite"
+            hidden
           ></div>
-
-          <!-- Success result -->
-          <div
-            id="registration-result"
-            class="registration-result"
-            style="display: none"
-          >
-            <div class="result-header">
-              <i class="fa-solid fa-circle-check"></i>
-              <h3>Inscription trouvée</h3>
-            </div>
-            <div class="result-content">
-              <div class="result-item">
-                <span class="result-label">Nom:</span>
-                <span class="result-value" id="result-name"></span>
-              </div>
-              <div class="result-item">
-                <span class="result-label">Format:</span>
-                <span class="result-value" id="result-format"></span>
-              </div>
-              <div class="result-item">
-                <span class="result-label">Position:</span>
-                <span class="result-value" id="result-rank"></span>
-              </div>
-            </div>
-          </div>
         </div>
 
         <div class="info-section guide-coureur">
@@ -1053,8 +1016,8 @@
       </div>
     </footer>
 
+    <script src="../js/inscription-config.js"></script>
     <script src="../js/main.js"></script>
-    <script src="../js/registration-check.js"></script>
     <script
       src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
       integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
@@ -1062,6 +1025,261 @@
     ></script>
     <script src="https://unpkg.com/leaflet-gpx@1.7.0/gpx.js"></script>
     <script src="../js/informations-map.js"></script>
+    <script>
+      (function () {
+        const form = document.getElementById("waitlist-check-form");
+        const emailEl = document.getElementById("waitlist-email");
+        const birthEl = document.getElementById("waitlist-birthdate");
+        const resultEl = document.getElementById("waitlist-check-result");
+        const submitBtn = document.getElementById("waitlist-submit");
+        if (!form || !emailEl || !birthEl || !resultEl) return;
+
+        const SHEET_ID = String(
+          window.GOOGLE_SHEETS_REGISTRATION_SHEET_ID || "",
+        ).trim();
+        const SHEETS = {
+          INFINITY: String(
+            window.GOOGLE_SHEETS_REGISTRATION_SHEET_INFINITY || "Infinity",
+          ).trim(),
+          EXPLORER: String(
+            window.GOOGLE_SHEETS_REGISTRATION_SHEET_EXPLORER || "Explorer",
+          ).trim(),
+        };
+
+        function setResult(html, kind) {
+          resultEl.hidden = false;
+          resultEl.classList.remove("is-error", "is-ok");
+          if (kind === "error") resultEl.classList.add("is-error");
+          if (kind === "ok") resultEl.classList.add("is-ok");
+          resultEl.innerHTML = html;
+        }
+
+        function clearResult() {
+          resultEl.hidden = true;
+          resultEl.classList.remove("is-error", "is-ok");
+          resultEl.textContent = "";
+        }
+
+        function parseGvizJson(text) {
+          const s = String(text || "");
+          const start = s.indexOf("{");
+          const end = s.lastIndexOf("}");
+          if (start < 0 || end < 0 || end <= start) return null;
+          try {
+            return JSON.parse(s.slice(start, end + 1));
+          } catch (_) {
+            return null;
+          }
+        }
+
+        function normalizeEmail(s) {
+          return String(s || "").trim().toLowerCase();
+        }
+
+        function pad2(n) {
+          return String(n).padStart(2, "0");
+        }
+
+        function parseGvizDateCell(cell) {
+          if (!cell) return "";
+          const raw =
+            (typeof cell.v === "string" && cell.v) ||
+            (typeof cell.f === "string" && cell.f) ||
+            "";
+
+          const m = String(raw).match(/^Date\((\d+),(\d+),(\d+)\)$/);
+          if (m) {
+            const y = Number(m[1]);
+            const mo = Number(m[2]) + 1;
+            const d = Number(m[3]);
+            if (Number.isFinite(y) && Number.isFinite(mo) && Number.isFinite(d)) {
+              return y + "-" + pad2(mo) + "-" + pad2(d);
+            }
+          }
+
+          // Already in YYYY-MM-DD
+          if (/^\d{4}-\d{2}-\d{2}$/.test(raw)) return raw;
+
+          // Try to extract YYYY-MM-DD from formatted strings
+          const m2 = String(raw).match(/(\d{4})[\/-](\d{1,2})[\/-](\d{1,2})/);
+          if (m2) return m2[1] + "-" + pad2(m2[2]) + "-" + pad2(m2[3]);
+
+          return "";
+        }
+
+        function parseSubmittedAt(cell) {
+          if (!cell) return null;
+          const s =
+            (typeof cell.v === "string" && cell.v) ||
+            (typeof cell.f === "string" && cell.f) ||
+            "";
+          const m = String(s).match(
+            /^(\d{4})-(\d{2})-(\d{2})\s+(\d{2}):(\d{2}):(\d{2})$/,
+          );
+          if (!m) return null;
+          const y = Number(m[1]);
+          const mo = Number(m[2]) - 1;
+          const d = Number(m[3]);
+          const hh = Number(m[4]);
+          const mm = Number(m[5]);
+          const ss = Number(m[6]);
+          const dt = new Date(y, mo, d, hh, mm, ss);
+          return Number.isNaN(dt.getTime()) ? null : dt;
+        }
+
+        function buildGvizUrl(sheetName, tq) {
+          const base =
+            "https://docs.google.com/spreadsheets/d/" +
+            encodeURIComponent(SHEET_ID) +
+            "/gviz/tq?tqx=out:json&sheet=" +
+            encodeURIComponent(sheetName);
+          return tq ? base + "&tq=" + encodeURIComponent(tq) : base;
+        }
+
+        async function fetchSheetRows(formatKey) {
+          const sheetName = SHEETS[formatKey];
+          if (!SHEET_ID || !sheetName) return null;
+
+          // Get only columns needed: A (bib), F (birthdate), H (email), J (submittedAt)
+          const tq = "select A, F, H, J";
+          const resp = await fetch(buildGvizUrl(sheetName, tq), {
+            cache: "no-store",
+          });
+          if (!resp.ok) return null;
+          const txt = await resp.text();
+          const data = parseGvizJson(txt);
+          const rows = data?.table?.rows || [];
+          return rows;
+        }
+
+        function getCell(row, idx) {
+          return row && row.c ? row.c[idx] : null;
+        }
+
+        function getBib(cell) {
+          if (!cell) return "";
+          const v = cell.v;
+          if (v === null || v === void 0) return "";
+          const s = String(v).trim();
+          return s;
+        }
+
+        async function findEntry(email, birthdate) {
+          const targets = ["INFINITY", "EXPLORER"];
+          for (const key of targets) {
+            const rows = await fetchSheetRows(key);
+            if (!rows) continue;
+
+            // Find match
+            let matched = null;
+            const waitlist = [];
+            for (let i = 0; i < rows.length; i++) {
+              const r = rows[i];
+              const bib = getBib(getCell(r, 0));
+              const bd = parseGvizDateCell(getCell(r, 1));
+              const em = normalizeEmail(getCell(r, 2)?.v || getCell(r, 2)?.f);
+              const submitted = parseSubmittedAt(getCell(r, 3));
+
+              if (em && bd && em === email && bd === birthdate) {
+                matched = { formatKey: key, bib, submitted, row: r };
+              }
+              if (!bib) {
+                waitlist.push({ submitted, rowIndex: i, row: r, bd, em });
+              }
+            }
+
+            if (!matched) continue;
+
+            if (matched.bib) {
+              return { found: true, formatKey: key, isWaitlist: false, bib: matched.bib };
+            }
+
+            // Compute waitlist position among rows without bib
+            const sorted = waitlist
+              .slice()
+              .sort((a, b) => {
+                const ta = a.submitted ? a.submitted.getTime() : Infinity;
+                const tb = b.submitted ? b.submitted.getTime() : Infinity;
+                if (ta !== tb) return ta - tb;
+                return a.rowIndex - b.rowIndex;
+              });
+
+            const idx = sorted.findIndex(
+              (x) => x.em === email && x.bd === birthdate,
+            );
+            return {
+              found: true,
+              formatKey: key,
+              isWaitlist: true,
+              position: idx >= 0 ? idx + 1 : null,
+              total: sorted.length,
+            };
+          }
+
+          return { found: false };
+        }
+
+        form.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          clearResult();
+
+          const email = normalizeEmail(emailEl.value);
+          const birthdate = String(birthEl.value || "").trim();
+          if (!email || !birthdate) {
+            setResult("Merci de remplir l'e-mail et la date de naissance.", "error");
+            return;
+          }
+          if (!SHEET_ID) {
+            setResult("Vérification indisponible pour l'instant.", "error");
+            return;
+          }
+
+          const oldText = submitBtn ? submitBtn.textContent : "";
+          if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.textContent = "Vérification…";
+          }
+
+          try {
+            const res = await findEntry(email, birthdate);
+            if (!res.found) {
+              setResult(
+                "Aucune inscription trouvée avec cet e-mail et cette date de naissance.",
+                "error",
+              );
+              return;
+            }
+
+            if (!res.isWaitlist) {
+              setResult(
+                "Inscription trouvée : vous n'êtes pas en liste d'attente.",
+                "ok",
+              );
+              return;
+            }
+
+            const posText =
+              res.position && res.total
+                ? "Position " + res.position + " sur " + res.total + "."
+                : "Position indisponible.";
+            setResult(
+              "<strong>Liste d'attente (" +
+                res.formatKey +
+                ")</strong><br/>" +
+                posText,
+              "ok",
+            );
+          } catch (_) {
+            setResult("Vérification indisponible pour l'instant.", "error");
+          } finally {
+            if (submitBtn) {
+              submitBtn.disabled = false;
+              submitBtn.textContent = oldText || "Vérifier";
+            }
+          }
+        });
+      })();
+    </script>
     <script>
       // Lightweight modal opener for Informations page
       (function () {

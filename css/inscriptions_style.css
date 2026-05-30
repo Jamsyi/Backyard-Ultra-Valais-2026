@@ -59,8 +59,13 @@
   padding: 1.9rem 1.6rem 3.2rem;
   overflow: hidden;
   color: #fff;
-  box-shadow: 0 8px 24px -6px rgba(0, 0, 0, 0.7), 0 0 0 4px rgba(0, 0, 0, 0.35);
-  transition: transform 0.4s ease, box-shadow 0.4s ease, background 0.4s ease;
+  box-shadow:
+    0 8px 24px -6px rgba(0, 0, 0, 0.7),
+    0 0 0 4px rgba(0, 0, 0, 0.35);
+  transition:
+    transform 0.4s ease,
+    box-shadow 0.4s ease,
+    background 0.4s ease;
 }
 .inscription-format[aria-disabled="true"] {
   cursor: not-allowed;
@@ -79,7 +84,9 @@
 }
 .inscription-format:hover {
   transform: translateY(-7px);
-  box-shadow: 0 14px 32px -8px rgba(0, 0, 0, 0.75), 0 0 0 4px var(--accent);
+  box-shadow:
+    0 14px 32px -8px rgba(0, 0, 0, 0.75),
+    0 0 0 4px var(--accent);
 }
 .inscription-format:focus {
   outline: 3px solid var(--accent);
@@ -419,6 +426,30 @@ fieldset.form-row {
   flex-direction: column;
   gap: 2rem;
 }
+
+.payment-sent-box {
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 14px;
+  padding: 1rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.payment-sent-box p {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  opacity: 0.92;
+}
+
+.payment-sent-title {
+  font-family: "Russo One", sans-serif;
+  font-size: 1.05rem;
+  letter-spacing: 0.4px;
+  opacity: 1;
+}
 .payment-summary {
   display: flex;
   align-items: baseline;
@@ -436,9 +467,30 @@ fieldset.form-row {
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 12px;
-  padding: 0.9rem 1rem;
+  padding: 0.95rem 1.05rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.waitlist-note p {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  opacity: 0.92;
+}
+
+.waitlist-note a {
   color: var(--secondary-color);
   font-weight: 700;
+}
+
+.waitlist-title {
+  font-family: "Russo One", sans-serif;
+  font-size: 1.05rem;
+  letter-spacing: 0.4px;
+  color: var(--secondary-color);
+  opacity: 1;
 }
 .payment-choices-wrapper {
   display: grid;
@@ -653,7 +705,9 @@ fieldset.form-row {
   width: min(1100px, 96vw);
   background: #1a1a1a;
   border-radius: 12px;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5), 0 0 0 2px rgba(241, 132, 40, 0.25);
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.5),
+    0 0 0 2px rgba(241, 132, 40, 0.25);
   border: 1px solid rgba(241, 132, 40, 0.25);
   overflow: hidden;
 }
@@ -710,7 +764,9 @@ fieldset.form-row {
   border-radius: 10px;
   padding: 14px;
   margin-bottom: 12px;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25), 0 0 0 2px rgba(241, 132, 40, 0.12);
+  box-shadow:
+    0 6px 18px rgba(0, 0, 0, 0.25),
+    0 0 0 2px rgba(241, 132, 40, 0.12);
 }
 #poke-bowl-box[hidden],
 #poke-bowl-options[hidden] {
@@ -735,7 +791,9 @@ fieldset.form-row {
   border-radius: 10px;
   padding: 14px;
   margin-bottom: 12px;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25), 0 0 0 2px rgba(241, 132, 40, 0.12);
+  box-shadow:
+    0 6px 18px rgba(0, 0, 0, 0.25),
+    0 0 0 2px rgba(241, 132, 40, 0.12);
 }
 
 #donation-row > label {
@@ -750,6 +808,35 @@ fieldset.form-row {
   opacity: 0.85;
 }
 
+#donation-row .donation-association {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 8px 0 0;
+}
+
+#donation-row .donation-association-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+#donation-row .donation-association-logo {
+  height: 96px;
+  width: auto;
+  display: block;
+}
+
+@media (max-width: 520px) {
+  #donation-row .donation-association-logo {
+    height: 78px;
+  }
+}
+
 #donation-row input[type="number"] {
   width: min(260px, 100%);
 }
@@ -760,7 +847,9 @@ fieldset.form-row {
   border-radius: 10px;
   padding: 14px;
   margin-bottom: 12px;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25), 0 0 0 2px rgba(241, 132, 40, 0.12);
+  box-shadow:
+    0 6px 18px rgba(0, 0, 0, 0.25),
+    0 0 0 2px rgba(241, 132, 40, 0.12);
 }
 
 #parental-upload-row label {
@@ -792,7 +881,9 @@ fieldset.form-row {
   border-radius: 10px;
   padding: 12px 14px;
   outline: none;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 #birthdate:hover {

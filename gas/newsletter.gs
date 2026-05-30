@@ -13,7 +13,7 @@
  */
 
 // ====== CONFIGURE ME (Newsletter) ======
-var NEWSLETTER_SHEET_ID = "1SNfXPwxZIyXrhtmtX6OigW0N1gT7CfT1_erfod4rs-M";. 1AbCdEf... from Sheet URL
+var NEWSLETTER_SHEET_ID = "1SNfXPwxZIyXrhtmtX6OigW0N1gT7CfT1_erfod4rs-M";
 var NEWSLETTER_SHEET_NAME = "Newsletter";
 // =======================================
 
@@ -45,64 +45,4 @@ function handleNewsletterSubscribe_(fields) {
 
 function isValidEmail_(email) {
   return /^([^\s@]+)@([^\s@]+)\.[^\s@]+$/.test(String(email || "").trim());
-}
-
-/**
- * Standalone Web App entry point for newsletter-only deployment
- */
-function doPost(e) {
-  try {
-    var fields = e && e.parameter ? e.parameter : {};
-    // Also support JSON payloads (optional)
-    if (
-      e &&
-      e.postData &&
-      /application\/json/i.test(String(e.postData.type || ""))
-    ) {
-      try {
-        fields = JSON.parse(String(e.postData.contents || "") || "{}");
-      } catch (_) {}
-    }
-    return handleNewsletterSubscribe_(fields);
-  } catch (err) {
-    return json_({
-      ok: false,
-      error: String(err && err.message ? err.message : err),
-    });
-  }
-}
-
-// ---- Minimal helpers (duplicated for standalone deployment) ----
-function json_(obj) {
-  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(
-    ContentService.MimeType.JSON
-  );
-}
-
-function safe_(v) {
-  if (v === void 0 || v === null) return "";
-  if (Array.isArray(v)) return v.length ? String(v[0]) : "";
-  return String(v);
-}
-
-function getOrCreateSheet_(spreadsheetId, sheetName) {
-  var ss = SpreadsheetApp.openById(spreadsheetId);
-  var sheet = ss.getSheetByName(sheetName);
-  if (!sheet) sheet = ss.insertSheet(sheetName);
-  return sheet;
-}
-
-function ensureHeader_(sheet, header) {
-  var range = sheet.getRange(1, 1, 1, header.length);
-  var values = range.getValues()[0];
-  var needs = false;
-  for (var i = 0; i < header.length; i++) {
-    if (values[i] !== header[i]) {
-      needs = true;
-      break;
-    }
-  }
-  if (needs) {
-    sheet.getRange(1, 1, 1, header.length).setValues([header]);
-  }
 }

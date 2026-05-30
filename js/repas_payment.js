@@ -14,7 +14,7 @@
     const q_saumon = asInt(sp.get('q_saumon'), 0);
     const q_vege = asInt(sp.get('q_vege'), 0);
     const qty = asInt(sp.get('qty'), q_poulet + q_saumon + q_vege);
-    const amount = asInt(sp.get('amount'), qty * 15);
+    const amount = asInt(sp.get('amount'), qty * 16);
     const joursRaw = (sp.get('jours')||'').trim();
     const jours = joursRaw ? joursRaw.split(',').map(s => s.trim()).filter(Boolean) : [];
     return { q_poulet, q_saumon, q_vege, qty, amount, jours };
