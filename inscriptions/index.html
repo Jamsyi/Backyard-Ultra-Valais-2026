@@ -987,6 +987,7 @@
           EXPLORER: 0,
         };
         const WAITLIST_CACHE_MS = 30_000;
+        let currentWaitlistActive = false;
 
         function buildGvizUrl_(sheetName, tq) {
           const base =
@@ -1113,18 +1114,23 @@
         }
 
         function showWaitlistOnly() {
+          currentWaitlistActive = true;
           const choiceWrapper = document.querySelector(
             ".payment-choices-wrapper",
           );
           const detailsWrapper = document.querySelector(
             ".payment-details-wrapper",
           );
-          if (choiceWrapper) choiceWrapper.hidden = true;
+          if (choiceWrapper) {
+            choiceWrapper.hidden = true;
+            choiceWrapper.style.display = "none";
+          }
           if (detailsWrapper) detailsWrapper.hidden = true;
           applyWaitlistUI_(true);
         }
 
         function initPaymentCards() {
+          currentWaitlistActive = false;
           const choiceWrapper = document.querySelector(
             ".payment-choices-wrapper",
           );
@@ -1140,6 +1146,7 @@
           // Reset view
           detailsWrapper.hidden = true;
           choiceWrapper.hidden = false;
+          choiceWrapper.style.display = "";
           if (formWrapper) {
             formWrapper.hidden = true;
             formWrapper.style.display = "none";
@@ -1322,6 +1329,17 @@
           if (psPrice) psPrice.textContent = String(totalBase);
 
           const key = getFormatKey();
+
+          // For INFINITY we disable payments and show the waitlist message.
+          if (key === "INFINITY") {
+            showWaitlistOnly();
+            window.scrollTo({
+              top: paymentSection.offsetTop - 80,
+              behavior: "smooth",
+            });
+            return;
+          }
+
           const isWaitlist = await refreshWaitlistFor_(key);
           if (isWaitlist) {
             showWaitlistOnly();
@@ -1375,6 +1393,7 @@
             const fmtKey = getFormatKey();
             if (fmtKey === "INFINITY") payload.format = "Infinity";
             if (fmtKey === "EXPLORER") payload.format = "Explorer";
+            payload.waitlist = fmtKey === "INFINITY" ? "1" : currentWaitlistActive ? "1" : "0";
 
             // Normalize donation
             const donation = getDonationAmount();

@@ -43,6 +43,10 @@ const REG_SHEETS = {
   INFINITY: "Infinity",
   EXPLORER: "Explorer",
 };
+const REG_WAITLIST_SHEETS = {
+  INFINITY: "Infinity attente",
+  EXPLORER: "Explorer attente",
+};
 const REG_BIB_RANGES = {
   INFINITY: { start: 1, end: 80 },
   EXPLORER: { start: 81, end: 130 },
@@ -73,19 +77,33 @@ function doPost(e) {
     }
 
     const sheetName = REG_SHEETS[formatKey];
+    const waitlistSheetName = REG_WAITLIST_SHEETS[formatKey] || sheetName;
     const range = REG_BIB_RANGES[formatKey];
     const waitlistLimit = REG_WAITLIST_LIMITS[formatKey] || 0;
+    const forceWaitlist = String(fields.waitlist || "").trim() === "1";
+    const isInfinityFormat = formatKey === "INFINITY";
 
-    const sheet = getOrCreateSheet_(REG_SHEET_ID, sheetName);
+    // Infinity registrations always go to the waitlist sheet.
+    // Explorer registrations stay on the main sheet until the reserved range is exhausted,
+    // or until the client explicitly flags them as waitlist.
+    let isWaitlist = isInfinityFormat || forceWaitlist;
+    let bib = "";
+    const mainSheet = getOrCreateSheet_(REG_SHEET_ID, sheetName);
 
-    // Allocate only within the non-reserved range; beyond that, accept as waitlist (no payment)
-    const normalEnd =
-      waitlistLimit > 0 ? range.start + waitlistLimit - 1 : range.end;
-    let bib = allocateNextBib_(sheet, range.start, normalEnd);
-    const isWaitlist = !bib;
-    if (isWaitlist) {
-      bib = "";
+    if (!isWaitlist) {
+      const normalEnd =
+        waitlistLimit > 0 ? range.start + waitlistLimit - 1 : range.end;
+      bib = allocateNextBib_(mainSheet, range.start, normalEnd);
+      if (!bib) {
+        isWaitlist = true;
+        bib = "";
+      }
     }
+
+    const targetSheetName = isWaitlist ? waitlistSheetName : sheetName;
+    const targetSheet = isWaitlist
+      ? getOrCreateSheet_(REG_SHEET_ID, targetSheetName)
+      : mainSheet;
 
     const prenom = safe_(fields.prenom);
     const nom = safe_(fields.nom);
@@ -121,7 +139,7 @@ function doPost(e) {
     const emergencyName = safe_(fields.emergency_name);
     const emergencyPhone = safe_(fields.emergency_phone);
 
-    sheet.appendRow([
+    targetSheet.appendRow([
       bib,
       prenom,
       nom,
@@ -147,7 +165,7 @@ function doPost(e) {
     return json_({
       ok: true,
       bib: bib,
-      sheet: sheetName,
+      sheet: targetSheetName,
       waitlist: isWaitlist,
     });
   } catch (err) {
