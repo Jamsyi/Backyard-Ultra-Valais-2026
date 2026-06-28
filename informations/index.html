@@ -4,8 +4,11 @@
     <script>
       // Prevent navbar flash by setting class before render
       document.documentElement.classList.add("has-header-page");
+      // Waitlist debug disabled by default
+      window.WAITLIST_DEBUG = false;
     </script>
     <meta charset="UTF-8" />
+      <!-- Content-Security-Policy removed (debugging finished) -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Informations - Backyard Ultra Valais</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -235,6 +238,7 @@
             aria-live="polite"
             hidden
           ></div>
+          <!-- debug panel removed -->
         </div>
 
         <div class="info-section guide-coureur">
@@ -1045,6 +1049,11 @@
             window.GOOGLE_SHEETS_REGISTRATION_SHEET_EXPLORER || "Explorer",
           ).trim(),
         };
+        // Optional GID fallbacks (use provided gids if window vars not set)
+        const GIDS = {
+          INFINITY: String(window.GOOGLE_SHEETS_REGISTRATION_SHEET_INFINITY_GID || "1821483972").trim(),
+          EXPLORER: String(window.GOOGLE_SHEETS_REGISTRATION_SHEET_EXPLORER_GID || "1524519195").trim(),
+        };
 
         function setResult(html, kind) {
           resultEl.hidden = false;
@@ -1070,6 +1079,18 @@
           } catch (_) {
             return null;
           }
+        }
+
+        // Visible debug helper that writes to the small debug <pre>
+        const debugEl = document.getElementById('waitlist-debug');
+        function debugLog(...args) {
+          try {
+            if (window.WAITLIST_DEBUG && debugEl) {
+              const now = new Date().toISOString();
+              debugEl.textContent = now + ' - ' + args.map(a => (typeof a === 'string' ? a : JSON.stringify(a))).join(' ') + '\n' + debugEl.textContent;
+            }
+            if (window.WAITLIST_DEBUG) console.debug(...args);
+          } catch (e) {}
         }
 
         function normalizeEmail(s) {
@@ -1142,20 +1163,72 @@
           return tq ? base + "&tq=" + encodeURIComponent(tq) : base;
         }
 
+        function buildGvizUrlWithGid(gid, tq) {
+          const base =
+            "https://docs.google.com/spreadsheets/d/" +
+            encodeURIComponent(SHEET_ID) +
+            "/gviz/tq?tqx=out:json&gid=" +
+            encodeURIComponent(gid);
+          return tq ? base + "&tq=" + encodeURIComponent(tq) : base;
+        }
+
+        // Enable detailed debug logging by setting `window.WAITLIST_DEBUG = true` in the console
         async function fetchSheetRows(formatKey) {
           const sheetName = SHEETS[formatKey];
           if (!SHEET_ID || !sheetName) return null;
 
-          // Get only columns needed: A (bib), F (birthdate), H (email), J (submittedAt)
-          const tq = "select A, F, H, J";
-          const resp = await fetch(buildGvizUrl(sheetName, tq), {
-            cache: "no-store",
-          });
-          if (!resp.ok) return null;
-          const txt = await resp.text();
-          const data = parseGvizJson(txt);
-          const rows = data?.table?.rows || [];
-          return rows;
+          // Prefer sheet names that include "attente" (waitlist), then fall back
+          // to the base sheet name. Try both candidates until one responds OK.
+          const candidates = [sheetName + " attente", sheetName];
+          const tq = "select A, F, H, J"; // columns: A=bib, F=birthdate, H=email, J=submittedAt
+
+          for (const candidate of candidates) {
+            try {
+              debugLog('Waitlist: trying sheet', candidate);
+              const resp = await fetch(buildGvizUrl(candidate, tq), {
+                cache: "no-store",
+              });
+              if (!resp.ok) {
+                debugLog('Waitlist: sheet not found (status)', candidate, resp.status);
+                continue;
+              }
+              const txt = await resp.text();
+              const data = parseGvizJson(txt);
+              const rows = data?.table?.rows || [];
+              // mark source as 'attente' when candidate includes the word
+              const isAttente = String(candidate).toLowerCase().includes('attente');
+              debugLog('Waitlist: fetched rows sample from', candidate, rows.slice(0,5).map(r=>({ email: (r.c&&r.c[2]&&(r.c[2].v||r.c[2].f))||null, birth: (r.c&&r.c[1]&&(r.c[1].v||r.c[1].f))||null })), 'isAttente=' + isAttente);
+              return { rows, isAttente };
+            } catch (e) {
+              debugLog('Waitlist: fetch error for', candidate, e && e.message);
+              // try next candidate
+              continue;
+            }
+          }
+
+          // If name-based sheet requests failed, try using the gid if available
+          const gid = GIDS[formatKey];
+          if (gid) {
+            try {
+              debugLog('Waitlist: trying gid', gid);
+              const resp = await fetch(buildGvizUrlWithGid(gid, tq), { cache: 'no-store' });
+              if (resp && resp.ok) {
+                const txt = await resp.text();
+                const data = parseGvizJson(txt);
+                const rows = data?.table?.rows || [];
+                // assume gid provided corresponds to an 'attente' sheet (fallback)
+                const isAttente = true;
+                debugLog('Waitlist: fetched rows sample from gid', gid, rows.slice(0,5).map(r=>({ email: (r.c&&r.c[2]&&(r.c[2].v||r.c[2].f))||null, birth: (r.c&&r.c[1]&&(r.c[1].v||r.c[1].f))||null })), 'isAttente=' + isAttente);
+                return { rows, isAttente };
+              } else {
+                debugLog('Waitlist: gid fetch failed', gid, resp && resp.status);
+              }
+            } catch (e) {
+              debugLog('Waitlist: gid fetch error', gid, e && e.message);
+            }
+          }
+
+          return null;
         }
 
         function getCell(row, idx) {
@@ -1173,30 +1246,45 @@
         async function findEntry(email, birthdate) {
           const targets = ["INFINITY", "EXPLORER"];
           for (const key of targets) {
-            const rows = await fetchSheetRows(key);
-            if (!rows) continue;
+              const fetched = await fetchSheetRows(key);
+              if (!fetched) continue;
+              const rows = fetched.rows || [];
+              const sourceIsAttente = !!fetched.isAttente;
 
-            // Find match
-            let matched = null;
-            const waitlist = [];
-            for (let i = 0; i < rows.length; i++) {
-              const r = rows[i];
+              // Find match
+              let matched = null;
+              const waitlist = [];
+              for (let i = 0; i < rows.length; i++) {
+                const r = rows[i];
               const bib = getBib(getCell(r, 0));
               const bd = parseGvizDateCell(getCell(r, 1));
               const em = normalizeEmail(getCell(r, 2)?.v || getCell(r, 2)?.f);
               const submitted = parseSubmittedAt(getCell(r, 3));
 
-              if (em && bd && em === email && bd === birthdate) {
-                matched = { formatKey: key, bib, submitted, row: r };
-              }
-              if (!bib) {
-                waitlist.push({ submitted, rowIndex: i, row: r, bd, em });
-              }
+                debugLog('Row', i, { bib, email: em, birth: bd, submitted: submitted ? submitted.toISOString() : null });
+
+                if (em && bd && em === email && bd === birthdate) {
+                  debugLog('Matched row', i, { bib, email: em, birth: bd });
+                  matched = { formatKey: key, bib, submitted, row: r, rowIndex: i };
+                }
+
+                // Decide whether the row counts as a waitlist entry.
+                // Rules:
+                // - If the source sheet is an 'attente' tab, treat every row as waitlist regardless of column A.
+                // - Otherwise, only rows with empty A (bib) are waitlist.
+                const isWaitlistRow = sourceIsAttente ? true : !bib;
+                if (isWaitlistRow) {
+                  waitlist.push({ submitted, rowIndex: i, row: r, bd, em });
+                }
             }
 
             if (!matched) continue;
 
-            if (matched.bib) {
+            // If a bib is present and the source is NOT an 'attente' sheet,
+            // treat as confirmed registration. If the source is an 'attente'
+            // sheet, continue and compute waitlist position even when A (bib)
+            // contains a value.
+            if (matched.bib && !sourceIsAttente) {
               return {
                 found: true,
                 formatKey: key,
@@ -1216,12 +1304,14 @@
             const idx = sorted.findIndex(
               (x) => x.em === email && x.bd === birthdate,
             );
+            const registrationSubmitted = matched && matched.submitted ? matched.submitted : (idx >= 0 && sorted[idx] ? sorted[idx].submitted : null);
             return {
               found: true,
               formatKey: key,
               isWaitlist: true,
               position: idx >= 0 ? idx + 1 : null,
               total: sorted.length,
+              registrationDatetime: registrationSubmitted ? registrationSubmitted.toISOString() : null,
             };
           }
 
@@ -1270,17 +1360,18 @@
               return;
             }
 
-            const posText =
-              res.position && res.total
-                ? "Position " + res.position + " sur " + res.total + "."
-                : "Position indisponible.";
-            setResult(
-              "<strong>Liste d'attente (" +
-                res.formatKey +
-                ")</strong><br/>" +
-                posText,
-              "ok",
-            );
+            const reg = res.registrationDatetime ? new Date(res.registrationDatetime) : null;
+            const regText = reg ? reg.toLocaleString() : "Date inconnue";
+            const posText = res.position && res.total ? "Position actuelle : " + res.position + " sur " + res.total + "." : "Position indisponible.";
+
+            const msg =
+              "Ton inscription pour le format " + res.formatKey + " est enregistrée en liste d'attente.<br/>" +
+              posText +
+              "<br/>Date et heure d'inscription : " +
+              regText +
+              "<br/>Nous te contacterons si une place se libère.";
+
+            setResult(msg, "ok");
           } catch (_) {
             setResult("Vérification indisponible pour l'instant.", "error");
           } finally {

@@ -1,6 +1,6 @@
 (function () {
   // Fixed endpoint for bénévole form (provided by user).
-  window.GOOGLE_SHEETS_WEB_APP_URL_BENEVOLE = 'https://script.google.com/macros/s/AKfycbzMht9QfBOU0fRqax7_t9W4PlDiTG6UBvA3Dzc8NTkjKluQxoNyiM7Cv-UGX3mcbb5n/exec';
+  window.GOOGLE_SHEETS_WEB_APP_URL_BENEVOLE = 'https://script.google.com/macros/s/AKfycbyZt1ABQQ-ofDMBm5IL9TNTtIlMzTwxXioVRapezWxtctLGrgNv7KWvSdCs4WwH9b-_1g/exec';
 
   // Static background image (rive.jpg) instead of random carousel.
   try {
@@ -91,7 +91,7 @@
             console.error("Echec d'envoi bénévoles", err2);
             btn.disabled = false;
             btn.textContent = originalText;
-            alert("Impossible d'envoyer le formulaire pour l'instant. Merci de réessayer ou contactez-nous: backyardultravalais@gmail.com");
+            alert("Impossible d'envoyer le formulaire pour l'instant. Merci de réessayer ou contactez-nous: backyardultravalais@gmail.com ou +41 75 426 75 88");
           });
       });
   });

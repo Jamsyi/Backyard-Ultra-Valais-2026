@@ -169,12 +169,12 @@
         <section class="volunteer-intro">
           <h2 class="section-title">Aides recherchées</h2>
           <p>
-            Nous recherchons des bénévoles pour la Backyard Ultra Valais 2026,
-            qui se tiendra à Ardon du 3 au 5 avril 2026. Si tu souhaites vivre
-            l’événement de l’intérieur et contribuer à son bon déroulement,
-            rejoins notre équipe ! Nous te remercions d’avance pour ton
-            engagement — ta participation est essentielle, et elle sera bien sûr
-            reconnue et récompensée.
+            Nous recherchons des bénévoles pour la Backyard Ultra Valais
+            d’automne 2026, qui se tiendra à Ardon du vendredi 16 au dimanche 18
+            octobre 2026. Si tu souhaites vivre l’événement de l’intérieur et
+            contribuer à son bon déroulement, rejoins notre équipe ! Nous te
+            remercions d’avance pour ton engagement — ta participation est
+            essentielle, et elle sera bien sûr reconnue et récompensée.
           </p>
           <p>
             Pour toute question, tu peux nous écrire à :
@@ -183,6 +183,7 @@
                 >backyardultravalais@gmail.com</a
               ></strong
             >
+            ou par message / téléphone au <strong>+41 75 426 75 88</strong>.
           </p>
         </section>
 
@@ -217,7 +218,7 @@
             <h3 class="section-title">Remarques</h3>
             <ul>
               <li>
-                🧢 Une collation et un T-shirt souvenir sont offerts à chaque
+                🧢 Un repas et un T-shirt souvenir unisexe sont offerts à chaque
                 bénévole.
               </li>
             </ul>
@@ -295,7 +296,9 @@
                 />
               </div>
               <div class="form-row">
-                <label for="tshirt">Taille T-shirt souvenir *</label>
+                <label for="tshirt"
+                  >Taille T-shirt souhaitée (unisexes) *</label
+                >
                 <select id="tshirt" name="tshirt" required>
                   <option value="" disabled selected>Choisir...</option>
                   <option value="XS">XS</option>
@@ -308,13 +311,13 @@
               </div>
               <div class="form-row form-row-full">
                 <label for="comment"
-                  >Commentaire (facultatif) — préférences de rôles</label
+                  >Remarques, précisions ou préférences (facultatif)</label
                 >
                 <textarea
                   id="comment"
                   name="comment"
                   rows="4"
-                  placeholder="Ex: préférence accueil/logistique; disponibilités spécifiques, etc."
+                  placeholder="Ex: préférence accueil/logistique, contraintes horaires, disponibilités, etc."
                 ></textarea>
               </div>
               <fieldset class="form-row form-row-full">
@@ -367,170 +370,78 @@
 
               <div class="shifts-grid">
                 <div class="shift-group">
-                  <h3 class="shift-title">🧱 Montage : jeudi 2 avril</h3>
+                  <h3 class="shift-title">🧱 Vendredi 16 octobre</h3>
                   <label class="shift-item"
                     ><input
                       type="checkbox"
                       name="shifts[]"
-                      value="Montage jeudi 3 avril – 08:00-12:00"
+                      value="Vendredi 16 octobre – 17:00-21:00"
                     />
-                    08:00 – 12:00</label
-                  >
-                  <label class="shift-item"
-                    ><input
-                      type="checkbox"
-                      name="shifts[]"
-                      value="Montage jeudi 3 avril – 12:30-16:00"
-                    />
-                    12:00 – 16:00</label
-                  >
-                  <label class="shift-item"
-                    ><input
-                      type="checkbox"
-                      name="shifts[]"
-                      value="Montage jeudi 3 avril – 16:00–21:00"
-                    />
-                    16:00 – 21:00</label
+                    17:00 – 21:00</label
                   >
                 </div>
 
                 <div class="shift-group">
-                  <h3 class="shift-title">🎽 Jour 1 – vendredi 3 avril</h3>
+                  <h3 class="shift-title">🎽 Samedi 17 octobre</h3>
                   <label class="shift-item"
                     ><input
                       type="checkbox"
                       name="shifts[]"
-                      value="Jour 1 vendredi 4 avril – 08:00-12:30"
+                      value="Samedi 17 octobre – 09:00-13:00"
                     />
-                    08:00 – 12:30</label
+                    09:00 – 13:00</label
                   >
                   <label class="shift-item"
                     ><input
                       type="checkbox"
                       name="shifts[]"
-                      value="Jour 1 vendredi 4 avril – 12:30-16:30"
+                      value="Samedi 17 octobre – 13:00-17:00"
                     />
-                    12:30 – 16:30</label
+                    13:00 – 17:00</label
                   >
                   <label class="shift-item"
                     ><input
                       type="checkbox"
                       name="shifts[]"
-                      value="Jour 1 vendredi 4 avril – 16:30-20:30"
+                      value="Samedi 17 octobre – 17:00-21:00"
                     />
-                    16:30 – 20:30</label
+                    17:00 – 21:00</label
                   >
                   <label class="shift-item"
                     ><input
                       type="checkbox"
                       name="shifts[]"
-                      value="Jour 1 vendredi 4 avril – 20:30-00:30"
+                      value="Samedi 17 octobre – 21:00-01:00"
                     />
-                    20:30 – 00:30</label
-                  >
-                </div>
-
-                <div class="shift-group">
-                  <h3 class="shift-title">🌙 Jour 2 – samedi 4 avril</h3>
-                  <label class="shift-item"
-                    ><input
-                      type="checkbox"
-                      name="shifts[]"
-                      value="Jour 2 samedi 5 avril – 00:30-04:30"
-                    />
-                    00:30 – 04:30</label
-                  >
-                  <label class="shift-item"
-                    ><input
-                      type="checkbox"
-                      name="shifts[]"
-                      value="Jour 2 samedi 5 avril – 04:30-08:30"
-                    />
-                    04:30 – 08:30</label
-                  >
-                  <label class="shift-item"
-                    ><input
-                      type="checkbox"
-                      name="shifts[]"
-                      value="Jour 2 samedi 5 avril – 08:30-12:30"
-                    />
-                    08:30 – 12:30</label
-                  >
-                  <label class="shift-item"
-                    ><input
-                      type="checkbox"
-                      name="shifts[]"
-                      value="Jour 2 samedi 5 avril – 12:30-16:30"
-                    />
-                    12:30 – 16:30</label
-                  >
-                  <label class="shift-item"
-                    ><input
-                      type="checkbox"
-                      name="shifts[]"
-                      value="Jour 2 samedi 5 avril – 16:30-20:30"
-                    />
-                    16:30 – 20:30</label
-                  >
-                  <label class="shift-item"
-                    ><input
-                      type="checkbox"
-                      name="shifts[]"
-                      value="Jour 2 samedi 5 avril – 20:30-00:30"
-                    />
-                    20:30 – 00:30</label
+                    21:00 – 01:00</label
                   >
                 </div>
 
                 <div class="shift-group">
-                  <h3 class="shift-title">🌄 Jour 3 – dimanche 5 avril</h3>
+                  <h3 class="shift-title">🌄 Dimanche 18 octobre</h3>
                   <label class="shift-item"
                     ><input
                       type="checkbox"
                       name="shifts[]"
-                      value="Jour 3 dimanche 6 avril – 00:30-04:30"
+                      value="Dimanche 18 octobre – 09:00-13:00"
                     />
-                    00:30 – 04:30</label
+                    09:00 – 13:00</label
                   >
                   <label class="shift-item"
                     ><input
                       type="checkbox"
                       name="shifts[]"
-                      value="Jour 3 dimanche 6 avril – 04:30-08:30"
+                      value="Dimanche 18 octobre – 13:00-17:00"
                     />
-                    04:30 – 08:30</label
+                    13:00 – 17:00</label
                   >
                   <label class="shift-item"
                     ><input
                       type="checkbox"
                       name="shifts[]"
-                      value="Jour 3 dimanche 6 avril – 08:30-12:30"
+                      value="Dimanche 18 octobre – 17:00-20:00"
                     />
-                    08:30 – 12:30</label
-                  >
-                  <label class="shift-item"
-                    ><input
-                      type="checkbox"
-                      name="shifts[]"
-                      value="Jour 3 dimanche 6 avril – 12:30-16:30"
-                    />
-                    12:30 – 16:30</label
-                  >
-                  <label class="shift-item"
-                    ><input
-                      type="checkbox"
-                      name="shifts[]"
-                      value="Jour 3 dimanche 6 avril – 16:30-20:30"
-                    />
-                    16:30 – 20:30</label
-                  >
-                  <label class="shift-item"
-                    ><input
-                      type="checkbox"
-                      name="shifts[]"
-                      value="Jour 3 dimanche 6 avril – Démontage 20:30-22:00"
-                    />
-                    20:30 – 22:00</label
+                    17:00 – 20:00</label
                   >
                 </div>
               </div>
