@@ -81,7 +81,8 @@ function doPost(e) {
     const range = REG_BIB_RANGES[formatKey];
     const waitlistLimit = REG_WAITLIST_LIMITS[formatKey] || 0;
     const forceWaitlist = String(fields.waitlist || "").trim() === "1";
-    const isWaitlistFormat = formatKey === "INFINITY" || formatKey === "EXPLORER";
+    const isWaitlistFormat =
+      formatKey === "INFINITY" || formatKey === "EXPLORER";
 
     // Infinity and Explorer registrations go to the waitlist sheet.
     // The client can still force that behavior explicitly for compatibility.
