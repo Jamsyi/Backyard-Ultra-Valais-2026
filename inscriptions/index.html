@@ -1330,8 +1330,8 @@
 
           const key = getFormatKey();
 
-          // For INFINITY we disable payments and show the waitlist message.
-          if (key === "INFINITY") {
+          // For INFINITY and EXPLORER we disable payments and show the waitlist message.
+          if (key === "INFINITY" || key === "EXPLORER") {
             showWaitlistOnly();
             window.scrollTo({
               top: paymentSection.offsetTop - 80,
@@ -1393,7 +1393,7 @@
             const fmtKey = getFormatKey();
             if (fmtKey === "INFINITY") payload.format = "Infinity";
             if (fmtKey === "EXPLORER") payload.format = "Explorer";
-            payload.waitlist = fmtKey === "INFINITY" ? "1" : currentWaitlistActive ? "1" : "0";
+            payload.waitlist = "1";
 
             // Normalize donation
             const donation = getDonationAmount();

@@ -81,12 +81,11 @@ function doPost(e) {
     const range = REG_BIB_RANGES[formatKey];
     const waitlistLimit = REG_WAITLIST_LIMITS[formatKey] || 0;
     const forceWaitlist = String(fields.waitlist || "").trim() === "1";
-    const isInfinityFormat = formatKey === "INFINITY";
+    const isWaitlistFormat = formatKey === "INFINITY" || formatKey === "EXPLORER";
 
-    // Infinity registrations always go to the waitlist sheet.
-    // Explorer registrations stay on the main sheet until the reserved range is exhausted,
-    // or until the client explicitly flags them as waitlist.
-    let isWaitlist = isInfinityFormat || forceWaitlist;
+    // Infinity and Explorer registrations go to the waitlist sheet.
+    // The client can still force that behavior explicitly for compatibility.
+    let isWaitlist = isWaitlistFormat || forceWaitlist;
     let bib = "";
     const mainSheet = getOrCreateSheet_(REG_SHEET_ID, sheetName);
 
