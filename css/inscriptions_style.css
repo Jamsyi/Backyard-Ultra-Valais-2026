@@ -98,6 +98,15 @@
   letter-spacing: 1px;
   margin: 0 0 0.65rem;
 }
+.inscription-format h2 .format-by {
+  display: block;
+  margin: 0.2rem 0 0;
+  color: #c8c8c8;
+  font-family: "Poppins", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 400;
+  letter-spacing: 0;
+}
 .inscription-format p {
   font-size: 0.92rem;
   line-height: 1.35;
