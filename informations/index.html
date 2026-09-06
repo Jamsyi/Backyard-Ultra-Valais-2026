@@ -357,7 +357,7 @@
                   >
                   <span class="event"
                     ><i class="fa-solid fa-trophy"></i> Remise des prix INFINITY
-                    by Baobab Energy</span
+                    by Saillon Tourisme</span
                   >
                 </div>
               </div>
@@ -462,7 +462,7 @@
                 />
                 <h3>
                   Le format INFINITY
-                  <span class="format-by">by Baobab Energy</span>
+                  <span class="format-by">by Saillon Tourisme</span>
                 </h3>
               </div>
             </div>
@@ -1219,12 +1219,10 @@
               debugLog(
                 "Waitlist: fetched rows sample from",
                 candidate,
-                rows
-                  .slice(0, 5)
-                  .map((r) => ({
-                    email: (r.c && r.c[2] && (r.c[2].v || r.c[2].f)) || null,
-                    birth: (r.c && r.c[1] && (r.c[1].v || r.c[1].f)) || null,
-                  })),
+                rows.slice(0, 5).map((r) => ({
+                  email: (r.c && r.c[2] && (r.c[2].v || r.c[2].f)) || null,
+                  birth: (r.c && r.c[1] && (r.c[1].v || r.c[1].f)) || null,
+                })),
                 "isAttente=" + isAttente,
               );
               return { rows, isAttente };
@@ -1252,12 +1250,10 @@
                 debugLog(
                   "Waitlist: fetched rows sample from gid",
                   gid,
-                  rows
-                    .slice(0, 5)
-                    .map((r) => ({
-                      email: (r.c && r.c[2] && (r.c[2].v || r.c[2].f)) || null,
-                      birth: (r.c && r.c[1] && (r.c[1].v || r.c[1].f)) || null,
-                    })),
+                  rows.slice(0, 5).map((r) => ({
+                    email: (r.c && r.c[2] && (r.c[2].v || r.c[2].f)) || null,
+                    birth: (r.c && r.c[1] && (r.c[1].v || r.c[1].f)) || null,
+                  })),
                   "isAttente=" + isAttente,
                 );
                 return { rows, isAttente };
