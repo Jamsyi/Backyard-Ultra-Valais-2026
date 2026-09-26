@@ -25,10 +25,9 @@
   });
 
   // Define base layers
-  const darkLayer = L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-    attribution: '© Stadia Maps © OpenMapTiles © OpenStreetMap contributors',
-    subdomains: 'abcd',
-    maxZoom: 20
+  const darkLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+    attribution: 'Tiles © Esri — Source: Esri, DeLorme, NAVTEQ',
+    maxZoom: 16
   });
 
   const satelliteLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
