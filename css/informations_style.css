@@ -73,7 +73,8 @@
 }
 
 /* Specific background for results pages */
-body.results-page .page-header {
+body.results-page .page-header,
+body.participants-page .page-header {
   background: url("../images/pipe.jpg") center center / cover no-repeat;
 }
 
