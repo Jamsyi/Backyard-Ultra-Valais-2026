@@ -3,7 +3,6 @@
  */
 function gererStatutGeneral(dossard) {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
-  const sheetCourse = ss.getActiveSheet();
   const LIMITE_INFINITY = 100;
   const PREMIER_EXPLORER = 101;
   const ONGLET_INFINITY = "INFINITY";
@@ -23,26 +22,18 @@ function gererStatutGeneral(dossard) {
     return;
   }
 
-  // 1. SCAN DE LA GRILLE B2:T26 POUR TROUVER LE DOSSARD
-  const plageGrille = sheetCourse.getRange("B2:T26");
-  const valeursGrille = plageGrille.getValues();
-  let celluleDossard = null;
-
-  for (let r = 0; r < valeursGrille.length; r++) {
-    for (let c = 0; c < valeursGrille[r].length; c++) {
-      if (valeursGrille[r][c] == dossard) {
-        // On récupère la cellule exacte (Ligne + 2, Colonne + 2 car la plage commence en B2)
-        celluleDossard = plageGrille.getCell(r + 1, c + 1);
-        break;
-      }
-    }
-    if (celluleDossard) break;
-  }
+  // 1. SCAN DES GRILLES DE COURSE POUR TROUVER LE DOSSARD
+  // La grille peut être affichée dans un onglet différent de celui actif
+  // lorsque la fonction est appelée depuis un bouton.
+  const emplacementDossard = trouverCelluleDossard_(ss, dossard);
+  const celluleDossard = emplacementDossard
+    ? emplacementDossard.cellule
+    : null;
 
   if (!celluleDossard) {
     Browser.msgBox(
       "ERREUR",
-      "Dossard " + dossard + " introuvable dans la zone B2:T26",
+      "Dossard " + dossard + " introuvable dans les grilles de course",
       Browser.Buttons.OK,
     );
     return;
@@ -140,6 +131,7 @@ function gererStatutGeneral(dossard) {
 
     // Colonne dynamique pour le tour (G=7, H=8, etc.)
     sheetLogs.getRange(ligneCoureur, 6 + nombreToursFaits).setValue(formatMmSs);
+    sheetLogs.getRange(ligneCoureur, 4).setValue("Au repos");
 
     if (dossard >= PREMIER_EXPLORER && nombreToursFaits === MAX_TOURS_V2) {
       celluleDossard.setBackground(OR).setFontColor(OR);
@@ -164,7 +156,7 @@ function gererStatutGeneral(dossard) {
       ) === "yes"
     ) {
       celluleDossard.setBackground(BLANC).setFontColor(NOIR);
-      sheetLogs.getRange(ligneCoureur, 4).setValue("En Course");
+      sheetLogs.getRange(ligneCoureur, 4).setValue("En cours");
     }
   }
 }
@@ -191,6 +183,43 @@ function parseDureePourMs(dureeStr) {
   if (matchM) ms += parseInt(matchM[1]) * 60000;
   if (matchS) ms += parseInt(matchS[1]) * 1000;
   return ms;
+}
+
+/**
+ * Trouve un dossard dans la grille de course, quel que soit l'onglet actif.
+ * Les valeurs importées comme texte (par exemple "144 ") sont normalisées.
+ */
+function trouverCelluleDossard_(ss, dossard) {
+  const dossardRecherche = String(dossard).trim();
+  const plages = obtenirPlagesGrille_(ss);
+
+  for (let i = 0; i < plages.length; i++) {
+    const plageGrille = plages[i];
+    const valeursGrille = plageGrille.getDisplayValues();
+    for (let r = 0; r < valeursGrille.length; r++) {
+      for (let c = 0; c < valeursGrille[r].length; c++) {
+        if (String(valeursGrille[r][c]).trim() === dossardRecherche) {
+          return {
+            cellule: plageGrille.getCell(r + 1, c + 1),
+          };
+        }
+      }
+    }
+  }
+
+  return null;
+}
+
+/**
+ * Retourne les deux zones fixes de la feuille sur laquelle les boutons sont affichés.
+ * INFINITY : B2:T20, EXPLORER : B24:T34.
+ */
+function obtenirPlagesGrille_(ss) {
+  const sheet = ss.getActiveSheet();
+  return [
+    sheet.getRange("B2:T20"),
+    sheet.getRange("B24:T34"),
+  ];
 }
 
 // --- LES 170 FONCTIONS POUR LES BOUTONS ---
@@ -738,11 +767,7 @@ function resetVague2() {
  */
 function resetZoneSpecifique(debut, fin) {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
-  const sheet = ss.getActiveSheet();
-
-  const plageGrille = sheet.getRange("B2:T26");
-  const valeurs = plageGrille.getValues();
-  const maintenant = new Date();
+  const plagesGrille = obtenirPlagesGrille_(ss);
 
   // Couleurs
   const BLANC = "#ffffff";
@@ -751,17 +776,21 @@ function resetZoneSpecifique(debut, fin) {
   const OR = "#ffd700";
   const NOIR = "#000000";
 
-  for (let r = 0; r < valeurs.length; r++) {
-    for (let c = 0; c < valeurs[r].length; c++) {
-      let dossard = valeurs[r][c];
+  for (let p = 0; p < plagesGrille.length; p++) {
+    const plageGrille = plagesGrille[p];
+    const valeurs = plageGrille.getValues();
+    for (let r = 0; r < valeurs.length; r++) {
+      for (let c = 0; c < valeurs[r].length; c++) {
+        let dossard = valeurs[r][c];
 
-      if (dossard >= debut && dossard <= fin) {
-        let cellule = plageGrille.getCell(r + 1, c + 1);
-        let couleur = cellule.getBackground();
+        if (dossard >= debut && dossard <= fin) {
+          let cellule = plageGrille.getCell(r + 1, c + 1);
+          let couleur = cellule.getBackground();
 
         // 1. Si VERT ou OR : Le coureur repart pour un tour
         if (couleur === VERT || couleur === OR) {
           cellule.setBackground(BLANC).setFontColor(NOIR);
+          mettreAJourStatutDossard_(ss, dossard, "En cours");
         }
         // 2. Si BLANC (et non vide) : Le coureur n'a pas fini à temps -> ÉLIMINÉ
         else if (
@@ -771,20 +800,14 @@ function resetZoneSpecifique(debut, fin) {
           dossard !== ""
         ) {
           cellule.setBackground(ROUGE).setFontColor(ROUGE);
-
-          const nomFeuilleLog = dossard <= 100 ? "INFINITY" : "EXPLORER";
-          const sheetLogs = ss.getSheetByName(nomFeuilleLog);
-          if (sheetLogs) {
-            const dataLogs = sheetLogs.getDataRange().getValues();
-            for (let i = 0; i < dataLogs.length; i++) {
-              if (dataLogs[i][0] == dossard) {
-                sheetLogs.getRange(i + 1, 4).setValue("DNF");
-                break;
-              }
-            }
-          }
+          mettreAJourStatutDossard_(
+            ss,
+            dossard,
+            trouverNombreToursDossard_(ss, dossard) === 0 ? "DNS" : "DNF",
+          );
         }
-        // 3. Si ROUGE : On ignore (déjà éliminé au tour précédent)
+          // 3. Si ROUGE : On ignore (déjà éliminé au tour précédent)
+        }
       }
     }
   }
@@ -793,6 +816,40 @@ function resetZoneSpecifique(debut, fin) {
     "La grille a été mise à jour.",
     Browser.Buttons.OK,
   );
+}
+
+function trouverNombreToursDossard_(ss, dossard) {
+  const nomFeuilleLog = dossard <= 100 ? "INFINITY" : "EXPLORER";
+  const sheetLogs = ss.getSheetByName(nomFeuilleLog);
+  if (!sheetLogs) return 0;
+
+  const dataLogs = sheetLogs.getDataRange().getValues();
+  for (let i = 0; i < dataLogs.length; i++) {
+    if (dataLogs[i][0] == dossard) {
+      let toursFaits = 0;
+      for (let c = 6; c < dataLogs[i].length; c++) {
+        if (dataLogs[i][c] && dataLogs[i][c].toString().trim() !== "") {
+          toursFaits++;
+        }
+      }
+      return toursFaits;
+    }
+  }
+  return 0;
+}
+
+function mettreAJourStatutDossard_(ss, dossard, statut) {
+  const nomFeuilleLog = dossard <= 100 ? "INFINITY" : "EXPLORER";
+  const sheetLogs = ss.getSheetByName(nomFeuilleLog);
+  if (!sheetLogs) return;
+
+  const dataLogs = sheetLogs.getDataRange().getValues();
+  for (let i = 0; i < dataLogs.length; i++) {
+    if (dataLogs[i][0] == dossard) {
+      sheetLogs.getRange(i + 1, 4).setValue(statut);
+      return;
+    }
+  }
 }
 
 /**
