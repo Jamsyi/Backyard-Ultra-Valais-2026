@@ -624,7 +624,6 @@
         INFINITY: new Date("2026-10-17T10:00:00+02:00"),
         EXPLORER: new Date("2026-10-18T10:20:00+02:00"),
       };
-      const SHOW_LIVE_BADGES_FOR_TEST = true;
       const status = document.getElementById("liveboard-status");
       let participantCache = null;
       let lastSuccessfulUpdate = null;
@@ -885,8 +884,7 @@
           if (!badge) return;
           badge.classList.toggle(
             "is-live",
-            SHOW_LIVE_BADGES_FOR_TEST ||
-              Date.now() >= raceStarts[sheetName].getTime(),
+            Date.now() >= raceStarts[sheetName].getTime(),
           );
         });
       }
