@@ -481,16 +481,45 @@ document.addEventListener('DOMContentLoaded', () => {
         const panelInfinity = document.getElementById('format-infinity');
         const panelExplorer = document.getElementById('format-explorer');
         const tabsContainer = document.querySelector('.format-tabs');
+        const panels = {
+            infinity: panelInfinity,
+            explorer: panelExplorer,
+        };
 
         function activateTab(target) {
             const isInfinity = target === 'infinity';
             if (!tabInfinity || !tabExplorer || !panelInfinity || !panelExplorer) return;
+            const nextPanel = panels[target];
+            const currentPanel = panels[isInfinity ? 'explorer' : 'infinity'];
+            const isChangingPanel = !nextPanel.classList.contains('active');
+            const direction = isInfinity ? 'backward' : 'forward';
+
+            if (isChangingPanel) {
+                currentPanel.classList.add(`is-leaving-${direction}`);
+                nextPanel.classList.add(`is-entering-${direction}`);
+                void nextPanel.offsetWidth;
+            }
+
             tabInfinity.classList.toggle('active', isInfinity);
             tabExplorer.classList.toggle('active', !isInfinity);
             tabInfinity.setAttribute('aria-selected', String(isInfinity));
             tabExplorer.setAttribute('aria-selected', String(!isInfinity));
             panelInfinity.classList.toggle('active', isInfinity);
             panelExplorer.classList.toggle('active', !isInfinity);
+
+            if (isChangingPanel) {
+                window.setTimeout(() => {
+                    currentPanel.classList.remove(
+                        'is-leaving-forward',
+                        'is-leaving-backward',
+                    );
+                    nextPanel.classList.remove(
+                        'is-entering-forward',
+                        'is-entering-backward',
+                    );
+                }, 400);
+            }
+
             if (tabsContainer) {
                 tabsContainer.classList.toggle('infinity-active', isInfinity);
                 tabsContainer.classList.toggle('explorer-active', !isInfinity);

@@ -883,10 +883,13 @@ body:not(.has-header) .hamburger-button .hamburger-line {
 .format-panels {
   max-width: 980px;
   margin: 0 auto;
+  display: grid;
 }
 
 .format-panel {
-  display: none;
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
   background: #222; /* solid card bg so image fades into #222 */
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 18px;
@@ -897,10 +900,48 @@ body:not(.has-header) .hamburger-button .hamburger-line {
     --format-panel-height,
     560px
   ); /* keep both boxes same height */
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(0);
+  transition:
+    opacity 0.35s ease,
+    transform 0.35s ease,
+    visibility 0s linear 0.35s;
+  z-index: 0;
 }
 
 .format-panel.active {
-  display: block;
+  opacity: 1;
+  visibility: visible;
+  z-index: 1;
+  transition:
+    opacity 0.35s ease,
+    transform 0.35s ease,
+    visibility 0s linear 0s;
+}
+
+.format-panel.is-entering-forward {
+  visibility: visible;
+  transform: translateX(48px);
+}
+
+.format-panel.is-entering-backward {
+  visibility: visible;
+  transform: translateX(-48px);
+}
+
+.format-panel.is-leaving-forward {
+  opacity: 0;
+  visibility: visible;
+  transform: translateX(-48px);
+  z-index: 2;
+}
+
+.format-panel.is-leaving-backward {
+  opacity: 0;
+  visibility: visible;
+  transform: translateX(48px);
+  z-index: 2;
 }
 
 /* Centered layout with image + content */
@@ -909,6 +950,7 @@ body:not(.has-header) .hamburger-button .hamburger-line {
   grid-template-columns: 1.25fr 1.35fr; /* widen media column */
   gap: 28px;
   align-items: stretch; /* let media match content height */
+  flex: 1;
 }
 
 .format-media {
