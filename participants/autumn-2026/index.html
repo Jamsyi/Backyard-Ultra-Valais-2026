@@ -2,20 +2,17 @@
 <html lang="fr">
   <head>
     <script>
-      // Prevent navbar flash by setting class before render
       document.documentElement.classList.add("has-header-page");
     </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Participants Autumn 2026 - Backyard Ultra Valais</title>
+    <title>Liveboard 2026 - Backyard Ultra Valais</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:ital,wght@0,300..700;1,300..700&family=Rubik+Dirt&family=Russo+One&family=Shippori+Antique&display=swap"
       rel="stylesheet"
@@ -28,61 +25,292 @@
     <link rel="stylesheet" href="../../css/informations_style.css" />
     <link rel="stylesheet" href="../../css/resultats_style.css" />
     <link rel="stylesheet" href="../../css/participants_style.css" />
+    <link rel="stylesheet" href="../../css/photos_style.css" />
     <link
       rel="shortcut icon"
       href="../../images/favicon.ico"
       type="image/x-icon"
     />
     <style>
-      /* Start list table layout (7 columns) */
-      .results-table.startlist-table table th:nth-child(1),
-      .results-table.startlist-table table td:nth-child(1) {
-        width: 80px;
+      :root {
+        --ink: #17202a;
+        --muted: #66727f;
+        --line: #dfe5ea;
+        --accent: #e9b949;
+        --surface: #ffffff;
+        --edition-magenta: #c0256d;
+        --edition-magenta-dark: #a5123e;
+        --edition-magenta-glow: rgb(192 37 109 / 30%);
+      }
+
+      body {
+        margin: 0;
+        color: var(--ink);
+        background: #f5f7f9;
+        font-family: Poppins, Arial, sans-serif;
+      }
+
+      .liveboard {
+        width: min(1400px, calc(100% - 2rem));
+        margin: 2rem auto 4rem;
+      }
+
+      .liveboard-header {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .liveboard-header h1 {
+        margin: 0;
+        font-size: clamp(1.6rem, 3vw, 2.5rem);
+      }
+
+      .liveboard-header p {
+        margin: 0.35rem 0 0;
+        color: var(--muted);
+      }
+
+      .liveboard-status {
+        margin: 0 auto 1rem;
+        color: var(--muted);
+        font-size: 0.9rem;
         text-align: center;
       }
-      .results-table.startlist-table table th:nth-child(2),
-      .results-table.startlist-table table td:nth-child(2) {
-        width: auto;
-        padding-left: 0.8rem;
-        white-space: nowrap;
+
+      .liveboard-status.is-error {
+        color: #b42318;
       }
-      .results-table.startlist-table table th:nth-child(3),
-      .results-table.startlist-table table td:nth-child(3) {
-        width: auto;
-        white-space: nowrap;
+
+      .race-live-badge {
+        display: none;
+        align-items: center;
+        gap: 0.5rem;
+        margin-left: 1rem;
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+        color: white;
+        background: linear-gradient(135deg, #ff4444, #ff0000);
+        font-size: 0.9rem;
+        font-weight: 600;
+        vertical-align: middle;
+        box-shadow: 0 4px 15px rgb(255 68 68 / 40%);
       }
-      .results-table.startlist-table table th:nth-child(4),
-      .results-table.startlist-table table td:nth-child(4) {
-        width: 80px;
+
+      .race-live-badge.is-live {
+        display: inline-flex;
+        animation: pulse 2s ease infinite;
+      }
+
+      .race-live-badge::before {
+        content: "";
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: white;
+        animation: blink 1.5s ease infinite;
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          box-shadow: 0 4px 15px rgb(255 68 68 / 40%);
+        }
+        50% {
+          box-shadow: 0 4px 25px rgb(255 68 68 / 70%);
+        }
+      }
+
+      @keyframes blink {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.3;
+        }
+      }
+
+      .live-stats {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+        margin: 1.5rem 0;
+      }
+
+      .live-stat {
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+        padding: 1rem;
+        border-radius: 8px;
+        background: #fff;
+        box-shadow: 0 4px 12px rgb(0 0 0 / 12%);
+      }
+
+      .live-stat i {
+        color: orange;
+        font-size: 1.35rem;
+      }
+
+      .live-stat strong,
+      .live-stat p {
+        display: block;
+        margin: 0;
+      }
+
+      .live-stat p {
+        margin-top: 0.25rem;
+        color: var(--muted);
+      }
+
+      .liveboard .results-table {
+        margin-top: 1.5rem;
+        border-color: rgb(192 37 109 / 35%);
+        box-shadow:
+          0 8px 24px rgb(0 0 0 / 40%),
+          0 0 40px rgb(192 37 109 / 15%);
+      }
+
+      .liveboard .results-table thead {
+        background: linear-gradient(
+          135deg,
+          var(--edition-magenta-dark),
+          var(--edition-magenta),
+          color-mix(in srgb, var(--edition-magenta) 85%, white)
+        );
+        box-shadow: 0 2px 20px var(--edition-magenta-glow);
+      }
+
+      .liveboard .facilities-grid .facility-item {
+        border: 1px solid rgb(192 37 109 / 25%);
+        box-shadow: 0 4px 12px rgb(0 0 0 / 25%);
+      }
+
+      .liveboard .facilities-grid .facility-item i {
+        color: var(--edition-magenta) !important;
+      }
+
+      .liveboard .section-subtitle {
+        color: var(--edition-magenta);
+      }
+
+      .liveboard .results-table table {
+        min-width: 1200px;
+      }
+
+      .liveboard .results-table table th:nth-child(1),
+      .liveboard .results-table table td:nth-child(1),
+      .liveboard .results-table table th:nth-child(2),
+      .liveboard .results-table table td:nth-child(2),
+      .liveboard .results-table table th:nth-child(5),
+      .liveboard .results-table table td:nth-child(5) {
         text-align: center;
       }
-      .results-table.startlist-table table th:nth-child(5),
-      .results-table.startlist-table table td:nth-child(5) {
-        width: auto;
+
+      .liveboard .results-table table th:nth-child(1),
+      .liveboard .results-table table td:nth-child(1) {
+        width: 78px;
+        padding-left: 0.45rem;
+        padding-right: 0.45rem;
+        white-space: nowrap;
+      }
+
+      .liveboard .results-table table th:nth-child(2),
+      .liveboard .results-table table td:nth-child(2) {
+        width: 72px;
+        padding-left: 0.45rem;
+        padding-right: 0.45rem;
+      }
+
+      .liveboard .results-table table th:nth-child(3),
+      .liveboard .results-table table td:nth-child(3),
+      .liveboard .results-table table th:nth-child(4),
+      .liveboard .results-table table td:nth-child(4) {
+        width: 115px;
+        padding-left: 0.55rem;
+        padding-right: 0.55rem;
         text-align: left;
-        padding-left: 2rem;
       }
-      .results-table.startlist-table table th:nth-child(6),
-      .results-table.startlist-table table td:nth-child(6),
-      .results-table.startlist-table table th:nth-child(7),
-      .results-table.startlist-table table td:nth-child(7) {
+
+      .liveboard .results-table table th:nth-child(6),
+      .liveboard .results-table table td:nth-child(6),
+      .liveboard .results-table table th:nth-child(7),
+      .liveboard .results-table table td:nth-child(7) {
+        width: 130px;
+        text-align: center;
+      }
+
+      .liveboard .results-table table th:nth-child(9),
+      .liveboard .results-table table td:nth-child(9),
+      .liveboard .results-table table th:nth-child(10),
+      .liveboard .results-table table td:nth-child(10) {
         width: 110px;
         text-align: center;
         vertical-align: middle;
       }
-      .results-table.startlist-table td .flag-icon {
+
+      .liveboard .results-table .flag {
+        height: 18px;
+        width: auto;
+        border-radius: 3px;
+        box-shadow: 0 1px 3px rgb(0 0 0 / 20%);
+      }
+
+      .status-badge {
         display: inline-block;
-        margin: 0 2px;
+        padding: 2px 6px;
+        border-radius: 12px;
+        font-weight: 700;
+        font-size: 0.7em;
+        box-shadow: 0 2px 5px rgb(255 68 68 / 40%);
+        text-align: center;
+        margin-left: 0.35rem;
+        vertical-align: middle;
+        white-space: nowrap;
+      }
+
+      .status-dnf {
+        color: white;
+        background: #ff4444;
+      }
+
+      .status-dns {
+        color: white;
+        background: #888;
+        box-shadow: 0 2px 5px rgb(136 136 136 / 40%);
+      }
+
+      .empty {
+        padding: 2rem;
+        color: var(--muted);
+        text-align: center;
+      }
+
+      @media (max-width: 700px) {
+        .liveboard {
+          width: calc(100% - 1rem);
+          margin-top: 1rem;
+        }
+
+        .liveboard-header {
+          display: block;
+        }
+
+        .liveboard-status {
+          margin-top: 0.75rem;
+          text-align: left;
+        }
       }
     </style>
   </head>
-  <body class="has-header participants-page">
+  <body class="has-header photos-page">
     <nav class="navbar">
       <div class="container">
         <div class="logo">
-          <a href="/">
-            <img src="../../images/buv.png" alt="logo" />
-          </a>
+          <a href="/"><img src="../../images/buv.png" alt="logo" /></a>
         </div>
         <button id="hamburger-button" class="hamburger-button">
           <div class="hamburger-line"></div>
@@ -94,13 +322,7 @@
             <li><a href="/">Accueil</a></li>
             <li><a href="/informations">Informations</a></li>
             <li class="has-submenu">
-              <a
-                href="#"
-                class="parent-link"
-                aria-haspopup="true"
-                aria-expanded="false"
-                >Participants</a
-              >
+              <a href="#" class="parent-link" aria-haspopup="true" aria-expanded="false">Participants</a>
               <ul class="dropdown-menu">
                 <li><a href="/participants/spring-2025">Spring 2025</a></li>
                 <li><a href="/participants/spring-2026">Spring 2026</a></li>
@@ -108,13 +330,7 @@
               </ul>
             </li>
             <li class="has-submenu">
-              <a
-                href="#"
-                class="parent-link"
-                aria-haspopup="true"
-                aria-expanded="false"
-                >Photos</a
-              >
+              <a href="#" class="parent-link" aria-haspopup="true" aria-expanded="false">Photos</a>
               <ul class="dropdown-menu">
                 <li><a href="/photos/spring-2025">Spring 2025</a></li>
                 <li><a href="/photos/spring-2026">Spring 2026</a></li>
@@ -124,46 +340,21 @@
             <li><a href="/about-us">Notre Equipe</a></li>
             <li><a href="/sponsors">Partenaires</a></li>
             <li class="social-nav">
-              <a
-                href="https://www.instagram.com/backyard.ultra.valais/"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="social-icon"
-              >
-                <i class="fab fa-instagram"></i>
-              </a>
-              <a
-                href="https://www.facebook.com/profile.php?id=61566704801123"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="social-icon"
-              >
-                <i class="fab fa-facebook"></i>
-              </a>
+              <a href="https://www.instagram.com/backyard.ultra.valais/" target="_blank" rel="noopener noreferrer" class="social-icon"><i class="fab fa-instagram"></i></a>
+              <a href="https://www.facebook.com/profile.php?id=61566704801123" target="_blank" rel="noopener noreferrer" class="social-icon"><i class="fab fa-facebook"></i></a>
             </li>
           </ul>
         </div>
       </div>
     </nav>
 
-    <!-- Mobile menu - outside navbar to avoid transparency inheritance -->
     <div class="mobile-menu">
       <button class="close-menu-button">&times;</button>
       <ul>
-        <li>
-          <a href="/">Accueil</a>
-        </li>
-        <li>
-          <a href="/informations">Informations</a>
-        </li>
+        <li><a href="/">Accueil</a></li>
+        <li><a href="/informations">Informations</a></li>
         <li class="has-submenu">
-          <a
-            href="#"
-            class="parent-link"
-            aria-haspopup="true"
-            aria-expanded="false"
-            >Participants</a
-          >
+          <a href="#" class="parent-link" aria-haspopup="true" aria-expanded="false">Participants</a>
           <ul class="dropdown-menu">
             <li><a href="/participants/spring-2025">Spring 2025</a></li>
             <li><a href="/participants/spring-2026">Spring 2026</a></li>
@@ -171,1140 +362,155 @@
           </ul>
         </li>
         <li class="has-submenu">
-          <a
-            href="#"
-            class="parent-link"
-            aria-haspopup="true"
-            aria-expanded="false"
-            >Photos</a
-          >
+          <a href="#" class="parent-link" aria-haspopup="true" aria-expanded="false">Photos</a>
           <ul class="dropdown-menu">
             <li><a href="/photos/spring-2025">Spring 2025</a></li>
             <li><a href="/photos/spring-2026">Spring 2026</a></li>
             <li><a href="/photos/autumn-2026">Autumn 2026</a></li>
           </ul>
         </li>
-        <li>
-          <a href="/about-us">Notre Equipe</a>
-        </li>
-        <li>
-          <a href="/sponsors">Partenaires</a>
-        </li>
-        <li class="social-mobile">
-          <a
-            href="https://www.instagram.com/backyard.ultra.valais/"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="social-icon"
-          >
-            <i class="fab fa-instagram"></i>
-          </a>
-          <a
-            href="https://www.facebook.com/profile.php?id=61566704801123"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="social-icon"
-          >
-            <i class="fab fa-facebook"></i>
-          </a>
-        </li>
+        <li><a href="/about-us">Notre Equipe</a></li>
+        <li><a href="/sponsors">Partenaires</a></li>
       </ul>
     </div>
 
-    <!-- Page Header -->
     <section class="page-header">
       <div class="container">
-        <h1 class="page-title">Participants Autumn 2026</h1>
+        <h1 class="page-title">Liveboard Autumn 2026</h1>
       </div>
     </section>
 
-    <!-- Main Content -->
     <section class="info-content">
       <div class="container">
-        <div class="info-section">
-          <h2 class="section-title">
-            <span>Format INFINITY</span>
-          </h2>
-          <p class="section-text">
-            Backyard Ultra Valais 2026 - Edition Autumn
-          </p>
-          <div class="results-table startlist-table">
-            <table>
-              <thead>
-                <tr>
-                  <th style="text-align: center">Dossard</th>
-                  <th>Prénom</th>
-                  <th>Nom</th>
-                  <th style="text-align: center">Sexe</th>
-                  <th>Club</th>
-                  <th style="text-align: center">Nationalité</th>
-                  <th style="text-align: center">Résidence</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td style="text-align: center">1</td>
-                  <td>M&#233;lanie</td>
-                  <td>Fusco</td>
-                  <td style="text-align: center"><span class="gender-badge gender-f">F</span></td>
-                  <td>Vertical Sports</td>
-                  <td style="text-align: center"><img src="../flags/Suisse.webp" class="flag-icon" alt="Suisse" title="Suisse" /></td>
-                  <td style="text-align: center"><img src="../flags/Vaud.png" class="flag-icon" alt="Vaud" title="Vaud" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">2</td>
-                  <td>Emily</td>
-                  <td>Vaudan</td>
-                  <td style="text-align: center"><span class="gender-badge gender-f">F</span></td>
-                  <td>Revario</td>
-                  <td style="text-align: center"><img src="../flags/Suisse.webp" class="flag-icon" alt="Suisse" title="Suisse" /></td>
-                  <td style="text-align: center"><img src="../flags/Valais.png" class="flag-icon" alt="Valais" title="Valais" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">3</td>
-                  <td>Gregory</td>
-                  <td>Mila</td>
-                  <td style="text-align: center"><span class="gender-badge gender-m">M</span></td>
-                  <td>-</td>
-                  <td style="text-align: center"><img src="../flags/France.webp" class="flag-icon" alt="France" title="France" /></td>
-                  <td style="text-align: center"><img src="../flags/Vaud.png" class="flag-icon" alt="Vaud" title="Vaud" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">4</td>
-                  <td>Corentin</td>
-                  <td>Soster</td>
-                  <td style="text-align: center"><span class="gender-badge gender-m">M</span></td>
-                  <td>Team Jorat Performance</td>
-                  <td style="text-align: center"><img src="../flags/Suisse.webp" class="flag-icon" alt="Suisse" title="Suisse" /></td>
-                  <td style="text-align: center"><img src="../flags/Vaud.png" class="flag-icon" alt="Vaud" title="Vaud" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">5</td>
-                  <td>Romain</td>
-                  <td>Lambiel</td>
-                  <td style="text-align: center"><span class="gender-badge gender-m">M</span></td>
-                  <td>Backyard Ultra Valais</td>
-                  <td style="text-align: center"><img src="../flags/Suisse.webp" class="flag-icon" alt="Suisse" title="Suisse" /></td>
-                  <td style="text-align: center"><img src="../flags/Valais.png" class="flag-icon" alt="Valais" title="Valais" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">6</td>
-                  <td>Matthias</td>
-                  <td>Jean</td>
-                  <td style="text-align: center"><span class="gender-badge gender-m">M</span></td>
-                  <td>-</td>
-                  <td style="text-align: center"><img src="../flags/Suisse.webp" class="flag-icon" alt="Suisse" title="Suisse" /></td>
-                  <td style="text-align: center"><img src="../flags/Valais.png" class="flag-icon" alt="Valais" title="Valais" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">8</td>
-                  <td>Elie</td>
-                  <td>Thiery</td>
-                  <td style="text-align: center"><span class="gender-badge gender-m">M</span></td>
-                  <td>Team Utli</td>
-                  <td style="text-align: center"><img src="../flags/France.webp" class="flag-icon" alt="France" title="France" /></td>
-                  <td style="text-align: center"><img src="../flags/Vaud.png" class="flag-icon" alt="Vaud" title="Vaud" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">9</td>
-                  <td>Florian</td>
-                  <td>Oggier</td>
-                  <td style="text-align: center"><span class="gender-badge gender-m">M</span></td>
-                  <td>CA V&#233;troz</td>
-                  <td style="text-align: center"><img src="../flags/Suisse.webp" class="flag-icon" alt="Suisse" title="Suisse" /></td>
-                  <td style="text-align: center"><img src="../flags/Valais.png" class="flag-icon" alt="Valais" title="Valais" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">10</td>
-                  <td>Desir&#233;e</td>
-                  <td>Hartmuth</td>
-                  <td style="text-align: center"><span class="gender-badge gender-f">F</span></td>
-                  <td>Nordlys Sport</td>
-                  <td style="text-align: center"><img src="../flags/Suisse.webp" class="flag-icon" alt="Suisse" title="Suisse" /></td>
-                  <td style="text-align: center"><img src="../flags/Valais.png" class="flag-icon" alt="Valais" title="Valais" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">11</td>
-                  <td>Beno&#238;t</td>
-                  <td>Michellod</td>
-                  <td style="text-align: center"><span class="gender-badge gender-m">M</span></td>
-                  <td>-</td>
-                  <td style="text-align: center"><img src="../flags/Suisse.webp" class="flag-icon" alt="Suisse" title="Suisse" /></td>
-                  <td style="text-align: center"><img src="../flags/Valais.png" class="flag-icon" alt="Valais" title="Valais" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">12</td>
-                  <td>Timoth&#233;e</td>
-                  <td>Brunstein Laplace</td>
-                  <td style="text-align: center"><span class="gender-badge gender-m">M</span></td>
-                  <td>-</td>
-                  <td style="text-align: center"><img src="../flags/France.webp" class="flag-icon" alt="France" title="France" /></td>
-                  <td style="text-align: center"><img src="../flags/Neuchatel.png" class="flag-icon" alt="Neuch&#226;tel" title="Neuch&#226;tel" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">13</td>
-                  <td>Rapha&#235;l</td>
-                  <td>Vouilloz</td>
-                  <td style="text-align: center"><span class="gender-badge gender-m">M</span></td>
-                  <td>&#199;a roule, &#231;a r&#234;ve, c&#39;est Nathan</td>
-                  <td style="text-align: center"><img src="../flags/Suisse.webp" class="flag-icon" alt="Suisse" title="Suisse" /></td>
-                  <td style="text-align: center"><img src="../flags/Valais.png" class="flag-icon" alt="Valais" title="Valais" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">14</td>
-                  <td>Nicolas</td>
-                  <td>Vouilloz</td>
-                  <td style="text-align: center"><span class="gender-badge gender-m">M</span></td>
-                  <td>&#231;a roule, &#231;a r&#234;ve, c&#39;est Nathan</td>
-                  <td style="text-align: center"><img src="../flags/Suisse.webp" class="flag-icon" alt="Suisse" title="Suisse" /></td>
-                  <td style="text-align: center"><img src="../flags/Valais.png" class="flag-icon" alt="Valais" title="Valais" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">15</td>
-                  <td>Dylan</td>
-                  <td>Bres</td>
-                  <td style="text-align: center"><span class="gender-badge gender-m">M</span></td>
-                  <td>ZONE5 running</td>
-                  <td style="text-align: center"><img src="../flags/France.webp" class="flag-icon" alt="France" title="France" /></td>
-                  <td style="text-align: center"><img src="../flags/Valais.png" class="flag-icon" alt="Valais" title="Valais" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">16</td>
-                  <td>Fabien</td>
-                  <td>Toppazzini</td>
-                  <td style="text-align: center"><span class="gender-badge gender-m">M</span></td>
-                  <td>ZONE5 running</td>
-                  <td style="text-align: center"><img src="../flags/Suisse.webp" class="flag-icon" alt="Suisse" title="Suisse" /></td>
-                  <td style="text-align: center"><img src="../flags/Valais.png" class="flag-icon" alt="Valais" title="Valais" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">18</td>
-                  <td>Pierre</td>
-                  <td>Taormina</td>
-                  <td style="text-align: center"><span class="gender-badge gender-m">M</span></td>
-                  <td>-</td>
-                  <td style="text-align: center"><img src="../flags/France.webp" class="flag-icon" alt="France" title="France" /></td>
-                  <td style="text-align: center"><img src="../flags/France.webp" class="flag-icon" alt="France" title="France" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">19</td>
-                  <td>Rapha&#235;l</td>
-                  <td>Marchyllie</td>
-                  <td style="text-align: center"><span class="gender-badge gender-m">M</span></td>
-                  <td>-</td>
-                  <td style="text-align: center"><img src="../flags/France.webp" class="flag-icon" alt="France" title="France" /></td>
-                  <td style="text-align: center"><img src="../flags/Valais.png" class="flag-icon" alt="Valais" title="Valais" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">21</td>
-                  <td>Nathan</td>
-                  <td>Rouiller</td>
-                  <td style="text-align: center"><span class="gender-badge gender-m">M</span></td>
-                  <td>-</td>
-                  <td style="text-align: center"><img src="../flags/Suisse.webp" class="flag-icon" alt="Suisse" title="Suisse" /></td>
-                  <td style="text-align: center"><img src="../flags/Vaud.png" class="flag-icon" alt="Vaud" title="Vaud" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">22</td>
-                  <td>Isaac</td>
-                  <td>Vogel</td>
-                  <td style="text-align: center"><span class="gender-badge gender-m">M</span></td>
-                  <td>-</td>
-                  <td style="text-align: center"><img src="../flags/Suisse.webp" class="flag-icon" alt="Suisse" title="Suisse" /></td>
-                  <td style="text-align: center"><img src="../flags/Valais.png" class="flag-icon" alt="Valais" title="Valais" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">23</td>
-                  <td>Gregory</td>
-                  <td>Huguenin</td>
-                  <td style="text-align: center"><span class="gender-badge gender-m">M</span></td>
-                  <td>-</td>
-                  <td style="text-align: center"><img src="../flags/Suisse.webp" class="flag-icon" alt="Suisse" title="Suisse" /></td>
-                  <td style="text-align: center"><img src="../flags/Neuchatel.png" class="flag-icon" alt="Neuch&#226;tel" title="Neuch&#226;tel" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">25</td>
-                  <td>Nicolas</td>
-                  <td>Calamo</td>
-                  <td style="text-align: center"><span class="gender-badge gender-m">M</span></td>
-                  <td>-</td>
-                  <td style="text-align: center"><img src="../flags/Suisse.webp" class="flag-icon" alt="Suisse" title="Suisse" /></td>
-                  <td style="text-align: center"><img src="../flags/Valais.png" class="flag-icon" alt="Valais" title="Valais" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">27</td>
-                  <td>Dylan</td>
-                  <td>Granger</td>
-                  <td style="text-align: center"><span class="gender-badge gender-m">M</span></td>
-                  <td>-</td>
-                  <td style="text-align: center"><img src="../flags/Suisse.webp" class="flag-icon" alt="Suisse" title="Suisse" /></td>
-                  <td style="text-align: center"><img src="../flags/Valais.png" class="flag-icon" alt="Valais" title="Valais" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">28</td>
-                  <td>Marcelline</td>
-                  <td>Junod</td>
-                  <td style="text-align: center"><span class="gender-badge gender-f">F</span></td>
-                  <td>-</td>
-                  <td style="text-align: center"><img src="../flags/Suisse.webp" class="flag-icon" alt="Suisse" title="Suisse" /></td>
-                  <td style="text-align: center"><img src="../flags/Valais.png" class="flag-icon" alt="Valais" title="Valais" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">29</td>
-                  <td>Pauline</td>
-                  <td>Riand- Gorgerat</td>
-                  <td style="text-align: center"><span class="gender-badge gender-f">F</span></td>
-                  <td>-</td>
-                  <td style="text-align: center"><img src="../flags/Suisse.webp" class="flag-icon" alt="Suisse" title="Suisse" /></td>
-                  <td style="text-align: center"><img src="../flags/Valais.png" class="flag-icon" alt="Valais" title="Valais" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">30</td>
-                  <td>Maude</td>
-                  <td>Zurczak</td>
-                  <td style="text-align: center"><span class="gender-badge gender-f">F</span></td>
-                  <td>-</td>
-                  <td style="text-align: center"><img src="../flags/Suisse.webp" class="flag-icon" alt="Suisse" title="Suisse" /></td>
-                  <td style="text-align: center"><img src="../flags/Valais.png" class="flag-icon" alt="Valais" title="Valais" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">31</td>
-                  <td>Marion</td>
-                  <td>Guignard</td>
-                  <td style="text-align: center"><span class="gender-badge gender-f">F</span></td>
-                  <td>Team Jorat Performance</td>
-                  <td style="text-align: center"><img src="../flags/Suisse.webp" class="flag-icon" alt="Suisse" title="Suisse" /></td>
-                  <td style="text-align: center"><img src="../flags/Vaud.png" class="flag-icon" alt="Vaud" title="Vaud" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">32</td>
-                  <td>Raphi</td>
-                  <td>Lima</td>
-                  <td style="text-align: center"><span class="gender-badge gender-m">M</span></td>
-                  <td>-</td>
-                  <td style="text-align: center"><img src="../flags/Portugal.png" class="flag-icon" alt="Portugal" title="Portugal" /></td>
-                  <td style="text-align: center"><img src="../flags/Valais.png" class="flag-icon" alt="Valais" title="Valais" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">33</td>
-                  <td>Paul</td>
-                  <td>Magnin</td>
-                  <td style="text-align: center"><span class="gender-badge gender-m">M</span></td>
-                  <td>-</td>
-                  <td style="text-align: center"><img src="../flags/Suisse.webp" class="flag-icon" alt="Suisse" title="Suisse" /></td>
-                  <td style="text-align: center"><img src="../flags/Vaud.png" class="flag-icon" alt="Vaud" title="Vaud" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">34</td>
-                  <td>Gabrielle</td>
-                  <td>Magnin</td>
-                  <td style="text-align: center"><span class="gender-badge gender-f">F</span></td>
-                  <td>-</td>
-                  <td style="text-align: center"><img src="../flags/Suisse.webp" class="flag-icon" alt="Suisse" title="Suisse" /></td>
-                  <td style="text-align: center"><img src="../flags/Vaud.png" class="flag-icon" alt="Vaud" title="Vaud" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">35</td>
-                  <td>Corentin</td>
-                  <td>Reynaud</td>
-                  <td style="text-align: center"><span class="gender-badge gender-m">M</span></td>
-                  <td>-</td>
-                  <td style="text-align: center"><img src="../flags/Suisse.webp" class="flag-icon" alt="Suisse" title="Suisse" /></td>
-                  <td style="text-align: center"><img src="../flags/Valais.png" class="flag-icon" alt="Valais" title="Valais" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">36</td>
-                  <td>Gabriel</td>
-                  <td>Touraine</td>
-                  <td style="text-align: center"><span class="gender-badge gender-m">M</span></td>
-                  <td>-</td>
-                  <td style="text-align: center"><img src="../flags/France.webp" class="flag-icon" alt="France" title="France" /></td>
-                  <td style="text-align: center"><img src="../flags/Valais.png" class="flag-icon" alt="Valais" title="Valais" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">37</td>
-                  <td>Cindy</td>
-                  <td>Ecoffey</td>
-                  <td style="text-align: center"><span class="gender-badge gender-f">F</span></td>
-                  <td>-</td>
-                  <td style="text-align: center"><img src="../flags/Suisse.webp" class="flag-icon" alt="Suisse" title="Suisse" /></td>
-                  <td style="text-align: center"><img src="../flags/Fribourg.png" class="flag-icon" alt="Fribourg" title="Fribourg" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">38</td>
-                  <td>Aur&#233;lien</td>
-                  <td>Beaud</td>
-                  <td style="text-align: center"><span class="gender-badge gender-m">M</span></td>
-                  <td>-</td>
-                  <td style="text-align: center"><img src="../flags/Suisse.webp" class="flag-icon" alt="Suisse" title="Suisse" /></td>
-                  <td style="text-align: center"><img src="../flags/Fribourg.png" class="flag-icon" alt="Fribourg" title="Fribourg" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">39</td>
-                  <td>Camille</td>
-                  <td>Tornay</td>
-                  <td style="text-align: center"><span class="gender-badge gender-m">M</span></td>
-                  <td>-</td>
-                  <td style="text-align: center"><img src="../flags/Suisse.webp" class="flag-icon" alt="Suisse" title="Suisse" /></td>
-                  <td style="text-align: center"><img src="../flags/Fribourg.png" class="flag-icon" alt="Fribourg" title="Fribourg" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">40</td>
-                  <td>Milo</td>
-                  <td>H&#228;nggeli</td>
-                  <td style="text-align: center"><span class="gender-badge gender-m">M</span></td>
-                  <td>-</td>
-                  <td style="text-align: center"><img src="../flags/Suisse.webp" class="flag-icon" alt="Suisse" title="Suisse" /></td>
-                  <td style="text-align: center"><img src="../flags/Fribourg.png" class="flag-icon" alt="Fribourg" title="Fribourg" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">41</td>
-                  <td>Nathan</td>
-                  <td>Cotting</td>
-                  <td style="text-align: center"><span class="gender-badge gender-m">M</span></td>
-                  <td>-</td>
-                  <td style="text-align: center"><img src="../flags/Suisse.webp" class="flag-icon" alt="Suisse" title="Suisse" /></td>
-                  <td style="text-align: center"><img src="../flags/Neuchatel.png" class="flag-icon" alt="Neuch&#226;tel" title="Neuch&#226;tel" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">42</td>
-                  <td>T&#233;o</td>
-                  <td>Casaburi</td>
-                  <td style="text-align: center"><span class="gender-badge gender-m">M</span></td>
-                  <td>-</td>
-                  <td style="text-align: center"><img src="../flags/Suisse.webp" class="flag-icon" alt="Suisse" title="Suisse" /></td>
-                  <td style="text-align: center"><img src="../flags/Neuchatel.png" class="flag-icon" alt="Neuch&#226;tel" title="Neuch&#226;tel" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">43</td>
-                  <td>Thomas</td>
-                  <td>Montanari</td>
-                  <td style="text-align: center"><span class="gender-badge gender-m">M</span></td>
-                  <td>-</td>
-                  <td style="text-align: center"><img src="../flags/Suisse.webp" class="flag-icon" alt="Suisse" title="Suisse" /></td>
-                  <td style="text-align: center"><img src="../flags/Valais.png" class="flag-icon" alt="Valais" title="Valais" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">44</td>
-                  <td>Jonathan</td>
-                  <td>Dack</td>
-                  <td style="text-align: center"><span class="gender-badge gender-m">M</span></td>
-                  <td>-</td>
-                  <td style="text-align: center"><img src="../flags/Royaume-Uni.png" class="flag-icon" alt="Royaume-Uni" title="Royaume-Uni" /></td>
-                  <td style="text-align: center"><img src="../flags/Lucerne.png" class="flag-icon" alt="Lucerne" title="Lucerne" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">45</td>
-                  <td>Alexis</td>
-                  <td>Pourceau</td>
-                  <td style="text-align: center"><span class="gender-badge gender-m">M</span></td>
-                  <td>ATH</td>
-                  <td style="text-align: center"><img src="../flags/France.webp" class="flag-icon" alt="France" title="France" /></td>
-                  <td style="text-align: center"><img src="../flags/France.webp" class="flag-icon" alt="France" title="France" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">46</td>
-                  <td>Thomas</td>
-                  <td>Lebreton</td>
-                  <td style="text-align: center"><span class="gender-badge gender-m">M</span></td>
-                  <td>-</td>
-                  <td style="text-align: center"><img src="../flags/France.webp" class="flag-icon" alt="France" title="France" /></td>
-                  <td style="text-align: center"><img src="../flags/France.webp" class="flag-icon" alt="France" title="France" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">47</td>
-                  <td>Morgan</td>
-                  <td>Hauguel</td>
-                  <td style="text-align: center"><span class="gender-badge gender-m">M</span></td>
-                  <td>-</td>
-                  <td style="text-align: center"><img src="../flags/France.webp" class="flag-icon" alt="France" title="France" /></td>
-                  <td style="text-align: center"><img src="../flags/France.webp" class="flag-icon" alt="France" title="France" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">48</td>
-                  <td>Jolan</td>
-                  <td>Garry</td>
-                  <td style="text-align: center"><span class="gender-badge gender-m">M</span></td>
-                  <td>JSA</td>
-                  <td style="text-align: center"><img src="../flags/France.webp" class="flag-icon" alt="France" title="France" /></td>
-                  <td style="text-align: center"><img src="../flags/France.webp" class="flag-icon" alt="France" title="France" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">49</td>
-                  <td>Yann</td>
-                  <td>Jequier</td>
-                  <td style="text-align: center"><span class="gender-badge gender-m">M</span></td>
-                  <td>-</td>
-                  <td style="text-align: center"><img src="../flags/Suisse.webp" class="flag-icon" alt="Suisse" title="Suisse" /></td>
-                  <td style="text-align: center"><img src="../flags/Neuchatel.png" class="flag-icon" alt="Neuch&#226;tel" title="Neuch&#226;tel" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">50</td>
-                  <td>Pierre</td>
-                  <td>Birbaum</td>
-                  <td style="text-align: center"><span class="gender-badge gender-m">M</span></td>
-                  <td>-</td>
-                  <td style="text-align: center"><img src="../flags/Suisse.webp" class="flag-icon" alt="Suisse" title="Suisse" /></td>
-                  <td style="text-align: center"><img src="../flags/Valais.png" class="flag-icon" alt="Valais" title="Valais" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">51</td>
-                  <td>Yannick</td>
-                  <td>Geuther</td>
-                  <td style="text-align: center"><span class="gender-badge gender-m">M</span></td>
-                  <td>-</td>
-                  <td style="text-align: center"><img src="../flags/Suisse.webp" class="flag-icon" alt="Suisse" title="Suisse" /></td>
-                  <td style="text-align: center"><img src="../flags/Geneva.png" class="flag-icon" alt="Gen&#232;ve" title="Gen&#232;ve" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">52</td>
-                  <td>Mathias</td>
-                  <td>Geuther</td>
-                  <td style="text-align: center"><span class="gender-badge gender-m">M</span></td>
-                  <td>-</td>
-                  <td style="text-align: center"><img src="../flags/Suisse.webp" class="flag-icon" alt="Suisse" title="Suisse" /></td>
-                  <td style="text-align: center"><img src="../flags/Geneva.png" class="flag-icon" alt="Gen&#232;ve" title="Gen&#232;ve" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">53</td>
-                  <td>Hugo</td>
-                  <td>K&#228;ppeli</td>
-                  <td style="text-align: center"><span class="gender-badge gender-m">M</span></td>
-                  <td>-</td>
-                  <td style="text-align: center"><img src="../flags/Suisse.webp" class="flag-icon" alt="Suisse" title="Suisse" /></td>
-                  <td style="text-align: center">-</td>
-                </tr>                <tr>
-                  <td style="text-align: center">54</td>
-                  <td>El&#233;onore</td>
-                  <td>Garcia</td>
-                  <td style="text-align: center"><span class="gender-badge gender-f">F</span></td>
-                  <td>-</td>
-                  <td style="text-align: center"><img src="../flags/Suisse.webp" class="flag-icon" alt="Suisse" title="Suisse" /></td>
-                  <td style="text-align: center"><img src="../flags/Valais.png" class="flag-icon" alt="Valais" title="Valais" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">55</td>
-                  <td>Jo&#235;l</td>
-                  <td>Riquen</td>
-                  <td style="text-align: center"><span class="gender-badge gender-m">M</span></td>
-                  <td>Coin Running</td>
-                  <td style="text-align: center"><img src="../flags/Suisse.webp" class="flag-icon" alt="Suisse" title="Suisse" /></td>
-                  <td style="text-align: center"><img src="../flags/Valais.png" class="flag-icon" alt="Valais" title="Valais" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">56</td>
-                  <td>Beno&#238;t</td>
-                  <td>Cretton</td>
-                  <td style="text-align: center"><span class="gender-badge gender-m">M</span></td>
-                  <td>-</td>
-                  <td style="text-align: center"><img src="../flags/Suisse.webp" class="flag-icon" alt="Suisse" title="Suisse" /></td>
-                  <td style="text-align: center"><img src="../flags/Valais.png" class="flag-icon" alt="Valais" title="Valais" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">57</td>
-                  <td>Mathieu</td>
-                  <td>Farquet</td>
-                  <td style="text-align: center"><span class="gender-badge gender-m">M</span></td>
-                  <td>Ski-Club Pierre &#224; voir / Levron</td>
-                  <td style="text-align: center"><img src="../flags/Suisse.webp" class="flag-icon" alt="Suisse" title="Suisse" /></td>
-                  <td style="text-align: center"><img src="../flags/Valais.png" class="flag-icon" alt="Valais" title="Valais" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">58</td>
-                  <td>Gabriel</td>
-                  <td>Barman</td>
-                  <td style="text-align: center"><span class="gender-badge gender-m">M</span></td>
-                  <td>-</td>
-                  <td style="text-align: center"><img src="../flags/Suisse.webp" class="flag-icon" alt="Suisse" title="Suisse" /></td>
-                  <td style="text-align: center"><img src="../flags/Valais.png" class="flag-icon" alt="Valais" title="Valais" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">59</td>
-                  <td>C&#233;dric</td>
-                  <td>Praz</td>
-                  <td style="text-align: center"><span class="gender-badge gender-m">M</span></td>
-                  <td>-</td>
-                  <td style="text-align: center"><img src="../flags/Suisse.webp" class="flag-icon" alt="Suisse" title="Suisse" /></td>
-                  <td style="text-align: center"><img src="../flags/Valais.png" class="flag-icon" alt="Valais" title="Valais" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">60</td>
-                  <td>David</td>
-                  <td>Strube</td>
-                  <td style="text-align: center"><span class="gender-badge gender-m">M</span></td>
-                  <td>-</td>
-                  <td style="text-align: center"><img src="../flags/Suisse.webp" class="flag-icon" alt="Suisse" title="Suisse" /></td>
-                  <td style="text-align: center"><img src="../flags/Vaud.png" class="flag-icon" alt="Vaud" title="Vaud" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">61</td>
-                  <td>Claude</td>
-                  <td>Grosso</td>
-                  <td style="text-align: center"><span class="gender-badge gender-m">M</span></td>
-                  <td>-</td>
-                  <td style="text-align: center"><img src="../flags/Suisse.webp" class="flag-icon" alt="Suisse" title="Suisse" /></td>
-                  <td style="text-align: center"><img src="../flags/Vaud.png" class="flag-icon" alt="Vaud" title="Vaud" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">62</td>
-                  <td>Michael</td>
-                  <td>Scire</td>
-                  <td style="text-align: center"><span class="gender-badge gender-m">M</span></td>
-                  <td>-</td>
-                  <td style="text-align: center"><img src="../flags/Suisse.webp" class="flag-icon" alt="Suisse" title="Suisse" /></td>
-                  <td style="text-align: center"><img src="../flags/Berne.png" class="flag-icon" alt="Berne" title="Berne" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">65</td>
-                  <td>Xander</td>
-                  <td>Loesch</td>
-                  <td style="text-align: center"><span class="gender-badge gender-m">M</span></td>
-                  <td>-</td>
-                  <td style="text-align: center"><img src="../flags/Suisse.webp" class="flag-icon" alt="Suisse" title="Suisse" /></td>
-                  <td style="text-align: center"><img src="../flags/Valais.png" class="flag-icon" alt="Valais" title="Valais" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">66</td>
-                  <td>Em&#233;rence</td>
-                  <td>Declercq</td>
-                  <td style="text-align: center"><span class="gender-badge gender-f">F</span></td>
-                  <td>Highly Optimistic Tourists</td>
-                  <td style="text-align: center"><img src="../flags/Belgique.png" class="flag-icon" alt="Belgique" title="Belgique" /></td>
-                  <td style="text-align: center"><img src="../flags/Vaud.png" class="flag-icon" alt="Vaud" title="Vaud" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">67</td>
-                  <td>Achille</td>
-                  <td>Declercq</td>
-                  <td style="text-align: center"><span class="gender-badge gender-m">M</span></td>
-                  <td>-</td>
-                  <td style="text-align: center"><img src="../flags/Belgique.png" class="flag-icon" alt="Belgique" title="Belgique" /></td>
-                  <td style="text-align: center"><img src="../flags/Vaud.png" class="flag-icon" alt="Vaud" title="Vaud" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">68</td>
-                  <td>Antoine</td>
-                  <td>Blanc</td>
-                  <td style="text-align: center"><span class="gender-badge gender-m">M</span></td>
-                  <td>-</td>
-                  <td style="text-align: center"><img src="../flags/Suisse.webp" class="flag-icon" alt="Suisse" title="Suisse" /></td>
-                  <td style="text-align: center"><img src="../flags/Valais.png" class="flag-icon" alt="Valais" title="Valais" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">69</td>
-                  <td>J&#233;rome</td>
-                  <td>Blanc</td>
-                  <td style="text-align: center"><span class="gender-badge gender-m">M</span></td>
-                  <td>-</td>
-                  <td style="text-align: center"><img src="../flags/Suisse.webp" class="flag-icon" alt="Suisse" title="Suisse" /></td>
-                  <td style="text-align: center"><img src="../flags/Valais.png" class="flag-icon" alt="Valais" title="Valais" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">70</td>
-                  <td>Gabriel</td>
-                  <td>Gay</td>
-                  <td style="text-align: center"><span class="gender-badge gender-m">M</span></td>
-                  <td>Le Gay-tto</td>
-                  <td style="text-align: center"><img src="../flags/Suisse.webp" class="flag-icon" alt="Suisse" title="Suisse" /></td>
-                  <td style="text-align: center"><img src="../flags/Valais.png" class="flag-icon" alt="Valais" title="Valais" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">71</td>
-                  <td>Ludivine</td>
-                  <td>Gay</td>
-                  <td style="text-align: center"><span class="gender-badge gender-f">F</span></td>
-                  <td>Le Gay-tto</td>
-                  <td style="text-align: center"><img src="../flags/Suisse.webp" class="flag-icon" alt="Suisse" title="Suisse" /></td>
-                  <td style="text-align: center"><img src="../flags/Valais.png" class="flag-icon" alt="Valais" title="Valais" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">72</td>
-                  <td>Leo</td>
-                  <td>Tercier</td>
-                  <td style="text-align: center"><span class="gender-badge gender-m">M</span></td>
-                  <td>-</td>
-                  <td style="text-align: center"><img src="../flags/Suisse.webp" class="flag-icon" alt="Suisse" title="Suisse" /></td>
-                  <td style="text-align: center"><img src="../flags/Vaud.png" class="flag-icon" alt="Vaud" title="Vaud" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">73</td>
-                  <td>Tao</td>
-                  <td>Porchet</td>
-                  <td style="text-align: center"><span class="gender-badge gender-m">M</span></td>
-                  <td>-</td>
-                  <td style="text-align: center"><img src="../flags/Suisse.webp" class="flag-icon" alt="Suisse" title="Suisse" /></td>
-                  <td style="text-align: center"><img src="../flags/Vaud.png" class="flag-icon" alt="Vaud" title="Vaud" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">74</td>
-                  <td>Tanguy</td>
-                  <td>Eeckhout</td>
-                  <td style="text-align: center"><span class="gender-badge gender-m">M</span></td>
-                  <td>-</td>
-                  <td style="text-align: center"><img src="../flags/Suisse.webp" class="flag-icon" alt="Suisse" title="Suisse" /></td>
-                  <td style="text-align: center"><img src="../flags/Vaud.png" class="flag-icon" alt="Vaud" title="Vaud" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">75</td>
-                  <td>Tom</td>
-                  <td>Benninger</td>
-                  <td style="text-align: center"><span class="gender-badge gender-m">M</span></td>
-                  <td>-</td>
-                  <td style="text-align: center"><img src="../flags/Suisse.webp" class="flag-icon" alt="Suisse" title="Suisse" /></td>
-                  <td style="text-align: center"><img src="../flags/Vaud.png" class="flag-icon" alt="Vaud" title="Vaud" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">76</td>
-                  <td>Stanislas</td>
-                  <td>Pytel</td>
-                  <td style="text-align: center"><span class="gender-badge gender-m">M</span></td>
-                  <td>-</td>
-                  <td style="text-align: center"><img src="../flags/Suisse.webp" class="flag-icon" alt="Suisse" title="Suisse" /></td>
-                  <td style="text-align: center"><img src="../flags/Vaud.png" class="flag-icon" alt="Vaud" title="Vaud" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">77</td>
-                  <td>Julien</td>
-                  <td>Savioz</td>
-                  <td style="text-align: center"><span class="gender-badge gender-m">M</span></td>
-                  <td>MRS</td>
-                  <td style="text-align: center"><img src="../flags/Suisse.webp" class="flag-icon" alt="Suisse" title="Suisse" /></td>
-                  <td style="text-align: center"><img src="../flags/Valais.png" class="flag-icon" alt="Valais" title="Valais" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">78</td>
-                  <td>Nathan</td>
-                  <td>Davis</td>
-                  <td style="text-align: center"><span class="gender-badge gender-m">M</span></td>
-                  <td>-</td>
-                  <td style="text-align: center"><img src="../flags/Suisse.webp" class="flag-icon" alt="Suisse" title="Suisse" /></td>
-                  <td style="text-align: center"><img src="../flags/Vaud.png" class="flag-icon" alt="Vaud" title="Vaud" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">79</td>
-                  <td>Nicolas</td>
-                  <td>Millius</td>
-                  <td style="text-align: center"><span class="gender-badge gender-m">M</span></td>
-                  <td>Nordlys Running Team</td>
-                  <td style="text-align: center"><img src="../flags/Suisse.webp" class="flag-icon" alt="Suisse" title="Suisse" /></td>
-                  <td style="text-align: center"><img src="../flags/Valais.png" class="flag-icon" alt="Valais" title="Valais" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">80</td>
-                  <td>Paul</td>
-                  <td>Kaech</td>
-                  <td style="text-align: center"><span class="gender-badge gender-m">M</span></td>
-                  <td>Cyclomaniaque</td>
-                  <td style="text-align: center"><img src="../flags/Suisse.webp" class="flag-icon" alt="Suisse" title="Suisse" /></td>
-                  <td style="text-align: center"><img src="../flags/Vaud.png" class="flag-icon" alt="Vaud" title="Vaud" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">81</td>
-                  <td>Adrien</td>
-                  <td>Farquet</td>
-                  <td style="text-align: center"><span class="gender-badge gender-m">M</span></td>
-                  <td>BequetBoyzSquad</td>
-                  <td style="text-align: center"><img src="../flags/Suisse.webp" class="flag-icon" alt="Suisse" title="Suisse" /></td>
-                  <td style="text-align: center"><img src="../flags/Valais.png" class="flag-icon" alt="Valais" title="Valais" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">82</td>
-                  <td>Vincent</td>
-                  <td>Vannay</td>
-                  <td style="text-align: center"><span class="gender-badge gender-m">M</span></td>
-                  <td>-</td>
-                  <td style="text-align: center"><img src="../flags/Suisse.webp" class="flag-icon" alt="Suisse" title="Suisse" /></td>
-                  <td style="text-align: center"><img src="../flags/Valais.png" class="flag-icon" alt="Valais" title="Valais" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">83</td>
-                  <td>Julien</td>
-                  <td>Veillet</td>
-                  <td style="text-align: center"><span class="gender-badge gender-m">M</span></td>
-                  <td>-</td>
-                  <td style="text-align: center"><img src="../flags/Suisse.webp" class="flag-icon" alt="Suisse" title="Suisse" /></td>
-                  <td style="text-align: center"><img src="../flags/Geneva.png" class="flag-icon" alt="Gen&#232;ve" title="Gen&#232;ve" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">84</td>
-                  <td>Marine</td>
-                  <td>Cabezas</td>
-                  <td style="text-align: center"><span class="gender-badge gender-f">F</span></td>
-                  <td>-</td>
-                  <td style="text-align: center"><img src="../flags/Suisse.webp" class="flag-icon" alt="Suisse" title="Suisse" /></td>
-                  <td style="text-align: center"><img src="../flags/Geneva.png" class="flag-icon" alt="Gen&#232;ve" title="Gen&#232;ve" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">85</td>
-                  <td>Celine</td>
-                  <td>Amacker</td>
-                  <td style="text-align: center"><span class="gender-badge gender-f">F</span></td>
-                  <td>-</td>
-                  <td style="text-align: center"><img src="../flags/Suisse.webp" class="flag-icon" alt="Suisse" title="Suisse" /></td>
-                  <td style="text-align: center"><img src="../flags/Valais.png" class="flag-icon" alt="Valais" title="Valais" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">86</td>
-                  <td>Yannick</td>
-                  <td>Crettenand</td>
-                  <td style="text-align: center"><span class="gender-badge gender-m">M</span></td>
-                  <td>-</td>
-                  <td style="text-align: center"><img src="../flags/Suisse.webp" class="flag-icon" alt="Suisse" title="Suisse" /></td>
-                  <td style="text-align: center"><img src="../flags/Valais.png" class="flag-icon" alt="Valais" title="Valais" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">87</td>
-                  <td>Jonathan</td>
-                  <td>Lim</td>
-                  <td style="text-align: center"><span class="gender-badge gender-m">M</span></td>
-                  <td>ZONE5 running</td>
-                  <td style="text-align: center"><img src="../flags/France.webp" class="flag-icon" alt="France" title="France" /></td>
-                  <td style="text-align: center"><img src="../flags/Valais.png" class="flag-icon" alt="Valais" title="Valais" /></td>
-                </tr>              </tbody>
-            </table>
+        <main class="liveboard">
+          <div id="liveboard-status" class="liveboard-status">
+            Chargement...
           </div>
-        </div>
 
-        <div class="info-section explorer-theme">
-          <h2 class="section-title">Format EXPLORER</h2>
-          <p class="section-text">
-            Backyard Ultra Valais 2026 - Edition Autumn
-          </p>
-          <div class="results-table startlist-table">
-            <table>
-              <thead>
-                <tr>
-                  <th style="text-align: center">Dossard</th>
-                  <th>Prénom</th>
-                  <th>Nom</th>
-                  <th style="text-align: center">Sexe</th>
-                  <th>Club</th>
-                  <th style="text-align: center">Nationalité</th>
-                  <th style="text-align: center">Résidence</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td style="text-align: center">101</td>
-                  <td>Quentin</td>
-                  <td>Wannebroucq</td>
-                  <td style="text-align: center"><span class="gender-badge gender-m">M</span></td>
-                  <td>-</td>
-                  <td style="text-align: center"><img src="../flags/Suisse.webp" class="flag-icon" alt="Suisse" title="Suisse" /></td>
-                  <td style="text-align: center"><img src="../flags/Valais.png" class="flag-icon" alt="Valais" title="Valais" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">102</td>
-                  <td>Adrian</td>
-                  <td>Zurczak</td>
-                  <td style="text-align: center"><span class="gender-badge gender-m">M</span></td>
-                  <td>-</td>
-                  <td style="text-align: center"><img src="../flags/Pologne.png" class="flag-icon" alt="Pologne" title="Pologne" /></td>
-                  <td style="text-align: center"><img src="../flags/Valais.png" class="flag-icon" alt="Valais" title="Valais" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">103</td>
-                  <td>Philippe</td>
-                  <td>Cornut</td>
-                  <td style="text-align: center"><span class="gender-badge gender-m">M</span></td>
-                  <td>-</td>
-                  <td style="text-align: center"><img src="../flags/France.webp" class="flag-icon" alt="France" title="France" /></td>
-                  <td style="text-align: center"><img src="../flags/Valais.png" class="flag-icon" alt="Valais" title="Valais" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">104</td>
-                  <td>Axelle</td>
-                  <td>Kuster</td>
-                  <td style="text-align: center"><span class="gender-badge gender-f">F</span></td>
-                  <td>-</td>
-                  <td style="text-align: center"><img src="../flags/Suisse.webp" class="flag-icon" alt="Suisse" title="Suisse" /></td>
-                  <td style="text-align: center"><img src="../flags/Valais.png" class="flag-icon" alt="Valais" title="Valais" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">105</td>
-                  <td>Daphn&#233;</td>
-                  <td>Kuster</td>
-                  <td style="text-align: center"><span class="gender-badge gender-f">F</span></td>
-                  <td>-</td>
-                  <td style="text-align: center"><img src="../flags/Suisse.webp" class="flag-icon" alt="Suisse" title="Suisse" /></td>
-                  <td style="text-align: center"><img src="../flags/Valais.png" class="flag-icon" alt="Valais" title="Valais" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">106</td>
-                  <td>Antoine</td>
-                  <td>Morard</td>
-                  <td style="text-align: center"><span class="gender-badge gender-m">M</span></td>
-                  <td>-</td>
-                  <td style="text-align: center"><img src="../flags/Suisse.webp" class="flag-icon" alt="Suisse" title="Suisse" /></td>
-                  <td style="text-align: center"><img src="../flags/Valais.png" class="flag-icon" alt="Valais" title="Valais" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">107</td>
-                  <td>Joan</td>
-                  <td>Bertschy</td>
-                  <td style="text-align: center"><span class="gender-badge gender-m">M</span></td>
-                  <td>-</td>
-                  <td style="text-align: center"><img src="../flags/Suisse.webp" class="flag-icon" alt="Suisse" title="Suisse" /></td>
-                  <td style="text-align: center"><img src="../flags/Fribourg.png" class="flag-icon" alt="Fribourg" title="Fribourg" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">108</td>
-                  <td>Leo</td>
-                  <td>Tinguely</td>
-                  <td style="text-align: center"><span class="gender-badge gender-m">M</span></td>
-                  <td>-</td>
-                  <td style="text-align: center"><img src="../flags/Suisse.webp" class="flag-icon" alt="Suisse" title="Suisse" /></td>
-                  <td style="text-align: center"><img src="../flags/Fribourg.png" class="flag-icon" alt="Fribourg" title="Fribourg" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">109</td>
-                  <td>Sylvain</td>
-                  <td>Favre</td>
-                  <td style="text-align: center"><span class="gender-badge gender-m">M</span></td>
-                  <td>OQ Jeanine</td>
-                  <td style="text-align: center"><img src="../flags/Suisse.webp" class="flag-icon" alt="Suisse" title="Suisse" /></td>
-                  <td style="text-align: center"><img src="../flags/Vaud.png" class="flag-icon" alt="Vaud" title="Vaud" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">110</td>
-                  <td>Jean</td>
-                  <td>Pauli</td>
-                  <td style="text-align: center"><span class="gender-badge gender-m">M</span></td>
-                  <td>OQ Jeanine</td>
-                  <td style="text-align: center"><img src="../flags/Suisse.webp" class="flag-icon" alt="Suisse" title="Suisse" /></td>
-                  <td style="text-align: center"><img src="../flags/Vaud.png" class="flag-icon" alt="Vaud" title="Vaud" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">111</td>
-                  <td>Noa</td>
-                  <td>Di paola</td>
-                  <td style="text-align: center"><span class="gender-badge gender-m">M</span></td>
-                  <td>OQ Jeanine</td>
-                  <td style="text-align: center"><img src="../flags/Suisse.webp" class="flag-icon" alt="Suisse" title="Suisse" /></td>
-                  <td style="text-align: center"><img src="../flags/Vaud.png" class="flag-icon" alt="Vaud" title="Vaud" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">112</td>
-                  <td>Alex</td>
-                  <td>Fracheboud</td>
-                  <td style="text-align: center"><span class="gender-badge gender-m">M</span></td>
-                  <td>OQ Jeanine</td>
-                  <td style="text-align: center"><img src="../flags/Suisse.webp" class="flag-icon" alt="Suisse" title="Suisse" /></td>
-                  <td style="text-align: center"><img src="../flags/Vaud.png" class="flag-icon" alt="Vaud" title="Vaud" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">113</td>
-                  <td>Jonah</td>
-                  <td>Dubois</td>
-                  <td style="text-align: center"><span class="gender-badge gender-m">M</span></td>
-                  <td>OQ Jeanine</td>
-                  <td style="text-align: center"><img src="../flags/Suisse.webp" class="flag-icon" alt="Suisse" title="Suisse" /></td>
-                  <td style="text-align: center"><img src="../flags/Vaud.png" class="flag-icon" alt="Vaud" title="Vaud" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">114</td>
-                  <td>Marie</td>
-                  <td>Balmer</td>
-                  <td style="text-align: center"><span class="gender-badge gender-f">F</span></td>
-                  <td>OQ Jeanine</td>
-                  <td style="text-align: center"><img src="../flags/Suisse.webp" class="flag-icon" alt="Suisse" title="Suisse" /></td>
-                  <td style="text-align: center"><img src="../flags/Vaud.png" class="flag-icon" alt="Vaud" title="Vaud" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">115</td>
-                  <td>Ambre</td>
-                  <td>Senn</td>
-                  <td style="text-align: center"><span class="gender-badge gender-f">F</span></td>
-                  <td>OQ Jeanine</td>
-                  <td style="text-align: center"><img src="../flags/Suisse.webp" class="flag-icon" alt="Suisse" title="Suisse" /></td>
-                  <td style="text-align: center"><img src="../flags/Fribourg.png" class="flag-icon" alt="Fribourg" title="Fribourg" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">116</td>
-                  <td>Sarah</td>
-                  <td>Baur</td>
-                  <td style="text-align: center"><span class="gender-badge gender-m">M</span></td>
-                  <td>OQ Jeanine</td>
-                  <td style="text-align: center"><img src="../flags/Suisse.webp" class="flag-icon" alt="Suisse" title="Suisse" /></td>
-                  <td style="text-align: center"><img src="../flags/Vaud.png" class="flag-icon" alt="Vaud" title="Vaud" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">117</td>
-                  <td>Ludovic</td>
-                  <td>Kaba</td>
-                  <td style="text-align: center"><span class="gender-badge gender-m">M</span></td>
-                  <td>OQ Jeanine</td>
-                  <td style="text-align: center"><img src="../flags/Suisse.webp" class="flag-icon" alt="Suisse" title="Suisse" /></td>
-                  <td style="text-align: center"><img src="../flags/Vaud.png" class="flag-icon" alt="Vaud" title="Vaud" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">118</td>
-                  <td>Alan</td>
-                  <td>Desarzens</td>
-                  <td style="text-align: center"><span class="gender-badge gender-m">M</span></td>
-                  <td>OQ Jeanine / Buckfast Running Club</td>
-                  <td style="text-align: center"><img src="../flags/Suisse.webp" class="flag-icon" alt="Suisse" title="Suisse" /></td>
-                  <td style="text-align: center"><img src="../flags/Vaud.png" class="flag-icon" alt="Vaud" title="Vaud" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">119</td>
-                  <td>Tiffany</td>
-                  <td>Walther</td>
-                  <td style="text-align: center"><span class="gender-badge gender-f">F</span></td>
-                  <td>-</td>
-                  <td style="text-align: center"><img src="../flags/Suisse.webp" class="flag-icon" alt="Suisse" title="Suisse" /></td>
-                  <td style="text-align: center"><img src="../flags/Vaud.png" class="flag-icon" alt="Vaud" title="Vaud" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">120</td>
-                  <td>Tristan</td>
-                  <td>Maye</td>
-                  <td style="text-align: center"><span class="gender-badge gender-m">M</span></td>
-                  <td>-</td>
-                  <td style="text-align: center"><img src="../flags/Suisse.webp" class="flag-icon" alt="Suisse" title="Suisse" /></td>
-                  <td style="text-align: center"><img src="../flags/Valais.png" class="flag-icon" alt="Valais" title="Valais" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">122</td>
-                  <td>Lo&#239;c</td>
-                  <td>Germanier</td>
-                  <td style="text-align: center"><span class="gender-badge gender-m">M</span></td>
-                  <td>-</td>
-                  <td style="text-align: center"><img src="../flags/Suisse.webp" class="flag-icon" alt="Suisse" title="Suisse" /></td>
-                  <td style="text-align: center"><img src="../flags/Valais.png" class="flag-icon" alt="Valais" title="Valais" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">123</td>
-                  <td>B&#233;r&#233;nice</td>
-                  <td>Constantin</td>
-                  <td style="text-align: center"><span class="gender-badge gender-f">F</span></td>
-                  <td>-</td>
-                  <td style="text-align: center"><img src="../flags/Suisse.webp" class="flag-icon" alt="Suisse" title="Suisse" /></td>
-                  <td style="text-align: center"><img src="../flags/Valais.png" class="flag-icon" alt="Valais" title="Valais" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">124</td>
-                  <td>Nicolas</td>
-                  <td>Kalandranis</td>
-                  <td style="text-align: center"><span class="gender-badge gender-m">M</span></td>
-                  <td>-</td>
-                  <td style="text-align: center"><img src="../flags/Suisse.webp" class="flag-icon" alt="Suisse" title="Suisse" /></td>
-                  <td style="text-align: center"><img src="../flags/Valais.png" class="flag-icon" alt="Valais" title="Valais" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">126</td>
-                  <td>Pauline</td>
-                  <td>Delaloye</td>
-                  <td style="text-align: center"><span class="gender-badge gender-f">F</span></td>
-                  <td>-</td>
-                  <td style="text-align: center"><img src="../flags/Suisse.webp" class="flag-icon" alt="Suisse" title="Suisse" /></td>
-                  <td style="text-align: center"><img src="../flags/Valais.png" class="flag-icon" alt="Valais" title="Valais" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">127</td>
-                  <td>Gabriel</td>
-                  <td>Wiszniak</td>
-                  <td style="text-align: center"><span class="gender-badge gender-m">M</span></td>
-                  <td>-</td>
-                  <td style="text-align: center"><img src="../flags/Suisse.webp" class="flag-icon" alt="Suisse" title="Suisse" /></td>
-                  <td style="text-align: center"><img src="../flags/Vaud.png" class="flag-icon" alt="Vaud" title="Vaud" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">129</td>
-                  <td>Baptiste</td>
-                  <td>Bizet</td>
-                  <td style="text-align: center"><span class="gender-badge gender-m">M</span></td>
-                  <td>-</td>
-                  <td style="text-align: center"><img src="../flags/France.webp" class="flag-icon" alt="France" title="France" /></td>
-                  <td style="text-align: center"><img src="../flags/Vaud.png" class="flag-icon" alt="Vaud" title="Vaud" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">130</td>
-                  <td>Quentin</td>
-                  <td>Torrent</td>
-                  <td style="text-align: center"><span class="gender-badge gender-m">M</span></td>
-                  <td>-</td>
-                  <td style="text-align: center"><img src="../flags/Suisse.webp" class="flag-icon" alt="Suisse" title="Suisse" /></td>
-                  <td style="text-align: center"><img src="../flags/Valais.png" class="flag-icon" alt="Valais" title="Valais" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">131</td>
-                  <td>Alice</td>
-                  <td>Pandraud</td>
-                  <td style="text-align: center"><span class="gender-badge gender-f">F</span></td>
-                  <td>-</td>
-                  <td style="text-align: center"><img src="../flags/France.webp" class="flag-icon" alt="France" title="France" /></td>
-                  <td style="text-align: center"><img src="../flags/Valais.png" class="flag-icon" alt="Valais" title="Valais" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">132</td>
-                  <td>Yannick</td>
-                  <td>Illi</td>
-                  <td style="text-align: center"><span class="gender-badge gender-m">M</span></td>
-                  <td>Fanny Run Club</td>
-                  <td style="text-align: center"><img src="../flags/Suisse.webp" class="flag-icon" alt="Suisse" title="Suisse" /></td>
-                  <td style="text-align: center"><img src="../flags/Valais.png" class="flag-icon" alt="Valais" title="Valais" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">133</td>
-                  <td>Fanny</td>
-                  <td>Andrey</td>
-                  <td style="text-align: center"><span class="gender-badge gender-f">F</span></td>
-                  <td>Fanny Run Club</td>
-                  <td style="text-align: center"><img src="../flags/Suisse.webp" class="flag-icon" alt="Suisse" title="Suisse" /></td>
-                  <td style="text-align: center"><img src="../flags/Vaud.png" class="flag-icon" alt="Vaud" title="Vaud" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">134</td>
-                  <td>Matys</td>
-                  <td>Dunand</td>
-                  <td style="text-align: center"><span class="gender-badge gender-m">M</span></td>
-                  <td>-</td>
-                  <td style="text-align: center"><img src="../flags/Suisse.webp" class="flag-icon" alt="Suisse" title="Suisse" /></td>
-                  <td style="text-align: center"><img src="../flags/Vaud.png" class="flag-icon" alt="Vaud" title="Vaud" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">135</td>
-                  <td>Damien</td>
-                  <td>Petitpierre</td>
-                  <td style="text-align: center"><span class="gender-badge gender-m">M</span></td>
-                  <td>-</td>
-                  <td style="text-align: center"><img src="../flags/Suisse.webp" class="flag-icon" alt="Suisse" title="Suisse" /></td>
-                  <td style="text-align: center"><img src="../flags/Valais.png" class="flag-icon" alt="Valais" title="Valais" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">136</td>
-                  <td>Fabrice</td>
-                  <td>Duay</td>
-                  <td style="text-align: center"><span class="gender-badge gender-m">M</span></td>
-                  <td>-</td>
-                  <td style="text-align: center"><img src="../flags/Suisse.webp" class="flag-icon" alt="Suisse" title="Suisse" /></td>
-                  <td style="text-align: center"><img src="../flags/Valais.png" class="flag-icon" alt="Valais" title="Valais" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">137</td>
-                  <td>Pascaline</td>
-                  <td>Duay</td>
-                  <td style="text-align: center"><span class="gender-badge gender-f">F</span></td>
-                  <td>-</td>
-                  <td style="text-align: center"><img src="../flags/Suisse.webp" class="flag-icon" alt="Suisse" title="Suisse" /></td>
-                  <td style="text-align: center"><img src="../flags/Valais.png" class="flag-icon" alt="Valais" title="Valais" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">138</td>
-                  <td>Adeline</td>
-                  <td>Racle</td>
-                  <td style="text-align: center"><span class="gender-badge gender-f">F</span></td>
-                  <td>-</td>
-                  <td style="text-align: center"><img src="../flags/France.webp" class="flag-icon" alt="France" title="France" /></td>
-                  <td style="text-align: center"><img src="../flags/France.webp" class="flag-icon" alt="France" title="France" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">139</td>
-                  <td>David</td>
-                  <td>Couto</td>
-                  <td style="text-align: center"><span class="gender-badge gender-m">M</span></td>
-                  <td>-</td>
-                  <td style="text-align: center"><img src="../flags/Portugal.png" class="flag-icon" alt="Portugal" title="Portugal" /></td>
-                  <td style="text-align: center"><img src="../flags/Valais.png" class="flag-icon" alt="Valais" title="Valais" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">140</td>
-                  <td>Lino</td>
-                  <td>Fumex Claudet</td>
-                  <td style="text-align: center"><span class="gender-badge gender-m">M</span></td>
-                  <td>-</td>
-                  <td style="text-align: center"><img src="../flags/France.webp" class="flag-icon" alt="France" title="France" /></td>
-                  <td style="text-align: center"><img src="../flags/France.webp" class="flag-icon" alt="France" title="France" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">142</td>
-                  <td>Erine</td>
-                  <td>Alvino-D&#233;molis</td>
-                  <td style="text-align: center"><span class="gender-badge gender-f">F</span></td>
-                  <td>-</td>
-                  <td style="text-align: center"><img src="../flags/France.webp" class="flag-icon" alt="France" title="France" /></td>
-                  <td style="text-align: center"><img src="../flags/Vaud.png" class="flag-icon" alt="Vaud" title="Vaud" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">143</td>
-                  <td>Arthur</td>
-                  <td>Jacobs</td>
-                  <td style="text-align: center"><span class="gender-badge gender-m">M</span></td>
-                  <td>-</td>
-                  <td style="text-align: center"><img src="../flags/France.webp" class="flag-icon" alt="France" title="France" /></td>
-                  <td style="text-align: center"><img src="../flags/Vaud.png" class="flag-icon" alt="Vaud" title="Vaud" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">144</td>
-                  <td>Nolan</td>
-                  <td>Delaloye</td>
-                  <td style="text-align: center"><span class="gender-badge gender-m">M</span></td>
-                  <td>-</td>
-                  <td style="text-align: center"><img src="../flags/Suisse.webp" class="flag-icon" alt="Suisse" title="Suisse" /></td>
-                  <td style="text-align: center"><img src="../flags/Valais.png" class="flag-icon" alt="Valais" title="Valais" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">145</td>
-                  <td>Clara</td>
-                  <td>Pierre</td>
-                  <td style="text-align: center"><span class="gender-badge gender-f">F</span></td>
-                  <td>-</td>
-                  <td style="text-align: center"><img src="../flags/Belgique.png" class="flag-icon" alt="Belgique" title="Belgique" /></td>
-                  <td style="text-align: center"><img src="../flags/Belgique.png" class="flag-icon" alt="Belgique" title="Belgique" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">146</td>
-                  <td>Wilfried</td>
-                  <td>Klein</td>
-                  <td style="text-align: center"><span class="gender-badge gender-m">M</span></td>
-                  <td>-</td>
-                  <td style="text-align: center"><img src="../flags/France.webp" class="flag-icon" alt="France" title="France" /></td>
-                  <td style="text-align: center"><img src="../flags/Valais.png" class="flag-icon" alt="Valais" title="Valais" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">147</td>
-                  <td>Axel</td>
-                  <td>Perseghini</td>
-                  <td style="text-align: center"><span class="gender-badge gender-m">M</span></td>
-                  <td>-</td>
-                  <td style="text-align: center"><img src="../flags/Suisse.webp" class="flag-icon" alt="Suisse" title="Suisse" /></td>
-                  <td style="text-align: center"><img src="../flags/Fribourg.png" class="flag-icon" alt="Fribourg" title="Fribourg" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">148</td>
-                  <td>Audrey</td>
-                  <td>Monnet</td>
-                  <td style="text-align: center"><span class="gender-badge gender-f">F</span></td>
-                  <td>ZONE5 running</td>
-                  <td style="text-align: center"><img src="../flags/Suisse.webp" class="flag-icon" alt="Suisse" title="Suisse" /></td>
-                  <td style="text-align: center"><img src="../flags/Valais.png" class="flag-icon" alt="Valais" title="Valais" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">149</td>
-                  <td>Krystel</td>
-                  <td>Suter</td>
-                  <td style="text-align: center"><span class="gender-badge gender-f">F</span></td>
-                  <td>BMX Club Chablais</td>
-                  <td style="text-align: center"><img src="../flags/Suisse.webp" class="flag-icon" alt="Suisse" title="Suisse" /></td>
-                  <td style="text-align: center"><img src="../flags/Valais.png" class="flag-icon" alt="Valais" title="Valais" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">150</td>
-                  <td>Gaelle</td>
-                  <td>Delaloye</td>
-                  <td style="text-align: center"><span class="gender-badge gender-f">F</span></td>
-                  <td>-</td>
-                  <td style="text-align: center"><img src="../flags/Suisse.webp" class="flag-icon" alt="Suisse" title="Suisse" /></td>
-                  <td style="text-align: center"><img src="../flags/Vaud.png" class="flag-icon" alt="Vaud" title="Vaud" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">151</td>
-                  <td>Morgane</td>
-                  <td>Jaques</td>
-                  <td style="text-align: center"><span class="gender-badge gender-f">F</span></td>
-                  <td>-</td>
-                  <td style="text-align: center"><img src="../flags/Suisse.webp" class="flag-icon" alt="Suisse" title="Suisse" /></td>
-                  <td style="text-align: center"><img src="../flags/Vaud.png" class="flag-icon" alt="Vaud" title="Vaud" /></td>
-                </tr>                <tr>
-                  <td style="text-align: center">152</td>
-                  <td>Martin</td>
-                  <td>Debons</td>
-                  <td style="text-align: center"><span class="gender-badge gender-m">M</span></td>
-                  <td>-</td>
-                  <td style="text-align: center"><img src="../flags/Suisse.webp" class="flag-icon" alt="Suisse" title="Suisse" /></td>
-                  <td style="text-align: center"><img src="../flags/Valais.png" class="flag-icon" alt="Valais" title="Valais" /></td>
-                </tr>              </tbody>
-            </table>
+          <div class="info-section">
+              <h2 class="section-title">
+                <span>INFINITY</span>
+                <span id="infinity-live-badge" class="race-live-badge">LIVE</span>
+              </h2>
+              <p class="section-text">
+                Backyard Ultra Valais 2026 - Edition Autumn
+              </p>
+              <div class="results-table startlist-table">
+                <table aria-live="polite">
+                  <thead>
+                    <tr>
+                      <th>Tour</th>
+                      <th>Dossard</th>
+                      <th>Prénom</th>
+                      <th>Nom</th>
+                      <th>Sexe</th>
+                      <th>Temps moyen</th>
+                      <th>Temps total</th>
+                      <th>Club</th>
+                      <th>Nationalité</th>
+                      <th>Résidence</th>
+                    </tr>
+                  </thead>
+                  <tbody id="liveboard-infinity-body">
+                    <tr>
+                      <td class="empty" colspan="10">
+                        Chargement des participants...
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <h2 class="section-title">Statistiques de l'édition</h2>
+              <div class="facilities-grid" aria-live="polite">
+                <div class="facility-item">
+                  <i class="fa-solid fa-clock" style="color: orange" aria-hidden="true"></i>
+                  <div class="facility-text">
+                    <strong>Durée totale</strong>
+                    <p id="stat-infinity-duration">0 heures</p>
+                  </div>
+                </div>
+                <div class="facility-item">
+                  <i class="fa-solid fa-route" style="color: orange" aria-hidden="true"></i>
+                  <div class="facility-text">
+                    <strong>Distance cumulée</strong>
+                    <p id="stat-infinity-distance">0.00 km</p>
+                  </div>
+                </div>
+              </div>
+              <h3 class="section-subtitle">
+                Répartition des coureurs par boucle complétée
+              </h3>
+              <div class="chart-container">
+                <canvas id="infinity-laps-chart"></canvas>
+              </div>
           </div>
-        </div>
+
+          <div class="info-section explorer-theme">
+              <h2 class="section-title">
+                <span>EXPLORER</span>
+                <span id="explorer-live-badge" class="race-live-badge">LIVE</span>
+              </h2>
+              <p class="section-text">
+                Backyard Ultra Valais 2026 - Edition Autumn
+              </p>
+              <div class="results-table startlist-table">
+                <table aria-live="polite">
+                  <thead>
+                    <tr>
+                      <th>Tour</th>
+                      <th>Dossard</th>
+                      <th>Prénom</th>
+                      <th>Nom</th>
+                      <th>Sexe</th>
+                      <th>Temps moyen</th>
+                      <th>Temps total</th>
+                      <th>Club</th>
+                      <th>Nationalité</th>
+                      <th>Résidence</th>
+                    </tr>
+                  </thead>
+                  <tbody id="liveboard-explorer-body">
+                    <tr>
+                      <td class="empty" colspan="10">
+                        Chargement des participants...
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            <h2 class="section-title">Statistiques de l'édition</h2>
+            <div class="facilities-grid" aria-live="polite">
+              <div class="facility-item">
+                <i class="fa-solid fa-clock" style="color: orange" aria-hidden="true"></i>
+                <div class="facility-text">
+                  <strong>Durée totale</strong>
+                  <p id="stat-explorer-duration">0 heures</p>
+                </div>
+              </div>
+              <div class="facility-item">
+                <i class="fa-solid fa-route" style="color: orange" aria-hidden="true"></i>
+                <div class="facility-text">
+                  <strong>Distance cumulée</strong>
+                  <p id="stat-explorer-distance">0.00 km</p>
+                </div>
+              </div>
+            </div>
+            <h3 class="section-subtitle">
+              Répartition des coureurs par boucle complétée
+            </h3>
+            <div class="chart-container">
+              <canvas id="explorer-laps-chart"></canvas>
+            </div>
+          </div>
+        </main>
       </div>
     </section>
 
-    <!--Footer-->
     <footer class="footer bg-black">
       <div class="container">
         <div class="footer-grid">
           <div>
-            <a href="/">
-              <img src="../../images/buv.png" alt="logo" />
-            </a>
+            <a href="/"><img src="../../images/buv.png" alt="logo" /></a>
             <div class="copyright text-sm">
               Backyard Ultra Valais 2026 - Suisse<br />
             </div>
@@ -1317,27 +523,449 @@
           </div>
           <div></div>
           <div>
-            <a
-              href="https://www.instagram.com/backyard.ultra.valais/"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="social-icon"
-            >
-              <i class="fab fa-instagram"></i>
-            </a>
-            <a
-              href="https://www.facebook.com/profile.php?id=61566704801123"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="social-icon"
-            >
-              <i class="fab fa-facebook"></i>
-            </a>
+            <a href="https://www.instagram.com/backyard.ultra.valais/" target="_blank" rel="noopener noreferrer" class="social-icon"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.facebook.com/profile.php?id=61566704801123" target="_blank" rel="noopener noreferrer" class="social-icon"><i class="fab fa-facebook"></i></a>
           </div>
         </div>
       </div>
     </footer>
 
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script>
+      const SHEET_ID = "1cGIAuhxgeFRymUzhZoMF0en0WbW9nHCKViHojhi596M";
+      const SHEETS = ["INFINITY", "EXPLORER"];
+      const PARTICIPANTS_URL = "./index.html";
+      const PARTICIPANTS_PAGE_URL = new URL(
+        PARTICIPANTS_URL,
+        window.location.href,
+      ).href;
+      const REFRESH_INTERVAL_MS = 10000;
+
+      const bodies = {
+        INFINITY: document.getElementById("liveboard-infinity-body"),
+        EXPLORER: document.getElementById("liveboard-explorer-body"),
+      };
+      const liveBadges = {
+        INFINITY: document.getElementById("infinity-live-badge"),
+        EXPLORER: document.getElementById("explorer-live-badge"),
+      };
+      const statElements = {
+        INFINITY: {
+          duration: document.getElementById("stat-infinity-duration"),
+          distance: document.getElementById("stat-infinity-distance"),
+        },
+        EXPLORER: {
+          duration: document.getElementById("stat-explorer-duration"),
+          distance: document.getElementById("stat-explorer-distance"),
+        },
+      };
+      const DISTANCE_PER_LAP_KM = 6.706;
+      function createLapsChart(canvasId) {
+        return new Chart(document.getElementById(canvasId), {
+          type: "bar",
+          data: {
+            labels: [],
+            datasets: [
+              {
+                label: "Nombre de participants",
+                data: [],
+                backgroundColor: "rgba(192, 37, 109, 0.8)",
+                borderColor: "rgba(192, 37, 109, 1)",
+                borderWidth: 2,
+                borderRadius: 8,
+                hoverBackgroundColor: "rgba(192, 37, 109, 1)",
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: true,
+            aspectRatio: 3,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                displayColors: false,
+                callbacks: {
+                  title: (context) =>
+                    context[0].label === "0"
+                      ? "DNS (Did Not Start)"
+                      : context[0].label + " boucle(s)",
+                  label: (context) =>
+                    context.parsed.y +
+                    " participant" +
+                    (context.parsed.y > 1 ? "s" : ""),
+                },
+              },
+            },
+            scales: {
+              y: {
+                beginAtZero: true,
+                ticks: { stepSize: 1 },
+                title: {
+                  display: true,
+                  text: "Nombre de participants",
+                },
+              },
+              x: {
+                title: {
+                  display: true,
+                  text: "Nombre de boucles",
+                },
+              },
+            },
+          },
+        });
+      }
+      const lapsCharts = {
+        INFINITY: createLapsChart("infinity-laps-chart"),
+        EXPLORER: createLapsChart("explorer-laps-chart"),
+      };
+      const raceStarts = {
+        INFINITY: new Date("2026-10-17T10:00:00+02:00"),
+        EXPLORER: new Date("2026-10-18T10:20:00+02:00"),
+      };
+      const status = document.getElementById("liveboard-status");
+      let participantCache = null;
+      let lastSuccessfulUpdate = null;
+
+      function getCell(row, index) {
+        return row && row.c && row.c[index] ? row.c[index] : null;
+      }
+
+      function isSheetError(value) {
+        return /#?(DIV\/0!|REF!|VALUE!|N\/A|NAME\?|NUM!|NULL!)/i.test(
+          String(value ?? "").trim(),
+        );
+      }
+
+      function cellValue(row, index, fallback = "") {
+        const cell = getCell(row, index);
+        if (!cell) return fallback;
+        const value = cell.f ?? cell.v ?? fallback;
+        return isSheetError(value) ? fallback : value;
+      }
+
+      function parseGviz(text) {
+        const start = text.indexOf("{");
+        const end = text.lastIndexOf("}");
+        if (start < 0 || end < start) {
+          throw new Error("Réponse Google Sheets invalide.");
+        }
+        return JSON.parse(text.slice(start, end + 1));
+      }
+
+      function sheetUrl(sheetName) {
+        return (
+          "https://docs.google.com/spreadsheets/d/" +
+          encodeURIComponent(SHEET_ID) +
+          "/gviz/tq?tqx=out:json&sheet=" +
+          encodeURIComponent(sheetName) +
+          "&_=" +
+          Date.now()
+        );
+      }
+
+      function normalize(value) {
+        return String(value || "").trim().toLowerCase();
+      }
+
+      async function loadParticipantInfo() {
+        if (participantCache) return participantCache;
+
+        let response;
+        try {
+          response = await fetch(PARTICIPANTS_PAGE_URL, {
+            cache: "no-store",
+          });
+        } catch (error) {
+          console.warn("Liste participants indisponible:", error);
+          participantCache = {};
+          return participantCache;
+        }
+        if (!response.ok) {
+          console.warn(
+            "Liste participants indisponible (HTTP " + response.status + ").",
+          );
+          participantCache = {};
+          return participantCache;
+        }
+
+        const document = new DOMParser().parseFromString(
+          await response.text(),
+          "text/html",
+        );
+        const info = {};
+
+        document.querySelectorAll("tbody tr").forEach((row) => {
+          const cells = row.querySelectorAll("td");
+          if (cells.length < 7) return;
+
+          const bib = cells[0].textContent.trim();
+          if (!/^\d+$/.test(bib)) return;
+
+          const image = (cell) => {
+            const element = cell.querySelector("img");
+            return element
+              ? {
+                  src: new URL(
+                    element.getAttribute("src") || "",
+                    PARTICIPANTS_PAGE_URL,
+                  ).href,
+                  label: element.getAttribute("alt") || "",
+                }
+              : null;
+          };
+
+          info[bib] = {
+            firstName: cells[1].textContent.trim(),
+            lastName: cells[2].textContent.trim(),
+            gender: cells[3].textContent.trim(),
+            club: cells[4].textContent.trim() || "-",
+            nationality: image(cells[5]),
+            residence: image(cells[6]),
+          };
+        });
+
+        participantCache = info;
+        return info;
+      }
+
+      function countTours(row) {
+        let tours = 0;
+        for (let index = 6; index < (row.c || []).length; index += 1) {
+          const cell = getCell(row, index);
+          const value = cell && (cell.f ?? cell.v);
+          if (
+            cell &&
+            value !== null &&
+            value !== undefined &&
+            value !== "" &&
+            !isSheetError(value)
+          ) {
+            tours += 1;
+          }
+        }
+        return tours;
+      }
+
+      function formatCell(value) {
+        return value === "" || value === null ? "-" : String(value);
+      }
+
+      function renderFlag(flag) {
+        if (!flag || !flag.src) return "-";
+        const image = document.createElement("img");
+        image.className = "flag";
+        image.src = flag.src;
+        image.alt = flag.label;
+        image.title = flag.label;
+        return image;
+      }
+
+      function renderGender(gender) {
+        const value = String(gender || "").trim().toUpperCase();
+        if (value !== "M" && value !== "F") return "-";
+
+        const badge = document.createElement("span");
+        badge.className =
+          "gender-badge " + (value === "F" ? "gender-f" : "gender-m");
+        badge.textContent = value;
+        return badge;
+      }
+
+      function renderTours(tours, statusValue) {
+        const wrapper = document.createElement("span");
+        wrapper.textContent = String(tours);
+
+        const value = String(statusValue || "").trim().toUpperCase();
+        if (value === "DNF" || value === "DNS") {
+          const badge = document.createElement("span");
+          badge.className =
+            "status-badge " +
+            (value === "DNS" ? "status-dns" : "status-dnf");
+          badge.textContent = value;
+          wrapper.appendChild(badge);
+        }
+        return wrapper;
+      }
+
+      function addCell(row, value, className = "") {
+        const cell = document.createElement("td");
+        cell.className = className;
+        if (value instanceof Node) cell.appendChild(value);
+        else cell.textContent = formatCell(value);
+        row.appendChild(cell);
+      }
+
+      function renderSection(body, results) {
+        body.replaceChildren();
+        if (!results.length) {
+          const row = document.createElement("tr");
+          const cell = document.createElement("td");
+          cell.className = "empty";
+          cell.colSpan = 10;
+          cell.textContent = "Aucun participant trouvé.";
+          row.appendChild(cell);
+          body.appendChild(row);
+          return;
+        }
+
+        results.forEach((result) => {
+          const row = document.createElement("tr");
+          addCell(row, renderTours(result.tours, result.status), "numeric");
+          addCell(row, result.bib, "numeric");
+          addCell(row, result.info.firstName);
+          addCell(row, result.info.lastName);
+          addCell(row, renderGender(result.info.gender), "numeric");
+          addCell(row, result.averageTime);
+          addCell(row, result.totalTime);
+          addCell(row, result.info.club);
+          addCell(row, renderFlag(result.info.nationality));
+          addCell(row, renderFlag(result.info.residence));
+          body.appendChild(row);
+        });
+      }
+
+      function render(resultsBySheet) {
+        renderSection(bodies.INFINITY, resultsBySheet.INFINITY);
+        renderSection(bodies.EXPLORER, resultsBySheet.EXPLORER);
+      }
+
+      function updateStats(sheetName, results) {
+        const maxTours = results.reduce(
+          (maximum, result) => Math.max(maximum, result.tours),
+          0,
+        );
+        const totalTours = results.reduce(
+          (total, result) => total + result.tours,
+          0,
+        );
+        statElements[sheetName].duration.textContent =
+          maxTours + (maxTours === 1 ? " heure" : " heures");
+        statElements[sheetName].distance.textContent =
+          (totalTours * DISTANCE_PER_LAP_KM).toFixed(2) + " km";
+
+        const lapCounts = {};
+        results.forEach((result) => {
+          lapCounts[result.tours] = (lapCounts[result.tours] || 0) + 1;
+        });
+        const maxLap = Math.max(0, ...Object.keys(lapCounts).map(Number));
+        const chart = lapsCharts[sheetName];
+        chart.data.labels = Array.from(
+          { length: maxLap + 1 },
+          (_, index) => String(index),
+        );
+        chart.data.datasets[0].data = chart.data.labels.map(
+          (label) => lapCounts[Number(label)] || 0,
+        );
+        chart.update();
+      }
+
+      function updateStatus() {
+        if (!lastSuccessfulUpdate || status.classList.contains("is-error")) {
+          return;
+        }
+
+        const elapsedSeconds = Math.max(
+          0,
+          Math.floor((Date.now() - lastSuccessfulUpdate) / 1000),
+        );
+        const minutes = Math.floor(elapsedSeconds / 60)
+          .toString()
+          .padStart(2, "0");
+        const seconds = (elapsedSeconds % 60).toString().padStart(2, "0");
+        status.textContent =
+          "Dernière mise à jour il y a " + minutes + "m" + seconds + "s";
+      }
+
+      function updateLiveBadges() {
+        SHEETS.forEach((sheetName) => {
+          const badge = liveBadges[sheetName];
+          if (!badge) return;
+          badge.classList.toggle(
+            "is-live",
+            Date.now() >= raceStarts[sheetName].getTime(),
+          );
+        });
+      }
+
+      async function loadResults() {
+        const participantInfo = await loadParticipantInfo();
+        const resultsBySheet = {
+          INFINITY: [],
+          EXPLORER: [],
+        };
+
+        for (const sheetName of SHEETS) {
+          const response = await fetch(sheetUrl(sheetName), {
+            cache: "no-store",
+          });
+          if (!response.ok) {
+            throw new Error("Onglet " + sheetName + " inaccessible.");
+          }
+
+          const data = parseGviz(await response.text());
+          for (const row of data.table?.rows || []) {
+            const bibValue = cellValue(row, 0, "");
+            const firstName = cellValue(row, 1, "").trim();
+            const lastName = cellValue(row, 2, "").trim();
+            if (
+              !/^\d+$/.test(String(bibValue).trim()) ||
+              !firstName ||
+              !lastName
+            ) {
+              continue;
+            }
+            const bib = Number(bibValue);
+
+            resultsBySheet[sheetName].push({
+              bib,
+              tours: countTours(row),
+              status: cellValue(row, 3, ""),
+              averageTime: cellValue(row, 4, "-"),
+              totalTime: cellValue(row, 5, "-"),
+              info: participantInfo[String(bib)] || {
+                firstName,
+                lastName,
+                gender: "-",
+                club: "-",
+                nationality: null,
+                residence: null,
+              },
+            });
+          }
+        }
+
+        SHEETS.forEach((sheetName) => {
+          resultsBySheet[sheetName].sort(
+            (a, b) => b.tours - a.tours || a.bib - b.bib,
+          );
+        });
+        render(resultsBySheet);
+        SHEETS.forEach((sheetName) => {
+          updateStats(sheetName, resultsBySheet[sheetName]);
+        });
+        status.classList.remove("is-error");
+        lastSuccessfulUpdate = Date.now();
+        updateStatus();
+      }
+
+      async function refresh() {
+        try {
+          await loadResults();
+        } catch (error) {
+          console.error(error);
+          status.classList.add("is-error");
+          status.textContent = "Erreur de mise à jour";
+        }
+      }
+
+      refresh();
+      updateLiveBadges();
+      window.setInterval(refresh, REFRESH_INTERVAL_MS);
+      window.setInterval(updateStatus, 1000);
+      window.setInterval(updateLiveBadges, 1000);
+    </script>
     <script src="../../js/main.js"></script>
   </body>
 </html>
