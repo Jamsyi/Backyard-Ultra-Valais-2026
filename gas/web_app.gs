@@ -26,6 +26,27 @@ var DRIVE_SHARE_PUBLIC = true; // set sharing to Anyone with the link (view)
 // ===========================
 
 /**
+ * Returns the MeteoSwiss forecast for Saillon to HTMLService clients.
+ * Server-side UrlFetch avoids browser CORS restrictions in Google Sheets.
+ */
+function fetchMeteoSwissForecast() {
+  var url =
+    "https://app-prod-ws.meteoswiss-app.ch/v1/forecast?plz=195500";
+  var response = UrlFetchApp.fetch(url, {
+    headers: {
+      Accept: "application/json",
+      "User-Agent": "MeteoSwissApp",
+    },
+    muteHttpExceptions: true,
+  });
+  var status = response.getResponseCode();
+  if (status < 200 || status >= 300) {
+    throw new Error("MeteoSwiss HTTP " + status);
+  }
+  return JSON.parse(response.getContentText());
+}
+
+/**
  * Entry point for form POSTs
  * Supports multipart/form-data (with file) and x-www-form-urlencoded (no file)
  */

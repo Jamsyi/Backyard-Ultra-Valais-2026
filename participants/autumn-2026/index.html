@@ -540,6 +540,22 @@
         window.location.href,
       ).href;
       const REFRESH_INTERVAL_MS = 10000;
+      const LIVEBOARD_ONLY_PARTICIPANTS = {
+        "153": {
+          firstName: "Nicolas",
+          lastName: "Vouilloz",
+          gender: "M",
+          club: "ça roule, ça rêve, c'est Nathan",
+          nationality: {
+            src: new URL("../flags/Suisse.webp", window.location.href).href,
+            label: "Suisse",
+          },
+          residence: {
+            src: new URL("../flags/Valais.png", window.location.href).href,
+            label: "Valais",
+          },
+        },
+      };
 
       const bodies = {
         INFINITY: document.getElementById("liveboard-infinity-body"),
@@ -726,8 +742,11 @@
           };
         });
 
-        participantCache = info;
-        return info;
+        participantCache = {
+          ...info,
+          ...LIVEBOARD_ONLY_PARTICIPANTS,
+        };
+        return participantCache;
       }
 
       function countTours(row) {
