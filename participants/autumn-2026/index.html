@@ -6,7 +6,7 @@
     </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Liveboard 2026 - Backyard Ultra Valais</title>
+    <title>R&eacute;sultats Autumn 2026 - Backyard Ultra Valais</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -84,55 +84,6 @@
         color: #b42318;
       }
 
-      .race-live-badge {
-        display: none;
-        align-items: center;
-        gap: 0.5rem;
-        margin-left: 1rem;
-        padding: 0.5rem 1rem;
-        border-radius: 20px;
-        color: white;
-        background: linear-gradient(135deg, #ff4444, #ff0000);
-        font-size: 0.9rem;
-        font-weight: 600;
-        vertical-align: middle;
-        box-shadow: 0 4px 15px rgb(255 68 68 / 40%);
-      }
-
-      .race-live-badge.is-live {
-        display: inline-flex;
-        animation: pulse 2s ease infinite;
-      }
-
-      .race-live-badge::before {
-        content: "";
-        width: 8px;
-        height: 8px;
-        border-radius: 50%;
-        background: white;
-        animation: blink 1.5s ease infinite;
-      }
-
-      @keyframes pulse {
-        0%,
-        100% {
-          box-shadow: 0 4px 15px rgb(255 68 68 / 40%);
-        }
-        50% {
-          box-shadow: 0 4px 25px rgb(255 68 68 / 70%);
-        }
-      }
-
-      @keyframes blink {
-        0%,
-        100% {
-          opacity: 1;
-        }
-        50% {
-          opacity: 0.3;
-        }
-      }
-
       .live-stats {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -168,6 +119,7 @@
 
       .liveboard .results-table {
         margin-top: 1.5rem;
+        overflow-x: auto;
         border-color: rgb(192 37 109 / 35%);
         box-shadow:
           0 8px 24px rgb(0 0 0 / 40%),
@@ -198,21 +150,86 @@
       }
 
       .liveboard .results-table table {
-        min-width: 1200px;
+        min-width: 1450px;
       }
 
       .liveboard .results-table table th:nth-child(1),
       .liveboard .results-table table td:nth-child(1),
       .liveboard .results-table table th:nth-child(2),
       .liveboard .results-table table td:nth-child(2),
-      .liveboard .results-table table th:nth-child(5),
-      .liveboard .results-table table td:nth-child(5) {
+      .liveboard .results-table table th:nth-child(3),
+      .liveboard .results-table table td:nth-child(3) {
+        position: sticky;
+        z-index: 2;
+        background: rgba(26, 26, 26, 0.98);
+      }
+
+      .liveboard .results-table table thead th:nth-child(1),
+      .liveboard .results-table table thead th:nth-child(2),
+      .liveboard .results-table table thead th:nth-child(3) {
+        background: var(--edition-magenta);
+        z-index: 3;
+      }
+
+      .liveboard .results-table table tbody tr:hover {
+        background: rgba(241, 132, 40, 0.1);
+        box-shadow: 0 0 20px rgba(241, 132, 40, 0.2);
+        border-bottom-color: rgba(241, 132, 40, 0.3);
+      }
+
+      .liveboard .results-table table tbody tr:hover td {
+        color: #fff;
+      }
+
+      .liveboard .results-table table tbody tr:hover td:nth-child(1),
+      .liveboard .results-table table tbody tr:hover td:nth-child(2),
+      .liveboard .results-table table tbody tr:hover td:nth-child(3) {
+        background: rgba(42, 42, 42, 0.98);
+      }
+
+      .liveboard .results-table table th:nth-child(1),
+      .liveboard .results-table table td:nth-child(1) {
+        left: 0;
+        width: 90px;
+        min-width: 90px;
+        max-width: 90px;
+        box-sizing: border-box;
+      }
+
+      .liveboard .results-table table th:nth-child(2),
+      .liveboard .results-table table td:nth-child(2) {
+        left: 90px;
+        width: 155px;
+        min-width: 155px;
+        max-width: 155px;
+        box-sizing: border-box;
+      }
+
+      .liveboard .results-table table th:nth-child(3),
+      .liveboard .results-table table td:nth-child(3) {
+        left: 245px;
+        width: 135px;
+        min-width: 135px;
+        max-width: 135px;
+        box-sizing: border-box;
+        box-shadow: 8px 0 12px rgb(0 0 0 / 12%);
+      }
+
+      .liveboard .results-table table th:nth-child(2),
+      .liveboard .results-table table td:nth-child(2),
+      .liveboard .results-table table th:nth-child(1),
+      .liveboard .results-table table td:nth-child(1),
+      .liveboard .results-table table th:nth-child(4),
+      .liveboard .results-table table td:nth-child(4),
+      .liveboard .results-table table th:nth-child(8),
+      .liveboard .results-table table td:nth-child(8),
+      .liveboard .results-table table th:nth-child(9),
+      .liveboard .results-table table td:nth-child(9) {
         text-align: center;
       }
 
       .liveboard .results-table table th:nth-child(1),
       .liveboard .results-table table td:nth-child(1) {
-        width: 78px;
         padding-left: 0.45rem;
         padding-right: 0.45rem;
         white-space: nowrap;
@@ -220,19 +237,22 @@
 
       .liveboard .results-table table th:nth-child(2),
       .liveboard .results-table table td:nth-child(2) {
-        width: 72px;
         padding-left: 0.45rem;
         padding-right: 0.45rem;
       }
 
       .liveboard .results-table table th:nth-child(3),
       .liveboard .results-table table td:nth-child(3),
-      .liveboard .results-table table th:nth-child(4),
-      .liveboard .results-table table td:nth-child(4) {
+      .liveboard .results-table table th:nth-child(5),
+      .liveboard .results-table table td:nth-child(5) {
         width: 115px;
         padding-left: 0.55rem;
         padding-right: 0.55rem;
-        text-align: left;
+      }
+
+      .liveboard .results-table table th:nth-child(5),
+      .liveboard .results-table table td:nth-child(5) {
+        text-align: center;
       }
 
       .liveboard .results-table table th:nth-child(6),
@@ -243,13 +263,32 @@
         text-align: center;
       }
 
+      .liveboard .results-table table th:nth-child(7),
+      .liveboard .results-table table td:nth-child(7) {
+        text-align: left;
+      }
+
+      .liveboard .results-table table th:nth-child(11),
+      .liveboard .results-table table td:nth-child(11),
       .liveboard .results-table table th:nth-child(9),
       .liveboard .results-table table td:nth-child(9),
       .liveboard .results-table table th:nth-child(10),
-      .liveboard .results-table table td:nth-child(10) {
+      .liveboard .results-table table td:nth-child(10),
+      .liveboard .results-table table th:nth-child(11),
+      .liveboard .results-table table td:nth-child(11) {
         width: 110px;
         text-align: center;
         vertical-align: middle;
+        white-space: nowrap;
+      }
+
+      .liveboard .results-table table th small {
+        display: block;
+        margin-top: 0.2rem;
+        font-size: 0.72em;
+        font-weight: 400;
+        letter-spacing: 0;
+        text-transform: none;
       }
 
       .liveboard .results-table .flag {
@@ -281,6 +320,18 @@
         color: white;
         background: #888;
         box-shadow: 0 2px 5px rgb(136 136 136 / 40%);
+      }
+
+      .status-assist {
+        color: white;
+        background: #c0c0c0;
+        box-shadow: 0 2px 5px rgb(192 192 192 / 40%);
+      }
+
+      .status-finisher {
+        color: white;
+        background: #f7c627;
+        box-shadow: 0 2px 5px rgb(247 198 39 / 40%);
       }
 
       .empty {
@@ -376,21 +427,17 @@
 
     <section class="page-header">
       <div class="container">
-        <h1 class="page-title">Classement live autumn 2026</h1>
+        <h1 class="page-title">R&eacute;sultats Autumn 2026</h1>
       </div>
     </section>
 
     <section class="info-content">
       <div class="container">
         <main class="liveboard">
-          <div id="liveboard-status" class="liveboard-status">
-            Chargement...
-          </div>
 
           <div class="info-section">
               <h2 class="section-title">
                 <span>INFINITY</span>
-                <span id="infinity-live-badge" class="race-live-badge">LIVE</span>
               </h2>
               <p class="section-text">
                 Backyard Ultra Valais 2026 - Edition Autumn
@@ -399,56 +446,27 @@
                 <table aria-live="polite">
                   <thead>
                     <tr>
-                      <th>Tour</th>
-                      <th>Dossard</th>
-                      <th>Prénom</th>
+                      <th>Boucle</th>
                       <th>Nom</th>
-                      <th>Sexe</th>
-                      <th>Temps moyen</th>
-                      <th>Temps total</th>
-                      <th>Club</th>
+                      <th>Prénom</th>
+                      <th>Genre</th>
                       <th>Nationalité</th>
-                      <th>Résidence</th>
+                      <th>R&eacute;sidence</th>
+                      <th>Club</th>
+                      <th>Dossard</th>
+                      <th>Allure<small>(min/km)</small></th>
+                      <th>Temps moyen<small>(hh:mm:ss)</small></th>
+                      <th>Temps total<small>(hh:mm:ss)</small></th>
                     </tr>
                   </thead>
-                  <tbody id="liveboard-infinity-body">
-                    <tr>
-                      <td class="empty" colspan="10">
-                        Chargement des participants...
-                      </td>
-                    </tr>
-                  </tbody>
+                  <tbody id="liveboard-infinity-body"><tr><td class="rank numeric">33<span class="status-badge status-finisher">FINISHER</span></td><td>Brunstein Laplace</td><td>Timothée</td><td class="numeric"><span class="gender-badge gender-m">M</span></td><td><img class="flag" src="../flags/France.webp" alt="France" title="France"></td><td><img class="flag" src="../flags/Neuchatel.png" alt="Neuchâtel" title="Neuchâtel"></td><td>-</td><td class="numeric">12</td><td class="numeric">7:29</td><td class="numeric">50:11:07</td><td class="numeric">27:36:07</td></tr><tr><td class="rank numeric">32<span class="status-badge status-assist">ASSIST</span></td><td>Lambiel</td><td>Romain</td><td class="numeric"><span class="gender-badge gender-m">M</span></td><td><img class="flag" src="../flags/Suisse.webp" alt="Suisse" title="Suisse"></td><td><img class="flag" src="../flags/Valais.png" alt="Valais" title="Valais"></td><td>Backyard Ultra Valais</td><td class="numeric">5</td><td class="numeric">7:53</td><td class="numeric">52:50:32</td><td class="numeric">28:10:57</td></tr><tr><td class="rank numeric">25<span class="status-badge status-dnf">DNF</span></td><td>Jean</td><td>Matthias</td><td class="numeric"><span class="gender-badge gender-m">M</span></td><td><img class="flag" src="../flags/Suisse.webp" alt="Suisse" title="Suisse"></td><td><img class="flag" src="../flags/Valais.png" alt="Valais" title="Valais"></td><td>-</td><td class="numeric">6</td><td class="numeric">7:18</td><td class="numeric">48:57:36</td><td class="numeric">20:24:00</td></tr><tr><td class="rank numeric">24<span class="status-badge status-dnf">DNF</span></td><td>Michellod</td><td>Benoît</td><td class="numeric"><span class="gender-badge gender-m">M</span></td><td><img class="flag" src="../flags/Suisse.webp" alt="Suisse" title="Suisse"></td><td><img class="flag" src="../flags/Valais.png" alt="Valais" title="Valais"></td><td>-</td><td class="numeric">11</td><td class="numeric">6:56</td><td class="numeric">46:30:35</td><td class="numeric">18:36:14</td></tr><tr><td class="rank numeric">21<span class="status-badge status-dnf">DNF</span></td><td>Vaudan</td><td>Emily</td><td class="numeric"><span class="gender-badge gender-f">F</span></td><td><img class="flag" src="../flags/Suisse.webp" alt="Suisse" title="Suisse"></td><td><img class="flag" src="../flags/Valais.png" alt="Valais" title="Valais"></td><td>Revario</td><td class="numeric">2</td><td class="numeric">7:23</td><td class="numeric">49:30:03</td><td class="numeric">17:19:31</td></tr><tr><td class="rank numeric">20<span class="status-badge status-dnf">DNF</span></td><td>Fusco</td><td>Mélanie</td><td class="numeric"><span class="gender-badge gender-f">F</span></td><td><img class="flag" src="../flags/Suisse.webp" alt="Suisse" title="Suisse"></td><td><img class="flag" src="../flags/Vaud.png" alt="Vaud" title="Vaud"></td><td>Vertical Sports</td><td class="numeric">1</td><td class="numeric">7:21</td><td class="numeric">49:14:18</td><td class="numeric">16:24:46</td></tr><tr><td class="rank numeric">20<span class="status-badge status-dnf">DNF</span></td><td>Mila</td><td>Gregory</td><td class="numeric"><span class="gender-badge gender-m">M</span></td><td><img class="flag" src="../flags/France.webp" alt="France" title="France"></td><td><img class="flag" src="../flags/Vaud.png" alt="Vaud" title="Vaud"></td><td>-</td><td class="numeric">3</td><td class="numeric">6:48</td><td class="numeric">45:36:00</td><td class="numeric">15:12:00</td></tr><tr><td class="rank numeric">18<span class="status-badge status-dnf">DNF</span></td><td>Bres</td><td>Dylan</td><td class="numeric"><span class="gender-badge gender-m">M</span></td><td><img class="flag" src="../flags/France.webp" alt="France" title="France"></td><td><img class="flag" src="../flags/Valais.png" alt="Valais" title="Valais"></td><td>ZONE5 running</td><td class="numeric">15</td><td class="numeric">7:02</td><td class="numeric">47:12:07</td><td class="numeric">14:09:38</td></tr><tr><td class="rank numeric">18<span class="status-badge status-dnf">DNF</span></td><td>Huguenin</td><td>Gregory</td><td class="numeric"><span class="gender-badge gender-m">M</span></td><td><img class="flag" src="../flags/Suisse.webp" alt="Suisse" title="Suisse"></td><td><img class="flag" src="../flags/Neuchatel.png" alt="Neuchâtel" title="Neuchâtel"></td><td>-</td><td class="numeric">23</td><td class="numeric">6:43</td><td class="numeric">45:04:13</td><td class="numeric">13:31:16</td></tr><tr><td class="rank numeric">18<span class="status-badge status-dnf">DNF</span></td><td>Farquet</td><td>Adrien</td><td class="numeric"><span class="gender-badge gender-m">M</span></td><td><img class="flag" src="../flags/Suisse.webp" alt="Suisse" title="Suisse"></td><td><img class="flag" src="../flags/Valais.png" alt="Valais" title="Valais"></td><td>BequetBoyzSquad</td><td class="numeric">81</td><td class="numeric">7:07</td><td class="numeric">47:42:27</td><td class="numeric">14:18:44</td></tr><tr><td class="rank numeric">17<span class="status-badge status-dnf">DNF</span></td><td>Reynaud</td><td>Corentin</td><td class="numeric"><span class="gender-badge gender-m">M</span></td><td><img class="flag" src="../flags/Suisse.webp" alt="Suisse" title="Suisse"></td><td><img class="flag" src="../flags/Valais.png" alt="Valais" title="Valais"></td><td>-</td><td class="numeric">35</td><td class="numeric">6:56</td><td class="numeric">46:32:00</td><td class="numeric">13:11:04</td></tr><tr><td class="rank numeric">16<span class="status-badge status-dnf">DNF</span></td><td>Taormina</td><td>Pierre</td><td class="numeric"><span class="gender-badge gender-m">M</span></td><td><img class="flag" src="../flags/France.webp" alt="France" title="France"></td><td><img class="flag" src="../flags/France.webp" alt="France" title="France"></td><td>-</td><td class="numeric">18</td><td class="numeric">7:16</td><td class="numeric">48:46:30</td><td class="numeric">13:00:24</td></tr><tr><td class="rank numeric">16<span class="status-badge status-dnf">DNF</span></td><td>Casaburi</td><td>Téo</td><td class="numeric"><span class="gender-badge gender-m">M</span></td><td><img class="flag" src="../flags/Suisse.webp" alt="Suisse" title="Suisse"></td><td><img class="flag" src="../flags/Neuchatel.png" alt="Neuchâtel" title="Neuchâtel"></td><td>-</td><td class="numeric">42</td><td class="numeric">7:24</td><td class="numeric">49:39:38</td><td class="numeric">13:14:34</td></tr><tr><td class="rank numeric">16<span class="status-badge status-dnf">DNF</span></td><td>Strube</td><td>David</td><td class="numeric"><span class="gender-badge gender-m">M</span></td><td><img class="flag" src="../flags/Suisse.webp" alt="Suisse" title="Suisse"></td><td><img class="flag" src="../flags/Vaud.png" alt="Vaud" title="Vaud"></td><td>-</td><td class="numeric">60</td><td class="numeric">7:39</td><td class="numeric">51:15:53</td><td class="numeric">13:40:14</td></tr><tr><td class="rank numeric">15<span class="status-badge status-dnf">DNF</span></td><td>Oggier</td><td>Florian</td><td class="numeric"><span class="gender-badge gender-m">M</span></td><td><img class="flag" src="../flags/Suisse.webp" alt="Suisse" title="Suisse"></td><td><img class="flag" src="../flags/Valais.png" alt="Valais" title="Valais"></td><td>CA Vétroz</td><td class="numeric">9</td><td class="numeric">5:45</td><td class="numeric">38:34:20</td><td class="numeric">09:38:35</td></tr><tr><td class="rank numeric">15<span class="status-badge status-dnf">DNF</span></td><td>Vouilloz</td><td>Nicolas</td><td class="numeric"><span class="gender-badge gender-m">M</span></td><td><img class="flag" src="../flags/Suisse.webp" alt="Suisse" title="Suisse"></td><td><img class="flag" src="../flags/Valais.png" alt="Valais" title="Valais"></td><td>ça roule, ça rêve, c'est Nathan</td><td class="numeric">14</td><td class="numeric">7:32</td><td class="numeric">50:31:40</td><td class="numeric">12:37:55</td></tr><tr><td class="rank numeric">15<span class="status-badge status-dnf">DNF</span></td><td>Marchyllie</td><td>Raphaël</td><td class="numeric"><span class="gender-badge gender-m">M</span></td><td><img class="flag" src="../flags/France.webp" alt="France" title="France"></td><td><img class="flag" src="../flags/Valais.png" alt="Valais" title="Valais"></td><td>-</td><td class="numeric">19</td><td class="numeric">7:15</td><td class="numeric">48:40:20</td><td class="numeric">12:10:05</td></tr><tr><td class="rank numeric">15<span class="status-badge status-dnf">DNF</span></td><td>Ecoffey</td><td>Cindy</td><td class="numeric"><span class="gender-badge gender-f">F</span></td><td><img class="flag" src="../flags/Suisse.webp" alt="Suisse" title="Suisse"></td><td><img class="flag" src="../flags/Fribourg.png" alt="Fribourg" title="Fribourg"></td><td>-</td><td class="numeric">37</td><td class="numeric">7:41</td><td class="numeric">51:32:16</td><td class="numeric">12:53:04</td></tr><tr><td class="rank numeric">15<span class="status-badge status-dnf">DNF</span></td><td>Jequier</td><td>Yann</td><td class="numeric"><span class="gender-badge gender-m">M</span></td><td><img class="flag" src="../flags/Suisse.webp" alt="Suisse" title="Suisse"></td><td><img class="flag" src="../flags/Neuchatel.png" alt="Neuchâtel" title="Neuchâtel"></td><td>-</td><td class="numeric">49</td><td class="numeric">7:22</td><td class="numeric">49:21:32</td><td class="numeric">12:20:23</td></tr><tr><td class="rank numeric">15<span class="status-badge status-dnf">DNF</span></td><td>Loesch</td><td>Xander</td><td class="numeric"><span class="gender-badge gender-m">M</span></td><td><img class="flag" src="../flags/Suisse.webp" alt="Suisse" title="Suisse"></td><td><img class="flag" src="../flags/Valais.png" alt="Valais" title="Valais"></td><td>-</td><td class="numeric">65</td><td class="numeric">7:10</td><td class="numeric">48:04:40</td><td class="numeric">12:01:10</td></tr><tr><td class="rank numeric">15<span class="status-badge status-dnf">DNF</span></td><td>Benninger</td><td>Tom</td><td class="numeric"><span class="gender-badge gender-m">M</span></td><td><img class="flag" src="../flags/Suisse.webp" alt="Suisse" title="Suisse"></td><td><img class="flag" src="../flags/Vaud.png" alt="Vaud" title="Vaud"></td><td>-</td><td class="numeric">75</td><td class="numeric">7:08</td><td class="numeric">47:53:48</td><td class="numeric">11:58:27</td></tr><tr><td class="rank numeric">15<span class="status-badge status-dnf">DNF</span></td><td>Lim</td><td>Jonathan</td><td class="numeric"><span class="gender-badge gender-m">M</span></td><td><img class="flag" src="../flags/France.webp" alt="France" title="France"></td><td><img class="flag" src="../flags/Valais.png" alt="Valais" title="Valais"></td><td>ZONE5 running</td><td class="numeric">87</td><td class="numeric">7:16</td><td class="numeric">48:44:44</td><td class="numeric">12:11:11</td></tr><tr><td class="rank numeric">14<span class="status-badge status-dnf">DNF</span></td><td>Riand- Gorgerat</td><td>Pauline</td><td class="numeric"><span class="gender-badge gender-f">F</span></td><td><img class="flag" src="../flags/Suisse.webp" alt="Suisse" title="Suisse"></td><td><img class="flag" src="../flags/Valais.png" alt="Valais" title="Valais"></td><td>-</td><td class="numeric">29</td><td class="numeric">8:00</td><td class="numeric">53:37:56</td><td class="numeric">12:30:51</td></tr><tr><td class="rank numeric">14<span class="status-badge status-dnf">DNF</span></td><td>Zurczak</td><td>Maude</td><td class="numeric"><span class="gender-badge gender-f">F</span></td><td><img class="flag" src="../flags/Suisse.webp" alt="Suisse" title="Suisse"></td><td><img class="flag" src="../flags/Valais.png" alt="Valais" title="Valais"></td><td>-</td><td class="numeric">30</td><td class="numeric">8:00</td><td class="numeric">53:38:30</td><td class="numeric">12:30:59</td></tr><tr><td class="rank numeric">14<span class="status-badge status-dnf">DNF</span></td><td>Cotting</td><td>Nathan</td><td class="numeric"><span class="gender-badge gender-m">M</span></td><td><img class="flag" src="../flags/Suisse.webp" alt="Suisse" title="Suisse"></td><td><img class="flag" src="../flags/Neuchatel.png" alt="Neuchâtel" title="Neuchâtel"></td><td>-</td><td class="numeric">41</td><td class="numeric">7:19</td><td class="numeric">49:06:26</td><td class="numeric">11:27:30</td></tr><tr><td class="rank numeric">13<span class="status-badge status-dnf">DNF</span></td><td>Birbaum</td><td>Pierre</td><td class="numeric"><span class="gender-badge gender-m">M</span></td><td><img class="flag" src="../flags/Suisse.webp" alt="Suisse" title="Suisse"></td><td><img class="flag" src="../flags/Valais.png" alt="Valais" title="Valais"></td><td>-</td><td class="numeric">50</td><td class="numeric">7:06</td><td class="numeric">47:34:14</td><td class="numeric">10:18:25</td></tr><tr><td class="rank numeric">12<span class="status-badge status-dnf">DNF</span></td><td>Soster</td><td>Corentin</td><td class="numeric"><span class="gender-badge gender-m">M</span></td><td><img class="flag" src="../flags/Suisse.webp" alt="Suisse" title="Suisse"></td><td><img class="flag" src="../flags/Vaud.png" alt="Vaud" title="Vaud"></td><td>Team Jorat Performance</td><td class="numeric">4</td><td class="numeric">7:22</td><td class="numeric">49:23:20</td><td class="numeric">09:52:40</td></tr><tr><td class="rank numeric">12<span class="status-badge status-dnf">DNF</span></td><td>Toppazzini</td><td>Fabien</td><td class="numeric"><span class="gender-badge gender-m">M</span></td><td><img class="flag" src="../flags/Suisse.webp" alt="Suisse" title="Suisse"></td><td><img class="flag" src="../flags/Valais.png" alt="Valais" title="Valais"></td><td>ZONE5 running</td><td class="numeric">16</td><td class="numeric">7:12</td><td class="numeric">48:14:15</td><td class="numeric">09:38:51</td></tr><tr><td class="rank numeric">12<span class="status-badge status-dnf">DNF</span></td><td>Calamo</td><td>Nicolas</td><td class="numeric"><span class="gender-badge gender-m">M</span></td><td><img class="flag" src="../flags/Suisse.webp" alt="Suisse" title="Suisse"></td><td><img class="flag" src="../flags/Valais.png" alt="Valais" title="Valais"></td><td>-</td><td class="numeric">25</td><td class="numeric">6:22</td><td class="numeric">42:45:00</td><td class="numeric">08:33:00</td></tr><tr><td class="rank numeric">12<span class="status-badge status-dnf">DNF</span></td><td>Junod</td><td>Marcelline</td><td class="numeric"><span class="gender-badge gender-f">F</span></td><td><img class="flag" src="../flags/Suisse.webp" alt="Suisse" title="Suisse"></td><td><img class="flag" src="../flags/Valais.png" alt="Valais" title="Valais"></td><td>-</td><td class="numeric">28</td><td class="numeric">7:42</td><td class="numeric">51:36:35</td><td class="numeric">10:19:19</td></tr><tr><td class="rank numeric">12<span class="status-badge status-dnf">DNF</span></td><td>Magnin</td><td>Paul</td><td class="numeric"><span class="gender-badge gender-m">M</span></td><td><img class="flag" src="../flags/Suisse.webp" alt="Suisse" title="Suisse"></td><td><img class="flag" src="../flags/Vaud.png" alt="Vaud" title="Vaud"></td><td>-</td><td class="numeric">33</td><td class="numeric">7:29</td><td class="numeric">50:11:35</td><td class="numeric">10:02:19</td></tr><tr><td class="rank numeric">12<span class="status-badge status-dnf">DNF</span></td><td>Touraine</td><td>Gabriel</td><td class="numeric"><span class="gender-badge gender-m">M</span></td><td><img class="flag" src="../flags/France.webp" alt="France" title="France"></td><td><img class="flag" src="../flags/Valais.png" alt="Valais" title="Valais"></td><td>-</td><td class="numeric">36</td><td class="numeric">7:29</td><td class="numeric">50:11:20</td><td class="numeric">10:02:16</td></tr><tr><td class="rank numeric">12<span class="status-badge status-dnf">DNF</span></td><td>Pourceau</td><td>Alexis</td><td class="numeric"><span class="gender-badge gender-m">M</span></td><td><img class="flag" src="../flags/France.webp" alt="France" title="France"></td><td><img class="flag" src="../flags/France.webp" alt="France" title="France"></td><td>ATH</td><td class="numeric">45</td><td class="numeric">7:45</td><td class="numeric">52:00:05</td><td class="numeric">10:24:01</td></tr><tr><td class="rank numeric">12<span class="status-badge status-dnf">DNF</span></td><td>Lebreton</td><td>Thomas</td><td class="numeric"><span class="gender-badge gender-m">M</span></td><td><img class="flag" src="../flags/France.webp" alt="France" title="France"></td><td><img class="flag" src="../flags/France.webp" alt="France" title="France"></td><td>-</td><td class="numeric">46</td><td class="numeric">7:48</td><td class="numeric">52:21:30</td><td class="numeric">10:28:18</td></tr><tr><td class="rank numeric">12<span class="status-badge status-dnf">DNF</span></td><td>Hauguel</td><td>Morgan</td><td class="numeric"><span class="gender-badge gender-m">M</span></td><td><img class="flag" src="../flags/France.webp" alt="France" title="France"></td><td><img class="flag" src="../flags/France.webp" alt="France" title="France"></td><td>-</td><td class="numeric">47</td><td class="numeric">7:17</td><td class="numeric">48:49:45</td><td class="numeric">09:45:57</td></tr><tr><td class="rank numeric">12<span class="status-badge status-dnf">DNF</span></td><td>Tercier</td><td>Leo</td><td class="numeric"><span class="gender-badge gender-m">M</span></td><td><img class="flag" src="../flags/Suisse.webp" alt="Suisse" title="Suisse"></td><td><img class="flag" src="../flags/Vaud.png" alt="Vaud" title="Vaud"></td><td>-</td><td class="numeric">72</td><td class="numeric">7:02</td><td class="numeric">47:10:45</td><td class="numeric">09:26:09</td></tr><tr><td class="rank numeric">12<span class="status-badge status-dnf">DNF</span></td><td>Porchet</td><td>Tao</td><td class="numeric"><span class="gender-badge gender-m">M</span></td><td><img class="flag" src="../flags/Suisse.webp" alt="Suisse" title="Suisse"></td><td><img class="flag" src="../flags/Vaud.png" alt="Vaud" title="Vaud"></td><td>-</td><td class="numeric">73</td><td class="numeric">7:02</td><td class="numeric">47:09:00</td><td class="numeric">09:25:48</td></tr><tr><td class="rank numeric">11<span class="status-badge status-dnf">DNF</span></td><td>Riquen</td><td>Joël</td><td class="numeric"><span class="gender-badge gender-m">M</span></td><td><img class="flag" src="../flags/Suisse.webp" alt="Suisse" title="Suisse"></td><td><img class="flag" src="../flags/Valais.png" alt="Valais" title="Valais"></td><td>Coin Running</td><td class="numeric">55</td><td class="numeric">7:13</td><td class="numeric">48:25:27</td><td class="numeric">08:52:40</td></tr><tr><td class="rank numeric">11<span class="status-badge status-dnf">DNF</span></td><td>Veillet</td><td>Julien</td><td class="numeric"><span class="gender-badge gender-m">M</span></td><td><img class="flag" src="../flags/Suisse.webp" alt="Suisse" title="Suisse"></td><td><img class="flag" src="../flags/Geneva.png" alt="Genève" title="Genève"></td><td>-</td><td class="numeric">83</td><td class="numeric">6:49</td><td class="numeric">45:40:55</td><td class="numeric">08:22:30</td></tr><tr><td class="rank numeric">10<span class="status-badge status-dnf">DNF</span></td><td>Guignard</td><td>Marion</td><td class="numeric"><span class="gender-badge gender-f">F</span></td><td><img class="flag" src="../flags/Suisse.webp" alt="Suisse" title="Suisse"></td><td><img class="flag" src="../flags/Vaud.png" alt="Vaud" title="Vaud"></td><td>Team Jorat Performance</td><td class="numeric">31</td><td class="numeric">7:30</td><td class="numeric">50:17:06</td><td class="numeric">08:22:51</td></tr><tr><td class="rank numeric">10<span class="status-badge status-dnf">DNF</span></td><td>Montanari</td><td>Thomas</td><td class="numeric"><span class="gender-badge gender-m">M</span></td><td><img class="flag" src="../flags/Suisse.webp" alt="Suisse" title="Suisse"></td><td><img class="flag" src="../flags/Valais.png" alt="Valais" title="Valais"></td><td>-</td><td class="numeric">43</td><td class="numeric">7:28</td><td class="numeric">50:03:12</td><td class="numeric">08:20:32</td></tr><tr><td class="rank numeric">10<span class="status-badge status-dnf">DNF</span></td><td>Garry</td><td>Jolan</td><td class="numeric"><span class="gender-badge gender-m">M</span></td><td><img class="flag" src="../flags/France.webp" alt="France" title="France"></td><td><img class="flag" src="../flags/France.webp" alt="France" title="France"></td><td>JSA</td><td class="numeric">48</td><td class="numeric">7:43</td><td class="numeric">51:45:12</td><td class="numeric">08:37:32</td></tr><tr><td class="rank numeric">10<span class="status-badge status-dnf">DNF</span></td><td>Geuther</td><td>Yannick</td><td class="numeric"><span class="gender-badge gender-m">M</span></td><td><img class="flag" src="../flags/Suisse.webp" alt="Suisse" title="Suisse"></td><td><img class="flag" src="../flags/Geneva.png" alt="Genève" title="Genève"></td><td>-</td><td class="numeric">51</td><td class="numeric">7:15</td><td class="numeric">48:35:36</td><td class="numeric">08:05:56</td></tr><tr><td class="rank numeric">10<span class="status-badge status-dnf">DNF</span></td><td>Cretton</td><td>Benoît</td><td class="numeric"><span class="gender-badge gender-m">M</span></td><td><img class="flag" src="../flags/Suisse.webp" alt="Suisse" title="Suisse"></td><td><img class="flag" src="../flags/Valais.png" alt="Valais" title="Valais"></td><td>-</td><td class="numeric">56</td><td class="numeric">7:04</td><td class="numeric">47:21:42</td><td class="numeric">07:53:37</td></tr><tr><td class="rank numeric">10<span class="status-badge status-dnf">DNF</span></td><td>Praz</td><td>Cédric</td><td class="numeric"><span class="gender-badge gender-m">M</span></td><td><img class="flag" src="../flags/Suisse.webp" alt="Suisse" title="Suisse"></td><td><img class="flag" src="../flags/Valais.png" alt="Valais" title="Valais"></td><td>-</td><td class="numeric">59</td><td class="numeric">7:30</td><td class="numeric">50:16:42</td><td class="numeric">08:22:47</td></tr><tr><td class="rank numeric">10<span class="status-badge status-dnf">DNF</span></td><td>Grosso</td><td>Claude</td><td class="numeric"><span class="gender-badge gender-m">M</span></td><td><img class="flag" src="../flags/Suisse.webp" alt="Suisse" title="Suisse"></td><td><img class="flag" src="../flags/Vaud.png" alt="Vaud" title="Vaud"></td><td>-</td><td class="numeric">61</td><td class="numeric">7:27</td><td class="numeric">49:56:00</td><td class="numeric">08:19:20</td></tr><tr><td class="rank numeric">10<span class="status-badge status-dnf">DNF</span></td><td>Declercq</td><td>Emérence</td><td class="numeric"><span class="gender-badge gender-f">F</span></td><td><img class="flag" src="../flags/Belgique.png" alt="Belgique" title="Belgique"></td><td><img class="flag" src="../flags/Vaud.png" alt="Vaud" title="Vaud"></td><td>Highly Optimistic Tourists</td><td class="numeric">66</td><td class="numeric">7:11</td><td class="numeric">48:11:24</td><td class="numeric">08:01:54</td></tr><tr><td class="rank numeric">10<span class="status-badge status-dnf">DNF</span></td><td>Eeckhout</td><td>Tanguy</td><td class="numeric"><span class="gender-badge gender-m">M</span></td><td><img class="flag" src="../flags/Suisse.webp" alt="Suisse" title="Suisse"></td><td><img class="flag" src="../flags/Vaud.png" alt="Vaud" title="Vaud"></td><td>-</td><td class="numeric">74</td><td class="numeric">6:58</td><td class="numeric">46:42:00</td><td class="numeric">07:47:00</td></tr><tr><td class="rank numeric">9<span class="status-badge status-dnf">DNF</span></td><td>Käppeli</td><td>Hugo</td><td class="numeric"><span class="gender-badge gender-m">M</span></td><td><img class="flag" src="../flags/Suisse.webp" alt="Suisse" title="Suisse"></td><td></td><td>-</td><td class="numeric">53</td><td class="numeric">7:24</td><td class="numeric">49:35:13</td><td class="numeric">07:26:17</td></tr><tr><td class="rank numeric">8<span class="status-badge status-dnf">DNF</span></td><td>Hartmuth</td><td>Desirée</td><td class="numeric"><span class="gender-badge gender-f">F</span></td><td><img class="flag" src="../flags/Suisse.webp" alt="Suisse" title="Suisse"></td><td><img class="flag" src="../flags/Valais.png" alt="Valais" title="Valais"></td><td>Nordlys Sport</td><td class="numeric">10</td><td class="numeric">7:23</td><td class="numeric">49:29:30</td><td class="numeric">06:35:56</td></tr><tr><td class="rank numeric">8<span class="status-badge status-dnf">DNF</span></td><td>Vouilloz</td><td>Raphaël</td><td class="numeric"><span class="gender-badge gender-m">M</span></td><td><img class="flag" src="../flags/Suisse.webp" alt="Suisse" title="Suisse"></td><td><img class="flag" src="../flags/Valais.png" alt="Valais" title="Valais"></td><td>Ça roule, ça rêve, c'est Nathan</td><td class="numeric">13</td><td class="numeric">7:43</td><td class="numeric">51:47:23</td><td class="numeric">06:54:19</td></tr><tr><td class="rank numeric">8<span class="status-badge status-dnf">DNF</span></td><td>Lima</td><td>Raphi</td><td class="numeric"><span class="gender-badge gender-m">M</span></td><td><img class="flag" src="../flags/Portugal.png" alt="Portugal" title="Portugal"></td><td><img class="flag" src="../flags/Valais.png" alt="Valais" title="Valais"></td><td>-</td><td class="numeric">32</td><td class="numeric">8:07</td><td class="numeric">54:28:08</td><td class="numeric">07:15:45</td></tr><tr><td class="rank numeric">8<span class="status-badge status-dnf">DNF</span></td><td>Hänggeli</td><td>Milo</td><td class="numeric"><span class="gender-badge gender-m">M</span></td><td><img class="flag" src="../flags/Suisse.webp" alt="Suisse" title="Suisse"></td><td><img class="flag" src="../flags/Fribourg.png" alt="Fribourg" title="Fribourg"></td><td>-</td><td class="numeric">40</td><td class="numeric">6:52</td><td class="numeric">46:05:00</td><td class="numeric">06:08:40</td></tr><tr><td class="rank numeric">8<span class="status-badge status-dnf">DNF</span></td><td>Geuther</td><td>Mathias</td><td class="numeric"><span class="gender-badge gender-m">M</span></td><td><img class="flag" src="../flags/Suisse.webp" alt="Suisse" title="Suisse"></td><td><img class="flag" src="../flags/Geneva.png" alt="Genève" title="Genève"></td><td>-</td><td class="numeric">52</td><td class="numeric">7:35</td><td class="numeric">50:54:00</td><td class="numeric">06:47:12</td></tr><tr><td class="rank numeric">8<span class="status-badge status-dnf">DNF</span></td><td>Declercq</td><td>Achille</td><td class="numeric"><span class="gender-badge gender-m">M</span></td><td><img class="flag" src="../flags/Belgique.png" alt="Belgique" title="Belgique"></td><td><img class="flag" src="../flags/Vaud.png" alt="Vaud" title="Vaud"></td><td>-</td><td class="numeric">67</td><td class="numeric">7:00</td><td class="numeric">46:56:53</td><td class="numeric">06:15:35</td></tr><tr><td class="rank numeric">8<span class="status-badge status-dnf">DNF</span></td><td>Savioz</td><td>Julien</td><td class="numeric"><span class="gender-badge gender-m">M</span></td><td><img class="flag" src="../flags/Suisse.webp" alt="Suisse" title="Suisse"></td><td><img class="flag" src="../flags/Valais.png" alt="Valais" title="Valais"></td><td>MRS</td><td class="numeric">77</td><td class="numeric">7:49</td><td class="numeric">52:27:15</td><td class="numeric">06:59:38</td></tr><tr><td class="rank numeric">8<span class="status-badge status-dnf">DNF</span></td><td>Millius</td><td>Nicolas</td><td class="numeric"><span class="gender-badge gender-m">M</span></td><td><img class="flag" src="../flags/Suisse.webp" alt="Suisse" title="Suisse"></td><td><img class="flag" src="../flags/Valais.png" alt="Valais" title="Valais"></td><td>Nordlys Running Team</td><td class="numeric">79</td><td class="numeric">7:23</td><td class="numeric">49:32:38</td><td class="numeric">06:36:21</td></tr><tr><td class="rank numeric">8<span class="status-badge status-dnf">DNF</span></td><td>Pellissier</td><td>Mathilde</td><td class="numeric"><span class="gender-badge gender-f">F</span></td><td><img class="flag" src="../flags/Suisse.webp" alt="Suisse" title="Suisse"></td><td><img class="flag" src="../flags/Valais.png" alt="Valais" title="Valais"></td><td>-</td><td class="numeric">88</td><td class="numeric">5:56</td><td class="numeric">39:49:45</td><td class="numeric">05:18:38</td></tr><tr><td class="rank numeric">7<span class="status-badge status-dnf">DNF</span></td><td>Beaud</td><td>Aurélien</td><td class="numeric"><span class="gender-badge gender-m">M</span></td><td><img class="flag" src="../flags/Suisse.webp" alt="Suisse" title="Suisse"></td><td><img class="flag" src="../flags/Fribourg.png" alt="Fribourg" title="Fribourg"></td><td>-</td><td class="numeric">38</td><td class="numeric">7:34</td><td class="numeric">50:46:51</td><td class="numeric">05:55:28</td></tr><tr><td class="rank numeric">7<span class="status-badge status-dnf">DNF</span></td><td>Barman</td><td>Gabriel</td><td class="numeric"><span class="gender-badge gender-m">M</span></td><td><img class="flag" src="../flags/Suisse.webp" alt="Suisse" title="Suisse"></td><td><img class="flag" src="../flags/Valais.png" alt="Valais" title="Valais"></td><td>-</td><td class="numeric">58</td><td class="numeric">7:13</td><td class="numeric">48:24:26</td><td class="numeric">05:38:51</td></tr><tr><td class="rank numeric">7<span class="status-badge status-dnf">DNF</span></td><td>Blanc</td><td>Antoine</td><td class="numeric"><span class="gender-badge gender-m">M</span></td><td><img class="flag" src="../flags/Suisse.webp" alt="Suisse" title="Suisse"></td><td><img class="flag" src="../flags/Valais.png" alt="Valais" title="Valais"></td><td>-</td><td class="numeric">68</td><td class="numeric">7:42</td><td class="numeric">51:35:26</td><td class="numeric">06:01:08</td></tr><tr><td class="rank numeric">7<span class="status-badge status-dnf">DNF</span></td><td>Vannay</td><td>Vincent</td><td class="numeric"><span class="gender-badge gender-m">M</span></td><td><img class="flag" src="../flags/Suisse.webp" alt="Suisse" title="Suisse"></td><td><img class="flag" src="../flags/Valais.png" alt="Valais" title="Valais"></td><td>-</td><td class="numeric">82</td><td class="numeric">7:12</td><td class="numeric">48:14:17</td><td class="numeric">05:37:40</td></tr><tr><td class="rank numeric">7<span class="status-badge status-dnf">DNF</span></td><td>Cabezas</td><td>Marine</td><td class="numeric"><span class="gender-badge gender-f">F</span></td><td><img class="flag" src="../flags/Suisse.webp" alt="Suisse" title="Suisse"></td><td><img class="flag" src="../flags/Geneva.png" alt="Genève" title="Genève"></td><td>-</td><td class="numeric">84</td><td class="numeric">7:09</td><td class="numeric">47:59:17</td><td class="numeric">05:35:55</td></tr><tr><td class="rank numeric">6<span class="status-badge status-dnf">DNF</span></td><td>Vogel</td><td>Isaac</td><td class="numeric"><span class="gender-badge gender-m">M</span></td><td><img class="flag" src="../flags/Suisse.webp" alt="Suisse" title="Suisse"></td><td><img class="flag" src="../flags/Valais.png" alt="Valais" title="Valais"></td><td>-</td><td class="numeric">22</td><td class="numeric">7:05</td><td class="numeric">47:30:00</td><td class="numeric">04:45:00</td></tr><tr><td class="rank numeric">6<span class="status-badge status-dnf">DNF</span></td><td>Blanc</td><td>Jérome</td><td class="numeric"><span class="gender-badge gender-m">M</span></td><td><img class="flag" src="../flags/Suisse.webp" alt="Suisse" title="Suisse"></td><td><img class="flag" src="../flags/Valais.png" alt="Valais" title="Valais"></td><td>-</td><td class="numeric">69</td><td class="numeric">7:36</td><td class="numeric">50:57:00</td><td class="numeric">05:05:42</td></tr><tr><td class="rank numeric">6<span class="status-badge status-dnf">DNF</span></td><td>Gay</td><td>Gabriel</td><td class="numeric"><span class="gender-badge gender-m">M</span></td><td><img class="flag" src="../flags/Suisse.webp" alt="Suisse" title="Suisse"></td><td><img class="flag" src="../flags/Valais.png" alt="Valais" title="Valais"></td><td>Le Gay-tto</td><td class="numeric">70</td><td class="numeric">6:56</td><td class="numeric">46:33:50</td><td class="numeric">04:39:23</td></tr><tr><td class="rank numeric">6<span class="status-badge status-dnf">DNF</span></td><td>Gay</td><td>Ludivine</td><td class="numeric"><span class="gender-badge gender-f">F</span></td><td><img class="flag" src="../flags/Suisse.webp" alt="Suisse" title="Suisse"></td><td><img class="flag" src="../flags/Valais.png" alt="Valais" title="Valais"></td><td>Le Gay-tto</td><td class="numeric">71</td><td class="numeric">6:57</td><td class="numeric">46:35:00</td><td class="numeric">04:39:30</td></tr><tr><td class="rank numeric">6<span class="status-badge status-dnf">DNF</span></td><td>Davis</td><td>Nathan</td><td class="numeric"><span class="gender-badge gender-m">M</span></td><td><img class="flag" src="../flags/Suisse.webp" alt="Suisse" title="Suisse"></td><td><img class="flag" src="../flags/Vaud.png" alt="Vaud" title="Vaud"></td><td>-</td><td class="numeric">78</td><td class="numeric">6:54</td><td class="numeric">46:15:10</td><td class="numeric">04:37:31</td></tr><tr><td class="rank numeric">6<span class="status-badge status-dnf">DNF</span></td><td>Amacker</td><td>Celine</td><td class="numeric"><span class="gender-badge gender-f">F</span></td><td><img class="flag" src="../flags/Suisse.webp" alt="Suisse" title="Suisse"></td><td><img class="flag" src="../flags/Valais.png" alt="Valais" title="Valais"></td><td>-</td><td class="numeric">85</td><td class="numeric">7:18</td><td class="numeric">48:59:10</td><td class="numeric">04:53:55</td></tr><tr><td class="rank numeric">6<span class="status-badge status-dnf">DNF</span></td><td>Crettenand</td><td>Yannick</td><td class="numeric"><span class="gender-badge gender-m">M</span></td><td><img class="flag" src="../flags/Suisse.webp" alt="Suisse" title="Suisse"></td><td><img class="flag" src="../flags/Valais.png" alt="Valais" title="Valais"></td><td>-</td><td class="numeric">86</td><td class="numeric">7:18</td><td class="numeric">49:00:20</td><td class="numeric">04:54:02</td></tr><tr><td class="rank numeric">5<span class="status-badge status-dnf">DNF</span></td><td>Magnin</td><td>Gabrielle</td><td class="numeric"><span class="gender-badge gender-f">F</span></td><td><img class="flag" src="../flags/Suisse.webp" alt="Suisse" title="Suisse"></td><td><img class="flag" src="../flags/Vaud.png" alt="Vaud" title="Vaud"></td><td>-</td><td class="numeric">34</td><td class="numeric">7:52</td><td class="numeric">52:47:48</td><td class="numeric">04:23:59</td></tr><tr><td class="rank numeric">5<span class="status-badge status-dnf">DNF</span></td><td>Kaech</td><td>Paul</td><td class="numeric"><span class="gender-badge gender-m">M</span></td><td><img class="flag" src="../flags/Suisse.webp" alt="Suisse" title="Suisse"></td><td><img class="flag" src="../flags/Vaud.png" alt="Vaud" title="Vaud"></td><td>Cyclomaniaque</td><td class="numeric">80</td><td class="numeric">7:52</td><td class="numeric">52:48:12</td><td class="numeric">04:24:01</td></tr><tr><td class="rank numeric">4<span class="status-badge status-dnf">DNF</span></td><td>Farquet</td><td>Mathieu</td><td class="numeric"><span class="gender-badge gender-m">M</span></td><td><img class="flag" src="../flags/Suisse.webp" alt="Suisse" title="Suisse"></td><td><img class="flag" src="../flags/Valais.png" alt="Valais" title="Valais"></td><td>Ski-Club Pierre à voir / Levron</td><td class="numeric">57</td><td class="numeric">7:32</td><td class="numeric">50:28:15</td><td class="numeric">03:21:53</td></tr><tr><td class="rank numeric">0<span class="status-badge status-dns">DNS</span></td><td>Thiery</td><td>Elie</td><td class="numeric"><span class="gender-badge gender-m">M</span></td><td><img class="flag" src="../flags/France.webp" alt="France" title="France"></td><td><img class="flag" src="../flags/Vaud.png" alt="Vaud" title="Vaud"></td><td>Team Utli</td><td class="numeric">8</td><td class="numeric">-</td><td class="numeric">-</td><td class="numeric">-</td></tr><tr><td class="rank numeric">0<span class="status-badge status-dns">DNS</span></td><td>Rouiller</td><td>Nathan</td><td class="numeric"><span class="gender-badge gender-m">M</span></td><td><img class="flag" src="../flags/Suisse.webp" alt="Suisse" title="Suisse"></td><td><img class="flag" src="../flags/Vaud.png" alt="Vaud" title="Vaud"></td><td>-</td><td class="numeric">21</td><td class="numeric">-</td><td class="numeric">-</td><td class="numeric">-</td></tr><tr><td class="rank numeric">0<span class="status-badge status-dns">DNS</span></td><td>Granger</td><td>Dylan</td><td class="numeric"><span class="gender-badge gender-m">M</span></td><td><img class="flag" src="../flags/Suisse.webp" alt="Suisse" title="Suisse"></td><td><img class="flag" src="../flags/Valais.png" alt="Valais" title="Valais"></td><td>-</td><td class="numeric">27</td><td class="numeric">-</td><td class="numeric">-</td><td class="numeric">-</td></tr><tr><td class="rank numeric">0<span class="status-badge status-dns">DNS</span></td><td>Tornay</td><td>Camille</td><td class="numeric"><span class="gender-badge gender-m">M</span></td><td><img class="flag" src="../flags/Suisse.webp" alt="Suisse" title="Suisse"></td><td><img class="flag" src="../flags/Fribourg.png" alt="Fribourg" title="Fribourg"></td><td>-</td><td class="numeric">39</td><td class="numeric">-</td><td class="numeric">-</td><td class="numeric">-</td></tr><tr><td class="rank numeric">0<span class="status-badge status-dns">DNS</span></td><td>Dack</td><td>Jonathan</td><td class="numeric"><span class="gender-badge gender-m">M</span></td><td><img class="flag" src="../flags/Royaume-Uni.png" alt="Royaume-Uni" title="Royaume-Uni"></td><td><img class="flag" src="../flags/Lucerne.png" alt="Lucerne" title="Lucerne"></td><td>-</td><td class="numeric">44</td><td class="numeric">-</td><td class="numeric">-</td><td class="numeric">-</td></tr><tr><td class="rank numeric">0<span class="status-badge status-dns">DNS</span></td><td>Garcia</td><td>Eléonore</td><td class="numeric"><span class="gender-badge gender-f">F</span></td><td><img class="flag" src="../flags/Suisse.webp" alt="Suisse" title="Suisse"></td><td><img class="flag" src="../flags/Valais.png" alt="Valais" title="Valais"></td><td>-</td><td class="numeric">54</td><td class="numeric">-</td><td class="numeric">-</td><td class="numeric">-</td></tr><tr><td class="rank numeric">0<span class="status-badge status-dns">DNS</span></td><td>Scire</td><td>Michael</td><td class="numeric"><span class="gender-badge gender-m">M</span></td><td><img class="flag" src="../flags/Suisse.webp" alt="Suisse" title="Suisse"></td><td><img class="flag" src="../flags/Berne.png" alt="Berne" title="Berne"></td><td>-</td><td class="numeric">62</td><td class="numeric">-</td><td class="numeric">-</td><td class="numeric">-</td></tr><tr><td class="rank numeric">0<span class="status-badge status-dns">DNS</span></td><td></td><td></td><td class="numeric">-</td><td></td><td></td><td>-</td><td class="numeric">64</td><td class="numeric">-</td><td class="numeric">-</td><td class="numeric">-</td></tr><tr><td class="rank numeric">0<span class="status-badge status-dns">DNS</span></td><td>Pytel</td><td>Stanislas</td><td class="numeric"><span class="gender-badge gender-m">M</span></td><td><img class="flag" src="../flags/Suisse.webp" alt="Suisse" title="Suisse"></td><td><img class="flag" src="../flags/Vaud.png" alt="Vaud" title="Vaud"></td><td>-</td><td class="numeric">76</td><td class="numeric">-</td><td class="numeric">-</td><td class="numeric">-</td></tr></tbody>
                 </table>
-              </div>
-              <h2 class="section-title">Statistiques de l'édition</h2>
-              <div class="facilities-grid" aria-live="polite">
-                <div class="facility-item">
-                  <i class="fa-solid fa-clock" style="color: orange" aria-hidden="true"></i>
-                  <div class="facility-text">
-                    <strong>Durée totale</strong>
-                    <p id="stat-infinity-duration">0 heures</p>
-                  </div>
-                </div>
-                <div class="facility-item">
-                  <i class="fa-solid fa-route" style="color: orange" aria-hidden="true"></i>
-                  <div class="facility-text">
-                    <strong>Distance cumulée</strong>
-                    <p id="stat-infinity-distance">0.00 km</p>
-                  </div>
-                </div>
-              </div>
-              <h3 class="section-subtitle">
-                Répartition des coureurs par boucle complétée
-              </h3>
-              <div class="chart-container">
-                <canvas id="infinity-laps-chart"></canvas>
               </div>
           </div>
 
           <div class="info-section explorer-theme">
               <h2 class="section-title">
                 <span>EXPLORER</span>
-                <span id="explorer-live-badge" class="race-live-badge">LIVE</span>
               </h2>
               <p class="section-text">
                 Backyard Ultra Valais 2026 - Edition Autumn
@@ -457,50 +475,22 @@
                 <table aria-live="polite">
                   <thead>
                     <tr>
-                      <th>Tour</th>
-                      <th>Dossard</th>
-                      <th>Prénom</th>
+                      <th>Boucle</th>
                       <th>Nom</th>
-                      <th>Sexe</th>
-                      <th>Temps moyen</th>
-                      <th>Temps total</th>
-                      <th>Club</th>
+                      <th>Prénom</th>
+                      <th>Genre</th>
                       <th>Nationalité</th>
-                      <th>Résidence</th>
+                      <th>R&eacute;sidence</th>
+                      <th>Club</th>
+                      <th>Dossard</th>
+                      <th>Allure<small>(min/km)</small></th>
+                      <th>Temps moyen<small>(hh:mm:ss)</small></th>
+                      <th>Temps total<small>(hh:mm:ss)</small></th>
                     </tr>
                   </thead>
-                  <tbody id="liveboard-explorer-body">
-                    <tr>
-                      <td class="empty" colspan="10">
-                        Chargement des participants...
-                      </td>
-                    </tr>
-                  </tbody>
+                  <tbody id="liveboard-explorer-body"><tr><td class="rank numeric">7<span class="status-badge status-finisher">FINISHER</span></td><td>Zurczak</td><td>Adrian</td><td class="numeric"><span class="gender-badge gender-m">M</span></td><td><img class="flag" src="../flags/Pologne.png" alt="Pologne" title="Pologne"></td><td><img class="flag" src="../flags/Valais.png" alt="Valais" title="Valais"></td><td>-</td><td class="numeric">102</td><td class="numeric">6:53</td><td class="numeric">46:10:17</td><td class="numeric">05:23:12</td></tr><tr><td class="rank numeric">7<span class="status-badge status-finisher">FINISHER</span></td><td>Morard</td><td>Antoine</td><td class="numeric"><span class="gender-badge gender-m">M</span></td><td><img class="flag" src="../flags/Suisse.webp" alt="Suisse" title="Suisse"></td><td><img class="flag" src="../flags/Valais.png" alt="Valais" title="Valais"></td><td>-</td><td class="numeric">106</td><td class="numeric">6:34</td><td class="numeric">44:03:43</td><td class="numeric">05:08:26</td></tr><tr><td class="rank numeric">7<span class="status-badge status-finisher">FINISHER</span></td><td>Tinguely</td><td>Leo</td><td class="numeric"><span class="gender-badge gender-m">M</span></td><td><img class="flag" src="../flags/Suisse.webp" alt="Suisse" title="Suisse"></td><td><img class="flag" src="../flags/Fribourg.png" alt="Fribourg" title="Fribourg"></td><td>-</td><td class="numeric">108</td><td class="numeric">6:46</td><td class="numeric">45:20:26</td><td class="numeric">05:17:23</td></tr><tr><td class="rank numeric">7<span class="status-badge status-finisher">FINISHER</span></td><td>Favre</td><td>Sylvain</td><td class="numeric"><span class="gender-badge gender-m">M</span></td><td><img class="flag" src="../flags/Suisse.webp" alt="Suisse" title="Suisse"></td><td><img class="flag" src="../flags/Vaud.png" alt="Vaud" title="Vaud"></td><td>OQ Jeanine</td><td class="numeric">109</td><td class="numeric">6:25</td><td class="numeric">43:02:09</td><td class="numeric">05:01:15</td></tr><tr><td class="rank numeric">7<span class="status-badge status-finisher">FINISHER</span></td><td>Pauli</td><td>Jean</td><td class="numeric"><span class="gender-badge gender-m">M</span></td><td><img class="flag" src="../flags/Suisse.webp" alt="Suisse" title="Suisse"></td><td><img class="flag" src="../flags/Vaud.png" alt="Vaud" title="Vaud"></td><td>OQ Jeanine</td><td class="numeric">110</td><td class="numeric">6:39</td><td class="numeric">44:39:34</td><td class="numeric">05:12:37</td></tr><tr><td class="rank numeric">7<span class="status-badge status-finisher">FINISHER</span></td><td>Di paola</td><td>Noa</td><td class="numeric"><span class="gender-badge gender-m">M</span></td><td><img class="flag" src="../flags/Suisse.webp" alt="Suisse" title="Suisse"></td><td><img class="flag" src="../flags/Vaud.png" alt="Vaud" title="Vaud"></td><td>OQ Jeanine</td><td class="numeric">111</td><td class="numeric">6:15</td><td class="numeric">41:58:43</td><td class="numeric">04:53:51</td></tr><tr><td class="rank numeric">7<span class="status-badge status-finisher">FINISHER</span></td><td>Fracheboud</td><td>Alex</td><td class="numeric"><span class="gender-badge gender-m">M</span></td><td><img class="flag" src="../flags/Suisse.webp" alt="Suisse" title="Suisse"></td><td><img class="flag" src="../flags/Vaud.png" alt="Vaud" title="Vaud"></td><td>OQ Jeanine</td><td class="numeric">112</td><td class="numeric">6:20</td><td class="numeric">42:25:26</td><td class="numeric">04:56:58</td></tr><tr><td class="rank numeric">7<span class="status-badge status-finisher">FINISHER</span></td><td>Dubois</td><td>Jonah</td><td class="numeric"><span class="gender-badge gender-m">M</span></td><td><img class="flag" src="../flags/Suisse.webp" alt="Suisse" title="Suisse"></td><td><img class="flag" src="../flags/Vaud.png" alt="Vaud" title="Vaud"></td><td>OQ Jeanine</td><td class="numeric">113</td><td class="numeric">6:50</td><td class="numeric">45:49:34</td><td class="numeric">05:20:47</td></tr><tr><td class="rank numeric">7<span class="status-badge status-finisher">FINISHER</span></td><td>Balmer</td><td>Marie</td><td class="numeric"><span class="gender-badge gender-f">F</span></td><td><img class="flag" src="../flags/Suisse.webp" alt="Suisse" title="Suisse"></td><td><img class="flag" src="../flags/Vaud.png" alt="Vaud" title="Vaud"></td><td>OQ Jeanine</td><td class="numeric">114</td><td class="numeric">7:44</td><td class="numeric">51:50:17</td><td class="numeric">06:02:52</td></tr><tr><td class="rank numeric">7<span class="status-badge status-finisher">FINISHER</span></td><td>Senn</td><td>Ambre</td><td class="numeric"><span class="gender-badge gender-f">F</span></td><td><img class="flag" src="../flags/Suisse.webp" alt="Suisse" title="Suisse"></td><td><img class="flag" src="../flags/Fribourg.png" alt="Fribourg" title="Fribourg"></td><td>OQ Jeanine</td><td class="numeric">115</td><td class="numeric">7:44</td><td class="numeric">51:52:26</td><td class="numeric">06:03:07</td></tr><tr><td class="rank numeric">7<span class="status-badge status-finisher">FINISHER</span></td><td>Baur</td><td>Sarah</td><td class="numeric"><span class="gender-badge gender-m">M</span></td><td><img class="flag" src="../flags/Suisse.webp" alt="Suisse" title="Suisse"></td><td><img class="flag" src="../flags/Vaud.png" alt="Vaud" title="Vaud"></td><td>OQ Jeanine</td><td class="numeric">116</td><td class="numeric">6:46</td><td class="numeric">45:25:34</td><td class="numeric">05:17:59</td></tr><tr><td class="rank numeric">7<span class="status-badge status-finisher">FINISHER</span></td><td>Walther</td><td>Tiffany</td><td class="numeric"><span class="gender-badge gender-f">F</span></td><td><img class="flag" src="../flags/Suisse.webp" alt="Suisse" title="Suisse"></td><td><img class="flag" src="../flags/Vaud.png" alt="Vaud" title="Vaud"></td><td>-</td><td class="numeric">119</td><td class="numeric">6:21</td><td class="numeric">42:36:51</td><td class="numeric">04:58:18</td></tr><tr><td class="rank numeric">7<span class="status-badge status-finisher">FINISHER</span></td><td>Germanier</td><td>Loïc</td><td class="numeric"><span class="gender-badge gender-m">M</span></td><td><img class="flag" src="../flags/Suisse.webp" alt="Suisse" title="Suisse"></td><td><img class="flag" src="../flags/Valais.png" alt="Valais" title="Valais"></td><td>-</td><td class="numeric">122</td><td class="numeric">6:38</td><td class="numeric">44:32:34</td><td class="numeric">05:11:48</td></tr><tr><td class="rank numeric">7<span class="status-badge status-finisher">FINISHER</span></td><td>Delaloye</td><td>Pauline</td><td class="numeric"><span class="gender-badge gender-f">F</span></td><td><img class="flag" src="../flags/Suisse.webp" alt="Suisse" title="Suisse"></td><td><img class="flag" src="../flags/Valais.png" alt="Valais" title="Valais"></td><td>-</td><td class="numeric">126</td><td class="numeric">7:46</td><td class="numeric">52:06:43</td><td class="numeric">06:04:47</td></tr><tr><td class="rank numeric">7<span class="status-badge status-finisher">FINISHER</span></td><td>Wiszniak</td><td>Gabriel</td><td class="numeric"><span class="gender-badge gender-m">M</span></td><td><img class="flag" src="../flags/Suisse.webp" alt="Suisse" title="Suisse"></td><td><img class="flag" src="../flags/Vaud.png" alt="Vaud" title="Vaud"></td><td>-</td><td class="numeric">127</td><td class="numeric">7:20</td><td class="numeric">49:10:43</td><td class="numeric">05:44:15</td></tr><tr><td class="rank numeric">7<span class="status-badge status-finisher">FINISHER</span></td><td>Bizet</td><td>Baptiste</td><td class="numeric"><span class="gender-badge gender-m">M</span></td><td><img class="flag" src="../flags/France.webp" alt="France" title="France"></td><td><img class="flag" src="../flags/Vaud.png" alt="Vaud" title="Vaud"></td><td>-</td><td class="numeric">129</td><td class="numeric">6:43</td><td class="numeric">45:05:34</td><td class="numeric">05:15:39</td></tr><tr><td class="rank numeric">7<span class="status-badge status-finisher">FINISHER</span></td><td>Torrent</td><td>Quentin</td><td class="numeric"><span class="gender-badge gender-m">M</span></td><td><img class="flag" src="../flags/Suisse.webp" alt="Suisse" title="Suisse"></td><td><img class="flag" src="../flags/Valais.png" alt="Valais" title="Valais"></td><td>-</td><td class="numeric">130</td><td class="numeric">5:34</td><td class="numeric">37:20:51</td><td class="numeric">04:21:26</td></tr><tr><td class="rank numeric">7<span class="status-badge status-finisher">FINISHER</span></td><td>Pandraud</td><td>Alice</td><td class="numeric"><span class="gender-badge gender-f">F</span></td><td><img class="flag" src="../flags/France.webp" alt="France" title="France"></td><td><img class="flag" src="../flags/Valais.png" alt="Valais" title="Valais"></td><td>-</td><td class="numeric">131</td><td class="numeric">7:25</td><td class="numeric">49:43:51</td><td class="numeric">05:48:07</td></tr><tr><td class="rank numeric">7<span class="status-badge status-finisher">FINISHER</span></td><td>Illi</td><td>Yannick</td><td class="numeric"><span class="gender-badge gender-m">M</span></td><td><img class="flag" src="../flags/Suisse.webp" alt="Suisse" title="Suisse"></td><td><img class="flag" src="../flags/Valais.png" alt="Valais" title="Valais"></td><td>Fanny Run Club</td><td class="numeric">132</td><td class="numeric">7:51</td><td class="numeric">52:40:09</td><td class="numeric">06:08:41</td></tr><tr><td class="rank numeric">7<span class="status-badge status-finisher">FINISHER</span></td><td>Dunand</td><td>Matys</td><td class="numeric"><span class="gender-badge gender-m">M</span></td><td><img class="flag" src="../flags/Suisse.webp" alt="Suisse" title="Suisse"></td><td><img class="flag" src="../flags/Vaud.png" alt="Vaud" title="Vaud"></td><td>-</td><td class="numeric">134</td><td class="numeric">7:22</td><td class="numeric">49:27:34</td><td class="numeric">05:46:13</td></tr><tr><td class="rank numeric">7<span class="status-badge status-finisher">FINISHER</span></td><td>Couto</td><td>David</td><td class="numeric"><span class="gender-badge gender-m">M</span></td><td><img class="flag" src="../flags/Portugal.png" alt="Portugal" title="Portugal"></td><td><img class="flag" src="../flags/Valais.png" alt="Valais" title="Valais"></td><td>-</td><td class="numeric">139</td><td class="numeric">6:55</td><td class="numeric">46:23:00</td><td class="numeric">05:24:41</td></tr><tr><td class="rank numeric">7<span class="status-badge status-finisher">FINISHER</span></td><td>Jacobs</td><td>Arthur</td><td class="numeric"><span class="gender-badge gender-m">M</span></td><td><img class="flag" src="../flags/France.webp" alt="France" title="France"></td><td><img class="flag" src="../flags/Vaud.png" alt="Vaud" title="Vaud"></td><td>-</td><td class="numeric">143</td><td class="numeric">7:17</td><td class="numeric">48:53:09</td><td class="numeric">05:42:12</td></tr><tr><td class="rank numeric">7<span class="status-badge status-finisher">FINISHER</span></td><td>Delaloye</td><td>Nolan</td><td class="numeric"><span class="gender-badge gender-m">M</span></td><td><img class="flag" src="../flags/Suisse.webp" alt="Suisse" title="Suisse"></td><td><img class="flag" src="../flags/Valais.png" alt="Valais" title="Valais"></td><td>-</td><td class="numeric">144</td><td class="numeric">6:14</td><td class="numeric">41:46:51</td><td class="numeric">04:52:28</td></tr><tr><td class="rank numeric">7<span class="status-badge status-finisher">FINISHER</span></td><td>Klein</td><td>Wilfried</td><td class="numeric"><span class="gender-badge gender-m">M</span></td><td><img class="flag" src="../flags/France.webp" alt="France" title="France"></td><td><img class="flag" src="../flags/Valais.png" alt="Valais" title="Valais"></td><td>-</td><td class="numeric">146</td><td class="numeric">5:05</td><td class="numeric">34:04:26</td><td class="numeric">03:58:31</td></tr><tr><td class="rank numeric">7<span class="status-badge status-finisher">FINISHER</span></td><td>Suter</td><td>Krystel</td><td class="numeric"><span class="gender-badge gender-f">F</span></td><td><img class="flag" src="../flags/Suisse.webp" alt="Suisse" title="Suisse"></td><td><img class="flag" src="../flags/Valais.png" alt="Valais" title="Valais"></td><td>BMX Club Chablais</td><td class="numeric">149</td><td class="numeric">5:50</td><td class="numeric">39:07:34</td><td class="numeric">04:33:53</td></tr><tr><td class="rank numeric">7<span class="status-badge status-finisher">FINISHER</span></td><td>Delaloye</td><td>Gaelle</td><td class="numeric"><span class="gender-badge gender-f">F</span></td><td><img class="flag" src="../flags/Suisse.webp" alt="Suisse" title="Suisse"></td><td><img class="flag" src="../flags/Vaud.png" alt="Vaud" title="Vaud"></td><td>-</td><td class="numeric">150</td><td class="numeric">5:46</td><td class="numeric">38:42:17</td><td class="numeric">04:30:56</td></tr><tr><td class="rank numeric">7<span class="status-badge status-finisher">FINISHER</span></td><td>Debons</td><td>Martin</td><td class="numeric"><span class="gender-badge gender-m">M</span></td><td><img class="flag" src="../flags/Suisse.webp" alt="Suisse" title="Suisse"></td><td><img class="flag" src="../flags/Valais.png" alt="Valais" title="Valais"></td><td>-</td><td class="numeric">152</td><td class="numeric">7:03</td><td class="numeric">47:19:00</td><td class="numeric">05:31:13</td></tr><tr><td class="rank numeric">5<span class="status-badge status-dnf">DNF</span></td><td>Constantin</td><td>Bérénice</td><td class="numeric"><span class="gender-badge gender-f">F</span></td><td><img class="flag" src="../flags/Suisse.webp" alt="Suisse" title="Suisse"></td><td><img class="flag" src="../flags/Valais.png" alt="Valais" title="Valais"></td><td>-</td><td class="numeric">123</td><td class="numeric">7:23</td><td class="numeric">49:28:00</td><td class="numeric">04:07:20</td></tr><tr><td class="rank numeric">5<span class="status-badge status-dnf">DNF</span></td><td>Kalandranis</td><td>Nicolas</td><td class="numeric"><span class="gender-badge gender-m">M</span></td><td><img class="flag" src="../flags/Suisse.webp" alt="Suisse" title="Suisse"></td><td><img class="flag" src="../flags/Valais.png" alt="Valais" title="Valais"></td><td>-</td><td class="numeric">124</td><td class="numeric">7:17</td><td class="numeric">48:51:00</td><td class="numeric">04:04:15</td></tr><tr><td class="rank numeric">5<span class="status-badge status-dnf">DNF</span></td><td>Fumex Claudet</td><td>Lino</td><td class="numeric"><span class="gender-badge gender-m">M</span></td><td><img class="flag" src="../flags/France.webp" alt="France" title="France"></td><td><img class="flag" src="../flags/France.webp" alt="France" title="France"></td><td>-</td><td class="numeric">140</td><td class="numeric">5:57</td><td class="numeric">39:54:12</td><td class="numeric">03:19:31</td></tr><tr><td class="rank numeric">5<span class="status-badge status-dnf">DNF</span></td><td>Alvino-Démolis</td><td>Erine</td><td class="numeric"><span class="gender-badge gender-f">F</span></td><td><img class="flag" src="../flags/France.webp" alt="France" title="France"></td><td><img class="flag" src="../flags/Vaud.png" alt="Vaud" title="Vaud"></td><td>-</td><td class="numeric">142</td><td class="numeric">7:02</td><td class="numeric">47:13:36</td><td class="numeric">03:56:08</td></tr><tr><td class="rank numeric">5<span class="status-badge status-dnf">DNF</span></td><td>Jaques</td><td>Morgane</td><td class="numeric"><span class="gender-badge gender-f">F</span></td><td><img class="flag" src="../flags/Suisse.webp" alt="Suisse" title="Suisse"></td><td><img class="flag" src="../flags/Vaud.png" alt="Vaud" title="Vaud"></td><td>-</td><td class="numeric">151</td><td class="numeric">7:19</td><td class="numeric">49:04:48</td><td class="numeric">04:05:24</td></tr><tr><td class="rank numeric">4<span class="status-badge status-dnf">DNF</span></td><td>Wannebroucq</td><td>Quentin</td><td class="numeric"><span class="gender-badge gender-m">M</span></td><td><img class="flag" src="../flags/Suisse.webp" alt="Suisse" title="Suisse"></td><td><img class="flag" src="../flags/Valais.png" alt="Valais" title="Valais"></td><td>-</td><td class="numeric">101</td><td class="numeric">6:34</td><td class="numeric">44:01:30</td><td class="numeric">02:56:06</td></tr><tr><td class="rank numeric">4<span class="status-badge status-dnf">DNF</span></td><td>Kuster</td><td>Axelle</td><td class="numeric"><span class="gender-badge gender-f">F</span></td><td><img class="flag" src="../flags/Suisse.webp" alt="Suisse" title="Suisse"></td><td><img class="flag" src="../flags/Valais.png" alt="Valais" title="Valais"></td><td>-</td><td class="numeric">104</td><td class="numeric">6:51</td><td class="numeric">45:59:00</td><td class="numeric">03:03:56</td></tr><tr><td class="rank numeric">4<span class="status-badge status-dnf">DNF</span></td><td>Andrey</td><td>Fanny</td><td class="numeric"><span class="gender-badge gender-f">F</span></td><td><img class="flag" src="../flags/Suisse.webp" alt="Suisse" title="Suisse"></td><td><img class="flag" src="../flags/Vaud.png" alt="Vaud" title="Vaud"></td><td>Fanny Run Club</td><td class="numeric">133</td><td class="numeric">7:40</td><td class="numeric">51:22:15</td><td class="numeric">03:25:29</td></tr><tr><td class="rank numeric">4<span class="status-badge status-dnf">DNF</span></td><td>Racle</td><td>Adeline</td><td class="numeric"><span class="gender-badge gender-f">F</span></td><td><img class="flag" src="../flags/France.webp" alt="France" title="France"></td><td><img class="flag" src="../flags/France.webp" alt="France" title="France"></td><td>-</td><td class="numeric">138</td><td class="numeric">7:40</td><td class="numeric">51:26:00</td><td class="numeric">03:25:44</td></tr><tr><td class="rank numeric">3<span class="status-badge status-dnf">DNF</span></td><td>Kuster</td><td>Daphné</td><td class="numeric"><span class="gender-badge gender-f">F</span></td><td><img class="flag" src="../flags/Suisse.webp" alt="Suisse" title="Suisse"></td><td><img class="flag" src="../flags/Valais.png" alt="Valais" title="Valais"></td><td>-</td><td class="numeric">105</td><td class="numeric">6:59</td><td class="numeric">46:49:40</td><td class="numeric">02:20:29</td></tr><tr><td class="rank numeric">3<span class="status-badge status-dnf">DNF</span></td><td>Bertschy</td><td>Joan</td><td class="numeric"><span class="gender-badge gender-m">M</span></td><td><img class="flag" src="../flags/Suisse.webp" alt="Suisse" title="Suisse"></td><td><img class="flag" src="../flags/Fribourg.png" alt="Fribourg" title="Fribourg"></td><td>-</td><td class="numeric">107</td><td class="numeric">7:54</td><td class="numeric">52:59:40</td><td class="numeric">02:38:59</td></tr><tr><td class="rank numeric">3<span class="status-badge status-dnf">DNF</span></td><td>Duay</td><td>Fabrice</td><td class="numeric"><span class="gender-badge gender-m">M</span></td><td><img class="flag" src="../flags/Suisse.webp" alt="Suisse" title="Suisse"></td><td><img class="flag" src="../flags/Valais.png" alt="Valais" title="Valais"></td><td>-</td><td class="numeric">136</td><td class="numeric">7:30</td><td class="numeric">50:21:40</td><td class="numeric">02:31:05</td></tr><tr><td class="rank numeric">3<span class="status-badge status-dnf">DNF</span></td><td>Duay</td><td>Pascaline</td><td class="numeric"><span class="gender-badge gender-f">F</span></td><td><img class="flag" src="../flags/Suisse.webp" alt="Suisse" title="Suisse"></td><td><img class="flag" src="../flags/Valais.png" alt="Valais" title="Valais"></td><td>-</td><td class="numeric">137</td><td class="numeric">7:22</td><td class="numeric">49:21:40</td><td class="numeric">02:28:05</td></tr><tr><td class="rank numeric">3<span class="status-badge status-dnf">DNF</span></td><td></td><td></td><td class="numeric">-</td><td></td><td></td><td>-</td><td class="numeric">153</td><td class="numeric">7:43</td><td class="numeric">51:48:00</td><td class="numeric">02:35:24</td></tr><tr><td class="rank numeric">0<span class="status-badge status-dnf">DNF</span></td><td>Cornut</td><td>Philippe</td><td class="numeric"><span class="gender-badge gender-m">M</span></td><td><img class="flag" src="../flags/France.webp" alt="France" title="France"></td><td><img class="flag" src="../flags/Valais.png" alt="Valais" title="Valais"></td><td>-</td><td class="numeric">103</td><td class="numeric">-</td><td class="numeric">-</td><td class="numeric">00:00:00</td></tr><tr><td class="rank numeric">0<span class="status-badge status-dnf">DNF</span></td><td>Kaba</td><td>Ludovic</td><td class="numeric"><span class="gender-badge gender-m">M</span></td><td><img class="flag" src="../flags/Suisse.webp" alt="Suisse" title="Suisse"></td><td><img class="flag" src="../flags/Vaud.png" alt="Vaud" title="Vaud"></td><td>OQ Jeanine</td><td class="numeric">117</td><td class="numeric">-</td><td class="numeric">-</td><td class="numeric">00:00:00</td></tr><tr><td class="rank numeric">0<span class="status-badge status-dnf">DNF</span></td><td>Desarzens</td><td>Alan</td><td class="numeric"><span class="gender-badge gender-m">M</span></td><td><img class="flag" src="../flags/Suisse.webp" alt="Suisse" title="Suisse"></td><td><img class="flag" src="../flags/Vaud.png" alt="Vaud" title="Vaud"></td><td>OQ Jeanine / Buckfast Running Club</td><td class="numeric">118</td><td class="numeric">-</td><td class="numeric">-</td><td class="numeric">00:00:00</td></tr><tr><td class="rank numeric">0<span class="status-badge status-dnf">DNF</span></td><td>Maye</td><td>Tristan</td><td class="numeric"><span class="gender-badge gender-m">M</span></td><td><img class="flag" src="../flags/Suisse.webp" alt="Suisse" title="Suisse"></td><td><img class="flag" src="../flags/Valais.png" alt="Valais" title="Valais"></td><td>-</td><td class="numeric">120</td><td class="numeric">-</td><td class="numeric">-</td><td class="numeric">00:00:00</td></tr><tr><td class="rank numeric">0<span class="status-badge status-dnf">DNF</span></td><td>Petitpierre</td><td>Damien</td><td class="numeric"><span class="gender-badge gender-m">M</span></td><td><img class="flag" src="../flags/Suisse.webp" alt="Suisse" title="Suisse"></td><td><img class="flag" src="../flags/Valais.png" alt="Valais" title="Valais"></td><td>-</td><td class="numeric">135</td><td class="numeric">-</td><td class="numeric">-</td><td class="numeric">00:00:00</td></tr><tr><td class="rank numeric">0<span class="status-badge status-dnf">DNF</span></td><td>Pierre</td><td>Clara</td><td class="numeric"><span class="gender-badge gender-f">F</span></td><td><img class="flag" src="../flags/Belgique.png" alt="Belgique" title="Belgique"></td><td><img class="flag" src="../flags/Belgique.png" alt="Belgique" title="Belgique"></td><td>-</td><td class="numeric">145</td><td class="numeric">-</td><td class="numeric">-</td><td class="numeric">00:00:00</td></tr><tr><td class="rank numeric">0<span class="status-badge status-dnf">DNF</span></td><td>Perseghini</td><td>Axel</td><td class="numeric"><span class="gender-badge gender-m">M</span></td><td><img class="flag" src="../flags/Suisse.webp" alt="Suisse" title="Suisse"></td><td><img class="flag" src="../flags/Fribourg.png" alt="Fribourg" title="Fribourg"></td><td>-</td><td class="numeric">147</td><td class="numeric">-</td><td class="numeric">-</td><td class="numeric">00:00:00</td></tr><tr><td class="rank numeric">0<span class="status-badge status-dnf">DNF</span></td><td>Monnet</td><td>Audrey</td><td class="numeric"><span class="gender-badge gender-f">F</span></td><td><img class="flag" src="../flags/Suisse.webp" alt="Suisse" title="Suisse"></td><td><img class="flag" src="../flags/Valais.png" alt="Valais" title="Valais"></td><td>ZONE5 running</td><td class="numeric">148</td><td class="numeric">-</td><td class="numeric">-</td><td class="numeric">00:00:00</td></tr></tbody>
                 </table>
               </div>
-            <h2 class="section-title">Statistiques de l'édition</h2>
-            <div class="facilities-grid" aria-live="polite">
-              <div class="facility-item">
-                <i class="fa-solid fa-clock" style="color: orange" aria-hidden="true"></i>
-                <div class="facility-text">
-                  <strong>Durée totale</strong>
-                  <p id="stat-explorer-duration">0 heures</p>
-                </div>
-              </div>
-              <div class="facility-item">
-                <i class="fa-solid fa-route" style="color: orange" aria-hidden="true"></i>
-                <div class="facility-text">
-                  <strong>Distance cumulée</strong>
-                  <p id="stat-explorer-distance">0.00 km</p>
-                </div>
-              </div>
-            </div>
-            <h3 class="section-subtitle">
-              Répartition des coureurs par boucle complétée
-            </h3>
-            <div class="chart-container">
-              <canvas id="explorer-laps-chart"></canvas>
-            </div>
           </div>
         </main>
       </div>
@@ -529,462 +519,6 @@
         </div>
       </div>
     </footer>
-
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
-    <script>
-      const SHEET_ID = "1cGIAuhxgeFRymUzhZoMF0en0WbW9nHCKViHojhi596M";
-      const SHEETS = ["INFINITY", "EXPLORER"];
-      const PARTICIPANTS_URL = "./participant-sheet.html";
-      const PARTICIPANTS_PAGE_URL = new URL(
-        PARTICIPANTS_URL,
-        window.location.href,
-      ).href;
-      const REFRESH_INTERVAL_MS = 10000;
-      const LIVEBOARD_ONLY_PARTICIPANTS = {
-        "153": {
-          firstName: "Nicolas",
-          lastName: "Vouilloz",
-          gender: "M",
-          club: "ça roule, ça rêve, c'est Nathan",
-          nationality: {
-            src: new URL("../flags/Suisse.webp", window.location.href).href,
-            label: "Suisse",
-          },
-          residence: {
-            src: new URL("../flags/Valais.png", window.location.href).href,
-            label: "Valais",
-          },
-        },
-      };
-
-      const bodies = {
-        INFINITY: document.getElementById("liveboard-infinity-body"),
-        EXPLORER: document.getElementById("liveboard-explorer-body"),
-      };
-      const liveBadges = {
-        INFINITY: document.getElementById("infinity-live-badge"),
-        EXPLORER: document.getElementById("explorer-live-badge"),
-      };
-      const statElements = {
-        INFINITY: {
-          duration: document.getElementById("stat-infinity-duration"),
-          distance: document.getElementById("stat-infinity-distance"),
-        },
-        EXPLORER: {
-          duration: document.getElementById("stat-explorer-duration"),
-          distance: document.getElementById("stat-explorer-distance"),
-        },
-      };
-      const DISTANCE_PER_LAP_KM = 6.706;
-      function createLapsChart(canvasId) {
-        return new Chart(document.getElementById(canvasId), {
-          type: "bar",
-          data: {
-            labels: [],
-            datasets: [
-              {
-                label: "Nombre de participants",
-                data: [],
-                backgroundColor: "rgba(192, 37, 109, 0.8)",
-                borderColor: "rgba(192, 37, 109, 1)",
-                borderWidth: 2,
-                borderRadius: 8,
-                hoverBackgroundColor: "rgba(192, 37, 109, 1)",
-              },
-            ],
-          },
-          options: {
-            responsive: true,
-            maintainAspectRatio: true,
-            aspectRatio: 3,
-            plugins: {
-              legend: { display: false },
-              tooltip: {
-                displayColors: false,
-                callbacks: {
-                  title: (context) =>
-                    context[0].label === "0"
-                      ? "DNS (Did Not Start)"
-                      : context[0].label + " boucle(s)",
-                  label: (context) =>
-                    context.parsed.y +
-                    " participant" +
-                    (context.parsed.y > 1 ? "s" : ""),
-                },
-              },
-            },
-            scales: {
-              y: {
-                beginAtZero: true,
-                ticks: { stepSize: 1 },
-                title: {
-                  display: true,
-                  text: "Nombre de participants",
-                },
-              },
-              x: {
-                title: {
-                  display: true,
-                  text: "Nombre de boucles",
-                },
-              },
-            },
-          },
-        });
-      }
-      const lapsCharts = {
-        INFINITY: createLapsChart("infinity-laps-chart"),
-        EXPLORER: createLapsChart("explorer-laps-chart"),
-      };
-      const raceStarts = {
-        INFINITY: new Date("2026-10-17T10:00:00+02:00"),
-        EXPLORER: new Date("2026-10-18T10:20:00+02:00"),
-      };
-      const status = document.getElementById("liveboard-status");
-      let participantCache = null;
-      let lastSuccessfulUpdate = null;
-
-      function getCell(row, index) {
-        return row && row.c && row.c[index] ? row.c[index] : null;
-      }
-
-      function isSheetError(value) {
-        return /#?(DIV\/0!|REF!|VALUE!|N\/A|NAME\?|NUM!|NULL!)/i.test(
-          String(value ?? "").trim(),
-        );
-      }
-
-      function cellValue(row, index, fallback = "") {
-        const cell = getCell(row, index);
-        if (!cell) return fallback;
-        const value = cell.f ?? cell.v ?? fallback;
-        return isSheetError(value) ? fallback : value;
-      }
-
-      function parseGviz(text) {
-        const start = text.indexOf("{");
-        const end = text.lastIndexOf("}");
-        if (start < 0 || end < start) {
-          throw new Error("Réponse Google Sheets invalide.");
-        }
-        return JSON.parse(text.slice(start, end + 1));
-      }
-
-      function sheetUrl(sheetName) {
-        return (
-          "https://docs.google.com/spreadsheets/d/" +
-          encodeURIComponent(SHEET_ID) +
-          "/gviz/tq?tqx=out:json&sheet=" +
-          encodeURIComponent(sheetName) +
-          "&_=" +
-          Date.now()
-        );
-      }
-
-      function normalize(value) {
-        return String(value || "").trim().toLowerCase();
-      }
-
-      async function loadParticipantInfo() {
-        if (participantCache) return participantCache;
-
-        let response;
-        try {
-          response = await fetch(PARTICIPANTS_PAGE_URL, {
-            cache: "no-store",
-          });
-        } catch (error) {
-          console.warn("Liste participants indisponible:", error);
-          participantCache = {};
-          return participantCache;
-        }
-        if (!response.ok) {
-          console.warn(
-            "Liste participants indisponible (HTTP " + response.status + ").",
-          );
-          participantCache = {};
-          return participantCache;
-        }
-
-        const document = new DOMParser().parseFromString(
-          await response.text(),
-          "text/html",
-        );
-        const info = {};
-
-        document.querySelectorAll("tbody tr").forEach((row) => {
-          const cells = row.querySelectorAll("td");
-          if (cells.length < 7) return;
-
-          const bib = cells[0].textContent.trim();
-          if (!/^\d+$/.test(bib)) return;
-
-          const image = (cell) => {
-            const element = cell.querySelector("img");
-            return element
-              ? {
-                  src: new URL(
-                    element.getAttribute("src") || "",
-                    PARTICIPANTS_PAGE_URL,
-                  ).href,
-                  label: element.getAttribute("alt") || "",
-                }
-              : null;
-          };
-
-          info[bib] = {
-            firstName: cells[1].textContent.trim(),
-            lastName: cells[2].textContent.trim(),
-            gender: cells[3].textContent.trim(),
-            club: cells[4].textContent.trim() || "-",
-            nationality: image(cells[5]),
-            residence: image(cells[6]),
-          };
-        });
-
-        participantCache = {
-          ...info,
-          ...LIVEBOARD_ONLY_PARTICIPANTS,
-        };
-        return participantCache;
-      }
-
-      function countTours(row) {
-        let tours = 0;
-        for (let index = 6; index < (row.c || []).length; index += 1) {
-          const cell = getCell(row, index);
-          const value = cell && (cell.f ?? cell.v);
-          if (
-            cell &&
-            value !== null &&
-            value !== undefined &&
-            value !== "" &&
-            !isSheetError(value)
-          ) {
-            tours += 1;
-          }
-        }
-        return tours;
-      }
-
-      function formatCell(value) {
-        return value === "" || value === null ? "-" : String(value);
-      }
-
-      function renderFlag(flag) {
-        if (!flag || !flag.src) return "-";
-        const image = document.createElement("img");
-        image.className = "flag";
-        image.src = flag.src;
-        image.alt = flag.label;
-        image.title = flag.label;
-        return image;
-      }
-
-      function renderGender(gender) {
-        const value = String(gender || "").trim().toUpperCase();
-        if (value !== "M" && value !== "F") return "-";
-
-        const badge = document.createElement("span");
-        badge.className =
-          "gender-badge " + (value === "F" ? "gender-f" : "gender-m");
-        badge.textContent = value;
-        return badge;
-      }
-
-      function renderTours(tours, statusValue) {
-        const wrapper = document.createElement("span");
-        wrapper.textContent = String(tours);
-
-        const value = String(statusValue || "").trim().toUpperCase();
-        if (value === "DNF" || value === "DNS") {
-          const badge = document.createElement("span");
-          badge.className =
-            "status-badge " +
-            (value === "DNS" ? "status-dns" : "status-dnf");
-          badge.textContent = value;
-          wrapper.appendChild(badge);
-        }
-        return wrapper;
-      }
-
-      function addCell(row, value, className = "") {
-        const cell = document.createElement("td");
-        cell.className = className;
-        if (value instanceof Node) cell.appendChild(value);
-        else cell.textContent = formatCell(value);
-        row.appendChild(cell);
-      }
-
-      function renderSection(body, results) {
-        body.replaceChildren();
-        if (!results.length) {
-          const row = document.createElement("tr");
-          const cell = document.createElement("td");
-          cell.className = "empty";
-          cell.colSpan = 10;
-          cell.textContent = "Aucun participant trouvé.";
-          row.appendChild(cell);
-          body.appendChild(row);
-          return;
-        }
-
-        results.forEach((result) => {
-          const row = document.createElement("tr");
-          addCell(row, renderTours(result.tours, result.status), "numeric");
-          addCell(row, result.bib, "numeric");
-          addCell(row, result.info.firstName);
-          addCell(row, result.info.lastName);
-          addCell(row, renderGender(result.info.gender), "numeric");
-          addCell(row, result.averageTime);
-          addCell(row, result.totalTime);
-          addCell(row, result.info.club);
-          addCell(row, renderFlag(result.info.nationality));
-          addCell(row, renderFlag(result.info.residence));
-          body.appendChild(row);
-        });
-      }
-
-      function render(resultsBySheet) {
-        renderSection(bodies.INFINITY, resultsBySheet.INFINITY);
-        renderSection(bodies.EXPLORER, resultsBySheet.EXPLORER);
-      }
-
-      function updateStats(sheetName, results) {
-        const maxTours = results.reduce(
-          (maximum, result) => Math.max(maximum, result.tours),
-          0,
-        );
-        const totalTours = results.reduce(
-          (total, result) => total + result.tours,
-          0,
-        );
-        statElements[sheetName].duration.textContent =
-          maxTours + (maxTours === 1 ? " heure" : " heures");
-        statElements[sheetName].distance.textContent =
-          (totalTours * DISTANCE_PER_LAP_KM).toFixed(2) + " km";
-
-        const lapCounts = {};
-        results.forEach((result) => {
-          lapCounts[result.tours] = (lapCounts[result.tours] || 0) + 1;
-        });
-        const maxLap = Math.max(0, ...Object.keys(lapCounts).map(Number));
-        const chart = lapsCharts[sheetName];
-        chart.data.labels = Array.from(
-          { length: maxLap + 1 },
-          (_, index) => String(index),
-        );
-        chart.data.datasets[0].data = chart.data.labels.map(
-          (label) => lapCounts[Number(label)] || 0,
-        );
-        chart.update();
-      }
-
-      function updateStatus() {
-        if (!lastSuccessfulUpdate || status.classList.contains("is-error")) {
-          return;
-        }
-
-        const elapsedSeconds = Math.max(
-          0,
-          Math.floor((Date.now() - lastSuccessfulUpdate) / 1000),
-        );
-        const minutes = Math.floor(elapsedSeconds / 60)
-          .toString()
-          .padStart(2, "0");
-        const seconds = (elapsedSeconds % 60).toString().padStart(2, "0");
-        status.textContent =
-          "Dernière mise à jour il y a " + minutes + "m" + seconds + "s";
-      }
-
-      function updateLiveBadges() {
-        SHEETS.forEach((sheetName) => {
-          const badge = liveBadges[sheetName];
-          if (!badge) return;
-          badge.classList.toggle(
-            "is-live",
-            Date.now() >= raceStarts[sheetName].getTime(),
-          );
-        });
-      }
-
-      async function loadResults() {
-        const participantInfo = await loadParticipantInfo();
-        const resultsBySheet = {
-          INFINITY: [],
-          EXPLORER: [],
-        };
-
-        for (const sheetName of SHEETS) {
-          const response = await fetch(sheetUrl(sheetName), {
-            cache: "no-store",
-          });
-          if (!response.ok) {
-            throw new Error("Onglet " + sheetName + " inaccessible.");
-          }
-
-          const data = parseGviz(await response.text());
-          for (const row of data.table?.rows || []) {
-            const bibValue = cellValue(row, 0, "");
-            const firstName = cellValue(row, 1, "").trim();
-            const lastName = cellValue(row, 2, "").trim();
-            if (
-              !/^\d+$/.test(String(bibValue).trim()) ||
-              !firstName ||
-              !lastName
-            ) {
-              continue;
-            }
-            const bib = Number(bibValue);
-
-            resultsBySheet[sheetName].push({
-              bib,
-              tours: countTours(row),
-              status: cellValue(row, 3, ""),
-              averageTime: cellValue(row, 4, "-"),
-              totalTime: cellValue(row, 5, "-"),
-              info: participantInfo[String(bib)] || {
-                firstName,
-                lastName,
-                gender: "-",
-                club: "-",
-                nationality: null,
-                residence: null,
-              },
-            });
-          }
-        }
-
-        SHEETS.forEach((sheetName) => {
-          resultsBySheet[sheetName].sort(
-            (a, b) => b.tours - a.tours || a.bib - b.bib,
-          );
-        });
-        render(resultsBySheet);
-        SHEETS.forEach((sheetName) => {
-          updateStats(sheetName, resultsBySheet[sheetName]);
-        });
-        status.classList.remove("is-error");
-        lastSuccessfulUpdate = Date.now();
-        updateStatus();
-      }
-
-      async function refresh() {
-        try {
-          await loadResults();
-        } catch (error) {
-          console.error(error);
-          status.classList.add("is-error");
-          status.textContent = "Erreur de mise à jour";
-        }
-      }
-
-      refresh();
-      updateLiveBadges();
-      window.setInterval(refresh, REFRESH_INTERVAL_MS);
-      window.setInterval(updateStatus, 1000);
-      window.setInterval(updateLiveBadges, 1000);
-    </script>
-    <script src="../../js/main.js"></script>
+<script src="../../js/main.js"></script>
   </body>
 </html>
