@@ -1345,7 +1345,10 @@
             return;
           }
           if (!WEB_APP_URL) {
-            setResult("Vérification indisponible pour l'instant.", "error");
+            setResult(
+              "La vérification a échoué. Réessaie sur un autre navigateur ou appareil.",
+              "error",
+            );
             return;
           }
 
@@ -1359,7 +1362,7 @@
             const res = await findEntry(email, birthdate);
             if (res.ok !== true) {
               setResult(
-                "Vérification indisponible pour le moment. Réessaie plus tard.",
+                "La vérification a échoué. Réessaie sur un autre navigateur ou appareil.",
                 "error",
               );
               return;
@@ -1404,7 +1407,10 @@
 
             setResult(msg, "ok");
           } catch (_) {
-            setResult("Vérification indisponible pour l'instant.", "error");
+            setResult(
+              "La vérification a échoué. Réessaie sur un autre navigateur ou appareil.",
+              "error",
+            );
           } finally {
             if (submitBtn) {
               submitBtn.disabled = false;
