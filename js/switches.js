@@ -1,8 +1,8 @@
 // Global switch: false blocks both formats on the registration page.
-window.REGISTRATIONS_OPEN = true;
+window.REGISTRATIONS_OPEN = false;
 
 // Format switches: each can be closed independently.
-window.INFINITY_REGISTRATIONS_OPEN = true;
+window.INFINITY_REGISTRATIONS_OPEN = false;
 window.EXPLORER_REGISTRATIONS_OPEN = false;
 
 window.REGISTRATION_CLOSED_MESSAGE =
