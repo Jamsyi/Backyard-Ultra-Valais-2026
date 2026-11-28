@@ -586,6 +586,25 @@ body:not(.has-header) .hamburger-button .hamburger-line {
   align-items: center;
   justify-content: center;
 }
+.hero-actions .hero-cta-button {
+  display: inline-block;
+  width: 280px;
+  max-width: 100%;
+  box-sizing: border-box;
+  border: 1px solid var(--primary-color);
+  background-color: var(--primary-color);
+  color: #fff;
+  text-decoration: none;
+  text-align: center;
+  font-family: inherit;
+  margin: 0;
+}
+.hero-actions .gvrm-cta-button {
+  background-color: rgba(0, 0, 0, 0.75);
+}
+.hero-actions .gvrm-cta-button:hover {
+  background-color: rgba(0, 0, 0, 0.9);
+}
 .hero-actions .subscribe-form {
   order: 1;
 }

@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <script>
+      document.documentElement.classList.add("has-header-page");
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Découvrez le GVRM, association soutenue par la Backyard Ultra Valais à Ardon en 2027, et comment contribuer à ses actions."
+    />
+    <title>Associations soutenues - Backyard Ultra Valais</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:ital,wght@0,300..700;1,300..700&family=Rubik+Dirt&family=Russo+One&family=Shippori+Antique&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
+      integrity="sha512-z3gLpd7yknf1YoNbCzqRKc4qyor8gaKU1qmn+CShxbuBusANI9QpRohGBreCFkKxLhei6S9CQXFEbbKuqLg0DA=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link rel="stylesheet" href="../css/index_style.css" />
+    <link rel="stylesheet" href="../css/informations_style.css" />
+    <link rel="stylesheet" href="../css/associations_soutenues_style.css" />
+    <link
+      rel="shortcut icon"
+      href="../images/favicon.ico"
+      type="image/x-icon"
+    />
+  </head>
+  <body class="has-header associations-page">
+    <nav class="navbar">
+      <div class="container">
+        <div class="logo">
+          <a href="/">
+            <img src="../images/buv.png" alt="Backyard Ultra Valais" />
+          </a>
+        </div>
+        <button
+          id="hamburger-button"
+          class="hamburger-button"
+          aria-label="Ouvrir le menu"
+        >
+          <div class="hamburger-line"></div>
+          <div class="hamburger-line"></div>
+          <div class="hamburger-line"></div>
+        </button>
+        <div class="main-menu">
+          <ul>
+            <li><a href="/">Accueil</a></li>
+            <li><a href="/informations">Informations</a></li>
+            <li class="has-submenu">
+              <a
+                href="#"
+                class="parent-link"
+                aria-haspopup="true"
+                aria-expanded="false"
+                >Participants</a
+              >
+              <ul class="dropdown-menu">
+                <li><a href="/participants/spring-2025">Spring 2025</a></li>
+                <li><a href="/participants/spring-2027">Spring 2027</a></li>
+                <li><a href="/participants/autumn-2026">Autumn 2026</a></li>
+              </ul>
+            </li>
+            <li class="has-submenu">
+              <a
+                href="#"
+                class="parent-link"
+                aria-haspopup="true"
+                aria-expanded="false"
+                >Photos</a
+              >
+              <ul class="dropdown-menu">
+                <li><a href="/photos/spring-2025">Spring 2025</a></li>
+                <li><a href="/photos/spring-2027">Spring 2027</a></li>
+                <li><a href="/photos/autumn-2026">Autumn 2026</a></li>
+              </ul>
+            </li>
+            <li><a href="/about-us">Notre Équipe</a></li>
+            <li><a href="/sponsors">Partenaires</a></li>
+            <li class="social-nav">
+              <a
+                href="https://www.instagram.com/backyard.ultra.valais/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-icon"
+                aria-label="Instagram"
+              >
+                <i class="fab fa-instagram"></i>
+              </a>
+              <a
+                href="https://www.facebook.com/profile.php?id=61566704801123"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-icon"
+                aria-label="Facebook"
+              >
+                <i class="fab fa-facebook"></i>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <div class="mobile-menu">
+      <button class="close-menu-button" aria-label="Fermer le menu">
+        &times;
+      </button>
+      <ul>
+        <li><a href="/">Accueil</a></li>
+        <li><a href="/informations">Informations</a></li>
+        <li class="has-submenu">
+          <a
+            href="#"
+            class="parent-link"
+            aria-haspopup="true"
+            aria-expanded="false"
+            >Participants</a
+          >
+          <ul class="dropdown-menu">
+            <li><a href="/participants/spring-2025">Spring 2025</a></li>
+            <li><a href="/participants/spring-2027">Spring 2027</a></li>
+            <li><a href="/participants/autumn-2026">Autumn 2026</a></li>
+          </ul>
+        </li>
+        <li class="has-submenu">
+          <a
+            href="#"
+            class="parent-link"
+            aria-haspopup="true"
+            aria-expanded="false"
+            >Photos</a
+          >
+          <ul class="dropdown-menu">
+            <li><a href="/photos/spring-2025">Spring 2025</a></li>
+            <li><a href="/photos/spring-2027">Spring 2027</a></li>
+            <li><a href="/photos/autumn-2026">Autumn 2026</a></li>
+          </ul>
+        </li>
+        <li><a href="/about-us">Notre Équipe</a></li>
+        <li><a href="/sponsors">Partenaires</a></li>
+        <li class="social-mobile">
+          <a
+            href="https://www.instagram.com/backyard.ultra.valais/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="social-icon"
+            aria-label="Instagram"
+          >
+            <i class="fab fa-instagram"></i>
+          </a>
+          <a
+            href="https://www.facebook.com/profile.php?id=61566704801123"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="social-icon"
+            aria-label="Facebook"
+          >
+            <i class="fab fa-facebook"></i>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <section class="page-header">
+      <div class="container">
+        <h1 class="page-title">Mucoviscidose · dons au GVRM</h1>
+        <p class="page-subtitle">Cause soutenue à Ardon en 2027</p>
+      </div>
+    </section>
+
+    <main class="info-content">
+      <div class="container">
+        <section class="info-section">
+          <h2 class="section-title">Tes dons au GVRM</h2>
+          <p class="section-text">
+            Le Groupement régional du Valais romand de Mucoviscidose Suisse
+            accompagne les personnes vivant avec la maladie et leurs proches.
+            La Backyard Ultra Valais soutient ses actions cette année.
+          </p>
+          <div class="association-callout">
+            <div class="association-logo-box">
+              <img
+                src="logo_GVRM.png"
+                alt="Logo du Groupement Valais Romand Mucoviscidose"
+              />
+            </div>
+            <h3>Groupement Valais Romand Mucoviscidose</h3>
+          </div>
+          <div class="association-actions">
+            <a class="btn-primary" href="#faire-un-don-par-virement">
+              Faire un don
+            </a>
+            <a class="btn-primary" href="#comprendre-la-mucoviscidose">
+              Comprendre la maladie
+            </a>
+          </div>
+        </section>
+
+        <section class="info-section">
+          <h2 class="section-title">Ce que le groupement rend possible</h2>
+          <div class="program-grid association-program-grid">
+            <article class="program-card">
+              <div class="program-header">
+                <i class="fa-solid fa-comments" aria-hidden="true"></i>
+                <h3>Écouter les familles</h3>
+              </div>
+              <div class="program-content">
+                <p>
+                  Quand le diagnostic vient d’être annoncé, des parents peuvent
+                  échanger avec une famille qui connaît déjà cette épreuve. Le
+                  groupement reste disponible au fil des étapes de la vie.
+                </p>
+              </div>
+            </article>
+            <article class="program-card">
+              <div class="program-header">
+                <i class="fa-solid fa-bicycle" aria-hidden="true"></i>
+                <h3>Soutenir les loisirs</h3>
+              </div>
+              <div class="program-content">
+                <p>
+                  Les dons permettent de contribuer à l’achat d’un vélo, à un
+                  abonnement de ski ou à des cours de musique. Le groupe
+                  organise aussi des activités en famille.
+                </p>
+              </div>
+            </article>
+            <article class="program-card">
+              <div class="program-header">
+                <i class="fa-solid fa-flask" aria-hidden="true"></i>
+                <h3>Financer la recherche</h3>
+              </div>
+              <div class="program-content">
+                <p>
+                  Par l’intermédiaire de Mucoviscidose Suisse, le GVRM soutient
+                  la recherche de traitements, notamment pour les personnes
+                  dont les variantes génétiques limitent les options actuelles.
+                </p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section
+          class="info-section"
+          id="comprendre-la-mucoviscidose"
+        >
+          <h2 class="section-title">Comprendre la mucoviscidose</h2>
+          <p class="section-text">
+            La mucoviscidose est une maladie héréditaire, non contagieuse et
+            encore incurable. La fiche du GVRM évoque environ 1 000 personnes
+            atteintes dans le pays.
+          </p>
+          <p class="section-text">
+            La mucoviscidose perturbe les échanges de sel et d’eau dans les
+            cellules. Des sécrétions épaisses touchent notamment les poumons et
+            le système digestif. Le quotidien peut comprendre de la
+            physiothérapie respiratoire, des inhalations et des médicaments aux
+            repas.
+          </p>
+          <div class="disease-question">
+            <h3>Comment la maladie se transmet-elle ?</h3>
+            <p>
+              C’est une maladie héréditaire; elle ne se transmet pas d’une
+              personne à l’autre.
+            </p>
+          </div>
+          <a
+            class="association-pdf-link"
+            href="../Qu%E2%80%99est-ce%20que%20la%20mucoviscidose%20et%20le%20GVRM.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <i class="fa-solid fa-file-pdf" aria-hidden="true"></i>
+            Lire la fiche explicative du GVRM (PDF)
+          </a>
+        </section>
+
+        <section
+          class="info-section"
+          id="faire-un-don-par-virement"
+        >
+          <h2 class="section-title">Faire un don par virement</h2>
+          <p class="section-text">
+            Choisis ton montant et utilise les coordonnées du compte régional.
+            Le don est versé directement au groupement.
+          </p>
+          <dl class="bank-details">
+            <div>
+              <dt>Bénéficiaire</dt>
+              <dd>
+                Mucoviscidose Suisse<br />
+                Groupement du Valais Romand
+              </dd>
+            </div>
+            <div>
+              <dt>Localité</dt>
+              <dd>1997 Haute-Nendaz</dd>
+            </div>
+            <div class="bank-details-iban">
+              <dt>IBAN suisse</dt>
+              <dd class="iban-row">
+                <code id="gvrm-iban">CH19 0900 0000 1711 3700 1</code>
+                <button type="button" class="copy-iban-button" id="copy-iban">
+                  Copier l’IBAN
+                </button>
+              </dd>
+            </div>
+          </dl>
+          <p class="bank-verification-note">
+            Vérifier les coordonnées auprès du groupement.
+          </p>
+          <p id="iban-copy-status" class="iban-copy-status" aria-live="polite"></p>
+        </section>
+
+        <section class="info-section">
+          <h2 class="section-title">Contacter le groupement</h2>
+          <p class="section-text">
+            Périne Vouillamoz, coprésidente du GVRM, est l’interlocutrice du
+            comité BUV. Pour joindre l’équipe, écris à
+            <a href="mailto:gvrm@mucoviscidosesuisse.ch">
+              gvrm@mucoviscidosesuisse.ch
+            </a>.
+          </p>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer bg-black">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <a href="/">
+              <img src="../images/buv.png" alt="Backyard Ultra Valais" />
+            </a>
+            <p class="copyright text-sm">
+              © Backyard Ultra Valais 2027 - Suisse<br />
+            </p>
+          </div>
+          <div>
+            <h4 class="contact-headline">Contacts</h4>
+            <b class="contact text-md">
+              <i class="fa fa-envelope" aria-hidden="true"></i>
+              backyardultravalais@gmail.com
+            </b>
+          </div>
+          <div></div>
+          <div>
+            <a
+              href="https://www.instagram.com/backyard.ultra.valais/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-icon"
+              aria-label="Instagram"
+            >
+              <i class="fab fa-instagram"></i>
+            </a>
+            <a
+              href="https://www.facebook.com/profile.php?id=61566704801123"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-icon"
+              aria-label="Facebook"
+            >
+              <i class="fab fa-facebook"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script>
+      const copyIbanButton = document.getElementById("copy-iban");
+      const iban = document.getElementById("gvrm-iban");
+      const copyStatus = document.getElementById("iban-copy-status");
+
+      copyIbanButton?.addEventListener("click", async () => {
+        try {
+          if (!navigator.clipboard?.writeText) {
+            throw new Error("Clipboard API is unavailable");
+          }
+          await navigator.clipboard.writeText(iban.textContent.trim());
+          copyStatus.textContent = "IBAN copié.";
+        } catch (error) {
+          console.error("Could not copy the GVRM IBAN", error);
+          copyStatus.textContent =
+            "Copie impossible. Sélectionne l’IBAN manuellement.";
+        }
+      });
+    </script>
+  </body>
+</html>
