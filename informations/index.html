@@ -1122,6 +1122,10 @@
           const m2 = String(raw).match(/(\d{4})[\/-](\d{1,2})[\/-](\d{1,2})/);
           if (m2) return m2[1] + "-" + pad2(m2[2]) + "-" + pad2(m2[3]);
 
+          // Also accept dates displayed in the Swiss/French format DD.MM.YYYY
+          const m3 = String(raw).match(/^(\d{1,2})[./-](\d{1,2})[./-](\d{4})$/);
+          if (m3) return m3[3] + "-" + pad2(m3[2]) + "-" + pad2(m3[1]);
+
           return "";
         }
 
@@ -1168,10 +1172,9 @@
           const sheetName = SHEETS[formatKey];
           if (!SHEET_ID || !sheetName) return null;
 
-          // Prefer sheet names that include "attente" (waitlist), then fall back
-          // to the base sheet name. Try both candidates until one responds OK.
           const candidates = [sheetName + " attente", sheetName];
           const tq = "select A, F, H, J"; // columns: A=bib, F=birthdate, H=email, J=submittedAt
+          const sources = [];
 
           for (const candidate of candidates) {
             try {
@@ -1189,31 +1192,25 @@
               }
               const txt = await resp.text();
               const data = parseGvizJson(txt);
-              const rows = data?.table?.rows || [];
+              if (!data?.table || !Array.isArray(data.table.rows)) {
+                debugLog("Waitlist: invalid sheet response", candidate);
+                continue;
+              }
+              const rows = data.table.rows;
               // mark source as 'attente' when candidate includes the word
               const isAttente = String(candidate)
                 .toLowerCase()
                 .includes("attente");
-              debugLog(
-                "Waitlist: fetched rows sample from",
-                candidate,
-                rows.slice(0, 5).map((r) => ({
-                  email: (r.c && r.c[2] && (r.c[2].v || r.c[2].f)) || null,
-                  birth: (r.c && r.c[1] && (r.c[1].v || r.c[1].f)) || null,
-                })),
-                "isAttente=" + isAttente,
-              );
-              return { rows, isAttente };
+              debugLog("Waitlist: fetched", rows.length, "rows from", candidate);
+              sources.push({ rows, isAttente, sourceOrder: sources.length });
             } catch (e) {
               debugLog("Waitlist: fetch error for", candidate, e && e.message);
-              // try next candidate
-              continue;
             }
           }
 
-          // If name-based sheet requests failed, try using the gid if available
-          const gid = GIDS[formatKey];
-          if (gid) {
+          if (sources.length === 0) {
+            const gid = GIDS[formatKey];
+            if (!gid) return null;
             try {
               debugLog("Waitlist: trying gid", gid);
               const resp = await fetch(buildGvizUrlWithGid(gid, tq), {
@@ -1222,19 +1219,13 @@
               if (resp && resp.ok) {
                 const txt = await resp.text();
                 const data = parseGvizJson(txt);
-                const rows = data?.table?.rows || [];
-                // assume gid provided corresponds to an 'attente' sheet (fallback)
-                const isAttente = true;
-                debugLog(
-                  "Waitlist: fetched rows sample from gid",
-                  gid,
-                  rows.slice(0, 5).map((r) => ({
-                    email: (r.c && r.c[2] && (r.c[2].v || r.c[2].f)) || null,
-                    birth: (r.c && r.c[1] && (r.c[1].v || r.c[1].f)) || null,
-                  })),
-                  "isAttente=" + isAttente,
-                );
-                return { rows, isAttente };
+                if (!data?.table || !Array.isArray(data.table.rows)) {
+                  debugLog("Waitlist: invalid gid response", gid);
+                  return null;
+                }
+                const rows = data.table.rows;
+                debugLog("Waitlist: fetched", rows.length, "rows from gid", gid);
+                sources.push({ rows, isAttente: true, sourceOrder: 0 });
               } else {
                 debugLog(
                   "Waitlist: gid fetch failed",
@@ -1247,7 +1238,7 @@
             }
           }
 
-          return null;
+          return sources.length ? sources : null;
         }
 
         function getCell(row, idx) {
@@ -1264,95 +1255,94 @@
 
         async function findEntry(email, birthdate) {
           const targets = ["INFINITY", "EXPLORER"];
+          let hasReadableSheet = false;
           for (const key of targets) {
             const fetched = await fetchSheetRows(key);
             if (!fetched) continue;
-            const rows = fetched.rows || [];
-            const sourceIsAttente = !!fetched.isAttente;
-
-            // Find match
-            let matched = null;
+            hasReadableSheet = true;
             const waitlist = [];
-            for (let i = 0; i < rows.length; i++) {
-              const r = rows[i];
-              const bib = getBib(getCell(r, 0));
-              const bd = parseGvizDateCell(getCell(r, 1));
-              const em = normalizeEmail(getCell(r, 2)?.v || getCell(r, 2)?.f);
-              const submitted = parseSubmittedAt(getCell(r, 3));
+            let confirmedEntry = null;
 
-              debugLog("Row", i, {
-                bib,
-                email: em,
-                birth: bd,
-                submitted: submitted ? submitted.toISOString() : null,
-              });
+            for (const source of fetched) {
+              const rows = source.rows || [];
+              for (let i = 0; i < rows.length; i++) {
+                const row = rows[i];
+                const bib = getBib(getCell(row, 0));
+                const bd = parseGvizDateCell(getCell(row, 1));
+                const em = normalizeEmail(
+                  getCell(row, 2)?.v || getCell(row, 2)?.f,
+                );
+                const submitted = parseSubmittedAt(getCell(row, 3));
+                const isWaitlistRow = source.isAttente || !bib;
 
-              if (em && bd && em === email && bd === birthdate) {
-                debugLog("Matched row", i, { bib, email: em, birth: bd });
-                matched = {
+                if (isWaitlistRow && em && bd) {
+                  waitlist.push({
+                    em,
+                    bd,
+                    submitted,
+                    rowIndex: i,
+                    sourceOrder: source.sourceOrder,
+                  });
+                }
+
+                if (em !== email || bd !== birthdate) continue;
+                if (isWaitlistRow) {
+                  continue;
+                }
+
+                confirmedEntry = {
                   formatKey: key,
                   bib,
-                  submitted,
-                  row: r,
-                  rowIndex: i,
                 };
-              }
-
-              // Decide whether the row counts as a waitlist entry.
-              // Rules:
-              // - If the source sheet is an 'attente' tab, treat every row as waitlist regardless of column A.
-              // - Otherwise, only rows with empty A (bib) are waitlist.
-              const isWaitlistRow = sourceIsAttente ? true : !bib;
-              if (isWaitlistRow) {
-                waitlist.push({ submitted, rowIndex: i, row: r, bd, em });
               }
             }
 
-            if (!matched) continue;
+            const uniqueWaitlist = new Map();
+            waitlist.forEach((entry) => {
+              const entryKey = entry.em + "|" + entry.bd;
+              if (!uniqueWaitlist.has(entryKey)) {
+                uniqueWaitlist.set(entryKey, entry);
+              }
+            });
+            const sortedWaitlist = Array.from(uniqueWaitlist.values()).sort(
+              (a, b) => {
+                const ta = a.submitted ? a.submitted.getTime() : Infinity;
+                const tb = b.submitted ? b.submitted.getTime() : Infinity;
+                if (ta !== tb) return ta - tb;
+                if (a.sourceOrder !== b.sourceOrder) {
+                  return a.sourceOrder - b.sourceOrder;
+                }
+                return a.rowIndex - b.rowIndex;
+              },
+            );
+            const waitlistIndex = sortedWaitlist.findIndex(
+              (entry) => entry.em === email && entry.bd === birthdate,
+            );
+            if (waitlistIndex >= 0) {
+              const registrationSubmitted = sortedWaitlist[waitlistIndex].submitted;
+              return {
+                found: true,
+                formatKey: key,
+                isWaitlist: true,
+                position: waitlistIndex + 1,
+                total: sortedWaitlist.length,
+                registrationDatetime: registrationSubmitted
+                  ? registrationSubmitted.toISOString()
+                  : null,
+              };
+            }
 
-            // If a bib is present and the source is NOT an 'attente' sheet,
-            // treat as confirmed registration. If the source is an 'attente'
-            // sheet, continue and compute waitlist position even when A (bib)
-            // contains a value.
-            if (matched.bib && !sourceIsAttente) {
+            if (confirmedEntry) {
               return {
                 found: true,
                 formatKey: key,
                 isWaitlist: false,
-                bib: matched.bib,
+                bib: confirmedEntry.bib,
               };
             }
-
-            // Compute waitlist position among rows without bib
-            const sorted = waitlist.slice().sort((a, b) => {
-              const ta = a.submitted ? a.submitted.getTime() : Infinity;
-              const tb = b.submitted ? b.submitted.getTime() : Infinity;
-              if (ta !== tb) return ta - tb;
-              return a.rowIndex - b.rowIndex;
-            });
-
-            const idx = sorted.findIndex(
-              (x) => x.em === email && x.bd === birthdate,
-            );
-            const registrationSubmitted =
-              matched && matched.submitted
-                ? matched.submitted
-                : idx >= 0 && sorted[idx]
-                  ? sorted[idx].submitted
-                  : null;
-            return {
-              found: true,
-              formatKey: key,
-              isWaitlist: true,
-              position: idx >= 0 ? idx + 1 : null,
-              total: sorted.length,
-              registrationDatetime: registrationSubmitted
-                ? registrationSubmitted.toISOString()
-                : null,
-            };
           }
 
-          return { found: false };
+          return { found: false, unavailable: !hasReadableSheet };
         }
 
         form.addEventListener("submit", async (e) => {
@@ -1383,7 +1373,9 @@
             const res = await findEntry(email, birthdate);
             if (!res.found) {
               setResult(
-                "Aucune inscription trouvée avec cet e-mail et cette date de naissance.",
+                res.unavailable
+                  ? "Vérification indisponible pour le moment. Réessaie plus tard."
+                  : "Aucune inscription trouvée avec cet e-mail et cette date de naissance.",
                 "error",
               );
               return;
