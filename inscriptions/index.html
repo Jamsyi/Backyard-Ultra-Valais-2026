@@ -1,0 +1,1704 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <!-- Google tag (gtag.js) -->
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=G-9SWHYCJD28"
+    ></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+
+      gtag("config", "G-9SWHYCJD28");
+    </script>
+    <script>
+      // Prevent navbar flash by setting class before render
+      document.documentElement.classList.add("has-header-page");
+    </script>
+    <script src="../js/switches.js"></script>
+    <script src="../js/inscription-config.js"></script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Inscriptions - Backyard Ultra Valais</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:ital,wght@0,300..700;1,300..700&family=Rubik+Dirt&family=Russo+One&family=Shippori+Antique&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
+      integrity="sha512-z3gLpd7yknf1YoNbCzqRKc4qyor8gaKU1qmn+CShxbuBusANI9QpRohGBreCFkKxLhei6S9CQXFEbbKuqLg0DA=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link rel="stylesheet" href="../css/index_style.css" />
+    <link rel="stylesheet" href="../css/informations_style.css" />
+    <link rel="stylesheet" href="../css/inscriptions_style.css" />
+    <link
+      rel="shortcut icon"
+      href="../images/favicon.ico"
+      type="image/x-icon"
+    />
+  </head>
+  <body class="has-header inscriptions-page">
+    <nav class="navbar">
+      <div class="container">
+        <div class="logo">
+          <a href="/">
+            <img src="../images/buv.png" alt="logo" />
+          </a>
+        </div>
+
+        <!--Hamburger button-->
+        <button id="hamburger-button" class="hamburger-button">
+          <div class="hamburger-line"></div>
+          <div class="hamburger-line"></div>
+          <div class="hamburger-line"></div>
+        </button>
+
+        <div class="main-menu">
+          <ul>
+            <li>
+              <a href="/">Accueil</a>
+            </li>
+            <li>
+              <a href="/informations">Informations</a>
+            </li>
+            <li class="has-submenu">
+              <a
+                href="#"
+                class="parent-link"
+                aria-haspopup="true"
+                aria-expanded="false"
+                >Participants</a
+              >
+              <ul class="dropdown-menu">
+                <li><a href="/participants/spring-2025">Spring 2025</a></li>
+                <li><a href="/participants/spring-2026">Spring 2026</a></li>
+                <li><a href="/participants/autumn-2026">Autumn 2026</a></li>
+              </ul>
+            </li>
+            <li class="has-submenu">
+              <a
+                href="#"
+                class="parent-link"
+                aria-haspopup="true"
+                aria-expanded="false"
+                >Photos</a
+              >
+              <ul class="dropdown-menu">
+                <li><a href="/photos/spring-2025">Spring 2025</a></li>
+                <li><a href="/photos/spring-2026">Spring 2026</a></li>
+                <li><a href="/photos/autumn-2026">Autumn 2026</a></li>
+              </ul>
+            </li>
+            <li>
+              <a href="/about-us">Notre Equipe</a>
+            </li>
+            <li>
+              <a href="/sponsors">Partenaires</a>
+            </li>
+            <li class="social-nav">
+              <a
+                href="https://www.instagram.com/backyard.ultra.valais/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-icon"
+              >
+                <i class="fab fa-instagram"></i>
+              </a>
+              <a
+                href="https://www.facebook.com/profile.php?id=61566704801123"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-icon"
+              >
+                <i class="fab fa-facebook"></i>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Mobile menu - outside navbar to avoid transparency inheritance -->
+    <div class="mobile-menu">
+      <button class="close-menu-button">&times;</button>
+      <ul>
+        <li>
+          <a href="/">Accueil</a>
+        </li>
+        <li>
+          <a href="/informations">Informations</a>
+        </li>
+        <li class="has-submenu">
+          <a
+            href="#"
+            class="parent-link"
+            aria-haspopup="true"
+            aria-expanded="false"
+            >Participants</a
+          >
+          <ul class="dropdown-menu">
+            <li><a href="/participants/spring-2025">Spring 2025</a></li>
+            <li><a href="/participants/spring-2026">Spring 2026</a></li>
+            <li><a href="/participants/autumn-2026">Autumn 2026</a></li>
+          </ul>
+        </li>
+        <li class="has-submenu">
+          <a
+            href="#"
+            class="parent-link"
+            aria-haspopup="true"
+            aria-expanded="false"
+            >Photos</a
+          >
+          <ul class="dropdown-menu">
+            <li><a href="/photos/spring-2025">Spring 2025</a></li>
+            <li><a href="/photos/spring-2026">Spring 2026</a></li>
+            <li><a href="/photos/autumn-2026">Autumn 2026</a></li>
+          </ul>
+        </li>
+        <li>
+          <a href="/about-us">Notre Equipe</a>
+        </li>
+        <li>
+          <a href="/sponsors">Partenaires</a>
+        </li>
+        <li class="social-mobile">
+          <a
+            href="https://www.instagram.com/backyard.ultra.valais/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="social-icon"
+          >
+            <i class="fab fa-instagram"></i>
+          </a>
+          <a
+            href="https://www.facebook.com/profile.php?id=61566704801123"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="social-icon"
+          >
+            <i class="fab fa-facebook"></i>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <main class="inscriptions-fullscreen" role="main">
+      <div class="blur-shell" aria-labelledby="inscriptions-title">
+        <h1 id="inscriptions-title" class="page-head">Inscriptions</h1>
+        <p class="sub-head">Choisis ton format, puis complète le formulaire.</p>
+
+        <!-- Choix du format -->
+        <div class="formats-wrapper" aria-label="Choix du format">
+          <a
+            href="#"
+            class="inscription-format"
+            data-format-choice="true"
+            data-format="INFINITY"
+            data-img="../images/infinity-autumn.png"
+          >
+            <div class="format-content">
+              <img
+                src="../images/infinity-autumn.png"
+                alt="INFINITY"
+                class="format-logo"
+              />
+              <div class="format-choice-head">
+                <h2>
+                  INFINITY
+                  <span class="format-by">by Saillon Tourisme</span>
+                </h2>
+                <span class="status-tag">75 CHF</span>
+              </div>
+              <p>Boucle de 6,7 km chaque heure, jusqu'au dernier coureur.</p>
+              <p class="registration-closed-note" hidden>
+                Les inscriptions ouvriront prochainement.
+              </p>
+            </div>
+          </a>
+
+          <a
+            href="#"
+            class="inscription-format"
+            data-format-choice="true"
+            data-format="EXPLORER"
+            data-img="../images/explorer.png"
+          >
+            <div class="format-content">
+              <img
+                src="../images/explorer.png"
+                alt="EXPLORER"
+                class="format-logo"
+              />
+              <div class="format-choice-head">
+                <h2>
+                  EXPLORER
+                  <span class="format-by">by Le Relais du Petit Bourg</span>
+                </h2>
+                <span class="status-tag">50 CHF</span>
+              </div>
+              <p>Même règles, mais maximum 7 boucles (≈ 47 km).</p>
+              <p class="registration-closed-note" hidden>
+                Les inscriptions ouvriront prochainement.
+              </p>
+            </div>
+          </a>
+        </div>
+
+        <!-- Formulaire (affiché après choix du format) -->
+        <div class="registration-form-wrapper" hidden>
+          <button type="button" class="back-to-formats">
+            ← Changer de format
+          </button>
+          <h2 class="form-title">Inscription</h2>
+          <p class="selected-summary">
+            Format choisi : <strong class="selected-format-label"></strong>
+          </p>
+          <p
+            class="age-requirement-warning"
+            id="infinity-age-warning"
+            role="status"
+            aria-live="polite"
+            hidden
+          >
+            <strong>Avertissement :</strong> il faut avoir au moins 18 ans pour
+            participer au format INFINITY.
+          </p>
+          <form id="inscription-form" action="#" method="post" novalidate>
+            <input
+              type="hidden"
+              name="format"
+              id="selected-format-input"
+              value=""
+            />
+            <!-- Honeypot anti-spam field (leave empty) -->
+            <div
+              style="
+                position: absolute;
+                left: -10000px;
+                top: auto;
+                width: 1px;
+                height: 1px;
+                overflow: hidden;
+              "
+            >
+              <label for="hp">Ne pas remplir ce champ</label>
+              <input
+                id="hp"
+                name="website"
+                type="text"
+                tabindex="-1"
+                autocomplete="off"
+              />
+            </div>
+            <div class="form-row two-cols">
+              <div class="col">
+                <label for="prenom">Prénom *</label>
+                <input
+                  id="prenom"
+                  name="prenom"
+                  type="text"
+                  required
+                  autocomplete="given-name"
+                />
+              </div>
+              <div class="col">
+                <label for="nom">Nom *</label>
+                <input
+                  id="nom"
+                  name="nom"
+                  type="text"
+                  required
+                  autocomplete="family-name"
+                />
+              </div>
+            </div>
+            <div class="form-row two-cols">
+              <div class="col">
+                <label for="email">Email *</label>
+                <input
+                  id="email"
+                  name="email"
+                  type="email"
+                  required
+                  autocomplete="email"
+                />
+              </div>
+              <div class="col">
+                <label for="phone">Numéro de téléphone *</label>
+                <input
+                  id="phone"
+                  name="phone"
+                  type="tel"
+                  required
+                  autocomplete="tel"
+                  inputmode="tel"
+                  placeholder="ex: +41 79 123 45 67"
+                  pattern="^\+?[0-9 \-\(\)]{7,20}$"
+                  title="Format attendu: +41 79 123 45 67 ou 079 123 45 67"
+                />
+              </div>
+            </div>
+            <fieldset class="form-row">
+              <legend>Localisation</legend>
+              <div class="form-row">
+                <label for="pays">Pays (résidence) *</label>
+                <input id="pays" name="pays" type="text" required />
+              </div>
+              <div class="form-row">
+                <label for="pays_origine">
+                  Nationalité *
+                  <span class="info-tip">
+                    <button
+                      type="button"
+                      class="info-mark"
+                      aria-label="Pourquoi ce champ ?"
+                      aria-describedby="origin-country-tip"
+                    >
+                      <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+                    </button>
+                    <span
+                      id="origin-country-tip"
+                      class="tooltip-bubble"
+                      role="tooltip"
+                    >
+                      Pour les classements officiels sur le site de big's
+                      backyard ultra
+                    </span>
+                  </span>
+                </label>
+                <input
+                  id="pays_origine"
+                  name="pays_origine"
+                  type="text"
+                  required
+                />
+              </div>
+              <div class="form-row two-cols">
+                <div class="col">
+                  <label for="canton">Canton</label>
+                  <input id="canton" name="canton" type="text" />
+                </div>
+                <div class="col">
+                  <label for="commune">Commune</label>
+                  <input id="commune" name="commune" type="text" />
+                </div>
+              </div>
+            </fieldset>
+            <div class="form-row">
+              <label for="club">Club / Entreprise / Groupe (optionnel)</label>
+              <input id="club" name="club" type="text" />
+            </div>
+            <div class="form-row">
+              <label for="birthdate">Date de naissance *</label>
+              <input id="birthdate" name="birthdate" type="date" required />
+            </div>
+            <fieldset class="form-row">
+              <legend>Genre *</legend>
+              <div class="choices-inline">
+                <label
+                  ><input type="radio" name="genre" value="Homme" required />
+                  Homme</label
+                >
+                <label
+                  ><input type="radio" name="genre" value="Femme" />
+                  Femme</label
+                >
+                <label
+                  ><input type="radio" name="genre" value="Autre" />
+                  Autre</label
+                >
+              </div>
+            </fieldset>
+            <div class="form-row">
+              <label for="tshirt">
+                Taille de t-shirt (tailles unisexes) *
+              </label>
+              <select id="tshirt" name="tshirt" required>
+                <option value="" disabled selected>Choisir...</option>
+                <option value="S">S</option>
+                <option value="M">M</option>
+                <option value="L">L</option>
+                <option value="XL">XL</option>
+              </select>
+            </div>
+            <fieldset class="form-row performance-fields">
+              <legend>Records et objectifs (1 à 52 boucles)</legend>
+              <div class="form-row two-cols">
+                <div class="col">
+                  <label for="record_pers">Record Pers.</label>
+                  <input
+                    id="record_pers"
+                    name="record_pers"
+                    type="range"
+                    min="1"
+                    max="52"
+                    step="1"
+                    value="1"
+                  />
+                  <output
+                    id="record_pers_value"
+                    for="record_pers"
+                    aria-live="polite"
+                    >1 boucle</output
+                  >
+                </div>
+                <div class="col">
+                  <label for="objective_boucle">Objective Boucle</label>
+                  <input
+                    id="objective_boucle"
+                    name="objective_boucle"
+                    type="range"
+                    min="1"
+                    max="52"
+                    step="1"
+                    value="1"
+                  />
+                  <output
+                    id="objective_boucle_value"
+                    for="objective_boucle"
+                    aria-live="polite"
+                    >1 boucle</output
+                  >
+                </div>
+              </div>
+            </fieldset>
+            <fieldset class="form-row">
+              <legend>Contact d'urgence</legend>
+              <div class="form-row two-cols">
+                <div class="col">
+                  <label for="emergency_name">Nom et prénom *</label>
+                  <input
+                    id="emergency_name"
+                    name="emergency_name"
+                    type="text"
+                    required
+                  />
+                </div>
+                <div class="col">
+                  <label for="emergency_phone">Numéro de téléphone *</label>
+                  <input
+                    id="emergency_phone"
+                    name="emergency_phone"
+                    type="tel"
+                    required
+                    autocomplete="tel"
+                    inputmode="tel"
+                    placeholder="ex: +41 79 123 45 67"
+                    pattern="^\+?[0-9 \-\(\)]{7,20}$"
+                    title="Format attendu: +41 79 123 45 67 ou 079 123 45 67"
+                  />
+                </div>
+              </div>
+            </fieldset>
+            <div class="form-actions">
+              <!-- Infinity-only optional Happy Bowl: flavor choice (optional) -->
+              <div class="form-row" id="poke-bowl-box">
+                <label>Happy Bowl (optionnel) – choisis une saveur</label>
+                <p class="form-hint">
+                  <span class="bowl-price">17 CHF</span>, servi le jour de la
+                  course à Saillon.
+                </p>
+                <div class="form-row" id="poke-bowl-options">
+                  <div class="choices-inline">
+                    <label>
+                      <input type="radio" name="poke_bowl" value="Poulet" />
+                      Poulet : Riz basmati, poulet, mangue, concombre, carottes
+                      et oignon frit
+                    </label>
+                    <label>
+                      <input type="radio" name="poke_bowl" value="Saumon" />
+                      Saumon : Riz basmati, saumon, avocat, chou blanc, oignon
+                      rouge, ciboulette
+                    </label>
+                    <label>
+                      <input type="radio" name="poke_bowl" value="Végé" />
+                      Végé : Quinoa, falafel, chou rouge, radis, edamame, graine
+                      de sésame
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-row" id="donation-row">
+                <p class="donation-title">Don facultatif au GVRM</p>
+                <p class="donation-help">
+                  Ajoute un don pour les personnes touchées par la mucoviscidose.
+                  La BUV reversera 100 % de ton don au Groupement Valaisan Romand
+                  de la Mucoviscidose.
+                </p>
+                <a href="#" class="rule-link" data-open-gvrm>
+                  En savoir plus
+                </a>
+                <div
+                  class="donation-options"
+                  role="group"
+                  aria-label="Choisir le montant du don"
+                >
+                  <button
+                    class="donation-option"
+                    type="button"
+                    data-amount="5"
+                    aria-pressed="false"
+                  >
+                    5 CHF
+                  </button>
+                  <button
+                    class="donation-option"
+                    type="button"
+                    data-amount="10"
+                    aria-pressed="false"
+                  >
+                    10 CHF
+                  </button>
+                  <button
+                    class="donation-option"
+                    type="button"
+                    data-amount="20"
+                    aria-pressed="false"
+                  >
+                    20 CHF
+                  </button>
+                  <button
+                    class="donation-option"
+                    type="button"
+                    data-amount="50"
+                    aria-pressed="false"
+                  >
+                    50 CHF
+                  </button>
+                  <button
+                    class="donation-option"
+                    type="button"
+                    data-amount="100"
+                    aria-pressed="false"
+                  >
+                    100 CHF
+                  </button>
+                  <button
+                    class="donation-option"
+                    type="button"
+                    data-custom="true"
+                    aria-pressed="false"
+                  >
+                    Montant personnalisé
+                  </button>
+                </div>
+                <div class="form-row" id="donation-custom" hidden>
+                  <label for="donation_amount">Montant personnalisé (CHF)</label>
+                  <input
+                    id="donation_amount"
+                    name="donation_amount"
+                    type="number"
+                    inputmode="numeric"
+                    min="1"
+                    step="1"
+                    placeholder="Saisir un montant"
+                  />
+                </div>
+              </div>
+              <div class="form-row" style="margin-bottom: 12px">
+                <label>
+                  <input
+                    type="checkbox"
+                    id="agree-rules"
+                    name="agree_rules"
+                    required
+                  />
+                  J’accepte que le comité utilise ces informations pour organiser
+                  ma participation à l’édition 2027.
+                </label>
+              </div>
+              <!-- Upload parental authorization (shown if < 18 years) -->
+              <div class="form-row" id="parental-upload-row" hidden>
+                <label for="parental_doc"
+                  >Autorisation parentale (PDF, JPG, PNG) *</label
+                >
+                <input
+                  id="parental_doc"
+                  name="parental_doc"
+                  type="file"
+                  accept=".pdf,.jpg,.jpeg,.png"
+                />
+                <p class="form-hint">
+                  Téléchargez l'autorisation parentale signée.
+                  <a
+                    href="../Autorisation_repr%C3%A9sentant_l%C3%A9gal_EXPLORER.pdf"
+                    target="_blank"
+                    rel="noopener"
+                    >Télécharger le modèle</a
+                  >.
+                </p>
+              </div>
+              <button type="button" id="go-payment-btn" class="submit-btn">
+                Passer au paiement
+                <!-- <span class="price-tag" id="payment-price">65 CHF</span> -->
+              </button>
+              <p class="form-hint">* Champs obligatoires.</p>
+            </div>
+          </form>
+        </div>
+
+        <!-- Section Paiement (masquée au départ) -->
+        <div class="payment-section" aria-labelledby="paiement-title" hidden>
+          <button
+            type="button"
+            id="payment-back-to-formats"
+            class="back-to-formats"
+          >
+            ← Changer de format
+          </button>
+          <h2 id="paiement-title" class="form-title">Paiement</h2>
+          <div class="payment-sent-box" role="status" aria-live="polite">
+            <p class="payment-sent-title">
+              Votre inscription a bien été envoyée ✅
+            </p>
+            <p>
+              <strong
+                >⚠️ Votre inscription n’est toutefois pas encore
+                définitive.</strong
+              >
+              Elle sera validée uniquement après vérification manuelle de vos
+              informations par notre équipe. Un e-mail de confirmation finale
+              vous sera envoyé dans un délai de 24 heures.
+            </p>
+            <p>
+              Si nécessaire, des remboursements pourront bien entendu être
+              effectués.
+            </p>
+            <p>Merci beaucoup pour votre compréhension et votre patience.</p>
+          </div>
+          <div class="payment-summary">
+            <span class="summary-label">Format:</span>
+            <strong id="payment-summary-format"></strong>
+            <span class="summary-sep">•</span>
+            <span class="summary-label">Prix:</span>
+            <strong id="payment-summary-price"></strong>
+            <span>CHF</span>
+          </div>
+          <div
+            class="waitlist-note"
+            id="waitlist-note"
+            role="status"
+            aria-live="polite"
+            hidden
+          >
+            <p class="waitlist-title">
+              Votre inscription à la liste d'attente a bien été envoyée ✅
+            </p>
+            <p>
+              Vous pouvez vérifier votre emplacement dans la liste d'attente au
+              moyen du dispositif au sommet de l'onglet informations sur notre
+              site internet, en entrant votre adresse e-mail et votre date de
+              naissance :
+              <a
+                href="https://backyardultravalais.ch/informations/"
+                target="_blank"
+                rel="noopener"
+                >https://backyardultravalais.ch/informations/</a
+            </p>
+          </div>
+          <div class="payment-choices-wrapper">
+            <a
+              href="#"
+              class="inscription-format payment-choice-card"
+              data-method="twint"
+              tabindex="0"
+            >
+              <div class="format-content">
+                <img
+                  src="../images/twintlogo.png"
+                  alt="TWINT"
+                  class="format-logo"
+                />
+                <h2>TWINT</h2>
+
+                <span class="fee-tag">+1 CHF frais</span>
+              </div>
+            </a>
+            <a
+              href="#"
+              class="inscription-format payment-choice-card"
+              data-method="bank"
+              tabindex="0"
+            >
+              <div class="format-content">
+                <i
+                  class="fa-solid fa-building-columns format-logo icon"
+                  aria-hidden="true"
+                ></i>
+                <h2>Virement bancaire</h2>
+              </div>
+            </a>
+          </div>
+          <div class="payment-details-wrapper" hidden>
+            <div id="payment-details-twint" hidden>
+              <h3>Paiement TWINT</h3>
+              <div class="payment-total-highlight">
+                <span id="twint-total">0</span>
+                <span>CHF</span>
+                <span class="fee-note">(+1 CHF frais inclus)</span>
+              </div>
+              <p class="payment-extras" id="twint-extras" hidden></p>
+              <p class="payment-format">
+                <strong id="twint-format"></strong>
+              </p>
+              <div class="payment-actions">
+                <a
+                  class="submit-btn"
+                  id="twint-pay-link"
+                  href="https://go.twint.ch/1/e/tw?tw=acq.zXMzIZp8TpOTjIqBPeO4PxTBKDjflBHOH9oLJo-qPOmf0Kwo0vt3nOo4FbL_Fx0u"
+                  rel="noopener"
+                >
+                  Payer via TWINT
+                </a>
+              </div>
+            </div>
+            <div id="payment-details-bank" hidden>
+              <h3>Virement bancaire</h3>
+              <div class="payment-total-highlight">
+                <span id="bank-total">0</span>
+                <span>CHF</span>
+              </div>
+              <p class="payment-extras" id="bank-extras" hidden></p>
+              <p class="payment-format">
+                <strong id="bank-format"></strong>
+              </p>
+              <div class="bank-info-box">
+                <ul class="payment-details">
+                  <li><strong>Bénéficiaire:</strong> Backyard Ultra Valais</li>
+                  <li><strong>Adresse:</strong> 1912 Leytron</li>
+                  <li><strong>IBAN:</strong> CH06 8080 8007 9890 2427 1</li>
+                  <li><strong>SWIFT-BIC:</strong> RAIFCH22</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Règlement Modal Preview -->
+    <div class="modal-overlay" id="rules-modal" aria-hidden="true">
+      <div
+        class="modal-dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="rules-title"
+      >
+        <div class="modal-header">
+          <h3 id="rules-title">Règlement – Aperçu PDF</h3>
+          <button type="button" class="modal-close" aria-label="Fermer">
+            &times;
+          </button>
+        </div>
+        <div class="modal-body">
+          <iframe
+            src="../Règlement.pdf"
+            title="Règlement PDF"
+            frameborder="0"
+          ></iframe>
+        </div>
+      </div>
+    </div>
+
+    <!-- GVRM PDF Preview -->
+    <div class="modal-overlay" id="gvrm-modal" aria-hidden="true">
+      <div
+        class="modal-dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="gvrm-title"
+      >
+        <div class="modal-header">
+          <h3 id="gvrm-title">
+            La mucoviscidose et le GVRM – Aperçu PDF
+          </h3>
+          <button type="button" class="modal-close" aria-label="Fermer">
+            &times;
+          </button>
+        </div>
+        <div class="modal-body">
+          <iframe
+            data-src="../Qu%E2%80%99est-ce%20que%20la%20mucoviscidose%20et%20le%20GVRM.pdf"
+            title="La mucoviscidose et le GVRM PDF"
+            frameborder="0"
+          ></iframe>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Simple modal logic for règlement preview
+      (function () {
+        const openLinks = document.querySelectorAll("[data-open-rules]");
+        const modal = document.getElementById("rules-modal");
+        if (!modal) return;
+        const closeBtn = modal.querySelector(".modal-close");
+        const dialog = modal.querySelector(".modal-dialog");
+        const overlayClickToClose = (e) => {
+          if (e.target === modal) {
+            hideModal();
+          }
+        };
+        function showModal() {
+          modal.setAttribute("aria-hidden", "false");
+          document.body.style.overflow = "hidden";
+          modal.addEventListener("click", overlayClickToClose);
+          if (dialog) {
+            dialog.addEventListener("click", function dialogStop(e) {
+              e.stopPropagation();
+            });
+          }
+          // Focus the close button for accessibility
+          if (closeBtn) {
+            closeBtn.focus();
+          }
+        }
+        function hideModal() {
+          modal.setAttribute("aria-hidden", "true");
+          document.body.style.overflow = "";
+          modal.removeEventListener("click", overlayClickToClose);
+        }
+        openLinks.forEach((link) => {
+          link.addEventListener("click", (e) => {
+            e.preventDefault();
+            showModal();
+          });
+        });
+        if (closeBtn) {
+          closeBtn.addEventListener("click", (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            hideModal();
+          });
+        }
+        // Escape key to close
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") hideModal();
+        });
+      })();
+    </script>
+
+    <script>
+      // PDF preview for the GVRM information
+      (function () {
+        const openLinks = document.querySelectorAll("[data-open-gvrm]");
+        const modal = document.getElementById("gvrm-modal");
+        if (!modal) return;
+        const closeBtn = modal.querySelector(".modal-close");
+        const dialog = modal.querySelector(".modal-dialog");
+        const iframe = modal.querySelector("iframe");
+
+        function showModal() {
+          modal.setAttribute("aria-hidden", "false");
+          document.body.style.overflow = "hidden";
+          if (iframe && !iframe.getAttribute("src")) {
+            const src = iframe.getAttribute("data-src");
+            if (src) iframe.setAttribute("src", src);
+          }
+          closeBtn?.focus();
+        }
+
+        function hideModal() {
+          modal.setAttribute("aria-hidden", "true");
+          document.body.style.overflow = "";
+          iframe?.removeAttribute("src");
+        }
+
+        openLinks.forEach((link) => {
+          link.addEventListener("click", (e) => {
+            e.preventDefault();
+            showModal();
+          });
+        });
+        closeBtn?.addEventListener("click", (e) => {
+          e.preventDefault();
+          hideModal();
+        });
+        modal.addEventListener("click", (e) => {
+          if (e.target === modal) hideModal();
+        });
+        dialog?.addEventListener("click", (e) => e.stopPropagation());
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") hideModal();
+        });
+      })();
+    </script>
+
+    <!-- Footer (same as homepage) -->
+    <footer class="footer bg-black">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <a href="/">
+              <img src="../images/buv.png" alt="logo" />
+            </a>
+            <d class="copyright text-sm">
+              © Backyard Ultra Valais 2027 - Suisse<br />
+            </d>
+          </div>
+          <div>
+            <h4 class="contact-headline">Contacts</h4>
+            <b class="contact text-md">
+              <i class="fa fa-envelope"></i> backyardultravalais@gmail.com
+            </b>
+          </div>
+          <div></div>
+          <div>
+            <a
+              href="https://www.instagram.com/backyard.ultra.valais/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-icon"
+            >
+              <i class="fab fa-instagram"></i>
+            </a>
+            <a
+              href="https://www.facebook.com/profile.php?id=61566704801123"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-icon"
+            >
+              <i class="fab fa-facebook"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script>
+      (function () {
+        const formWrapper = document.querySelector(
+          ".registration-form-wrapper",
+        );
+        const formatsWrapper = document.querySelector(".formats-wrapper");
+        const paymentSection = document.querySelector(".payment-section");
+        const paymentBackBtn = document.getElementById(
+          "payment-back-to-formats",
+        );
+        const goPaymentBtn = document.getElementById("go-payment-btn");
+        const defaultGoPaymentText = goPaymentBtn
+          ? goPaymentBtn.textContent
+          : "Passer au paiement";
+        const waitlistNote = document.getElementById("waitlist-note");
+        const waitlistTitle = waitlistNote?.querySelector(".waitlist-title");
+        const paymentSummary = document.querySelector(".payment-summary");
+        const paymentSentBox = document.querySelector(".payment-sent-box");
+
+        function backToFormatsFromPayment() {
+          // Hide payment
+          if (paymentSection) {
+            paymentSection.hidden = true;
+            paymentSection.style.display = "none";
+          }
+
+          // Reuse existing "back to formats" logic (wired in main.js)
+          const formBackBtn = document.querySelector(
+            ".registration-form-wrapper .back-to-formats",
+          );
+          if (formBackBtn) {
+            formBackBtn.click();
+          }
+
+          // Ensure the format cards are actually visible again (they were forced to display:none)
+          if (formatsWrapper) {
+            formatsWrapper.hidden = false;
+            formatsWrapper.removeAttribute("hidden");
+            formatsWrapper.style.display = "grid";
+          }
+
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        paymentBackBtn?.addEventListener("click", (e) => {
+          e.preventDefault();
+          backToFormatsFromPayment();
+        });
+
+        const BOWL_FEE = 17;
+        const FORMAT_META = {
+          INFINITY: { basePrice: 75, bowlAllowed: true },
+          EXPLORER: { basePrice: 50, bowlAllowed: false },
+        };
+
+        const formatInput = document.getElementById("selected-format-input");
+        function getFormatKey() {
+          return (formatInput?.value || "").trim().toUpperCase();
+        }
+        function getFormatMeta() {
+          return (
+            FORMAT_META[getFormatKey()] || {
+              basePrice: 0,
+              bowlAllowed: false,
+            }
+          );
+        }
+        function getFormatLabel() {
+          return getFormatKey() || "";
+        }
+
+        function getDonationAmount() {
+          const donationEl = document.getElementById("donation_amount");
+          if (!donationEl) return 0;
+          const raw = String(donationEl.value || "").trim();
+          if (!raw) return 0;
+          const val = Number(raw);
+          if (!Number.isFinite(val) || val <= 0) return 0;
+          return Math.round(val);
+        }
+
+        function applyWaitlistUI_(active) {
+          if (waitlistNote) {
+            waitlistNote.hidden = !active;
+            waitlistNote.style.display = active ? "" : "none";
+          }
+          if (paymentSentBox) {
+            paymentSentBox.hidden = !!active;
+            paymentSentBox.style.display = active ? "none" : "";
+          }
+          if (paymentSummary) {
+            paymentSummary.hidden = !!active;
+            paymentSummary.style.display = active ? "none" : "";
+          }
+        }
+
+        // --- Happy Bowl UI Logic ---
+        const bowlBox = document.getElementById("poke-bowl-box");
+        const optionsRow = document.getElementById("poke-bowl-options");
+
+        if (optionsRow) {
+          const dishRadios = optionsRow.querySelectorAll(
+            'input[name="poke_bowl"]',
+          );
+          dishRadios.forEach((r) => {
+            r.addEventListener("change", updateGoPaymentPrice);
+          });
+        }
+
+        function resetBowlState() {
+          if (!bowlBox) return;
+          if (optionsRow) {
+            const dishRadios = optionsRow.querySelectorAll(
+              'input[name="poke_bowl"]',
+            );
+            dishRadios.forEach((r) => {
+              r.checked = false;
+              r.required = false;
+            });
+          }
+        }
+
+        function updateFormatDependentUI() {
+          const meta = getFormatMeta();
+          if (bowlBox) {
+            const showBowl = !!meta.bowlAllowed;
+            bowlBox.hidden = !showBowl;
+            bowlBox.style.display = showBowl ? "" : "none";
+            if (!showBowl) {
+              resetBowlState();
+            }
+          }
+          updateGoPaymentPrice();
+        }
+
+        function updateGoPaymentPrice() {
+          const meta = getFormatMeta();
+          let total = meta.basePrice;
+
+          const dishSelected = !!document.querySelector(
+            'input[name="poke_bowl"]:checked',
+          );
+          if (meta.bowlAllowed && dishSelected) total += BOWL_FEE;
+
+          total += getDonationAmount();
+
+          const priceTag = document.getElementById("payment-price");
+          if (priceTag) {
+            priceTag.textContent = total + " CHF";
+          }
+        }
+
+        function showWaitlistOnly(message) {
+          if (waitlistTitle && message) waitlistTitle.textContent = message;
+          const choiceWrapper = document.querySelector(
+            ".payment-choices-wrapper",
+          );
+          const detailsWrapper = document.querySelector(
+            ".payment-details-wrapper",
+          );
+          if (choiceWrapper) {
+            choiceWrapper.hidden = true;
+            choiceWrapper.style.display = "none";
+          }
+          if (detailsWrapper) {
+            detailsWrapper.hidden = true;
+            detailsWrapper.style.display = "none";
+          }
+          applyWaitlistUI_(true);
+        }
+
+        function initPaymentCards() {
+          const choiceWrapper = document.querySelector(
+            ".payment-choices-wrapper",
+          );
+          const detailsWrapper = document.querySelector(
+            ".payment-details-wrapper",
+          );
+          const twintDetails = document.getElementById("payment-details-twint");
+          const bankDetails = document.getElementById("payment-details-bank");
+          const cards = document.querySelectorAll(".payment-choice-card");
+
+          if (!choiceWrapper || !detailsWrapper || !cards.length) return;
+
+          // Reset view
+          detailsWrapper.hidden = true;
+          choiceWrapper.hidden = false;
+          choiceWrapper.style.display = "";
+          if (formWrapper) {
+            formWrapper.hidden = true;
+            formWrapper.style.display = "none";
+          }
+          twintDetails && (twintDetails.hidden = true);
+          bankDetails && (bankDetails.hidden = true);
+          applyWaitlistUI_(false);
+
+          function showDetails(method) {
+            choiceWrapper.hidden = true;
+            detailsWrapper.hidden = false;
+            if (formWrapper) {
+              formWrapper.hidden = true;
+              formWrapper.style.display = "none";
+            }
+            applyWaitlistUI_(false);
+
+            // Calculate final price with optionally bowl fee
+            const meta = getFormatMeta();
+            let totalBase = meta.basePrice;
+            const dishSelected = !!document.querySelector(
+              'input[name="poke_bowl"]:checked',
+            );
+            const bowlFee = meta.bowlAllowed && dishSelected ? BOWL_FEE : 0;
+
+            const donation = getDonationAmount();
+
+            const twTotalEl = document.getElementById("twint-total");
+            const bkTotalEl = document.getElementById("bank-total");
+            const twFmtEl = document.getElementById("twint-format");
+            const bkFmtEl = document.getElementById("bank-format");
+            const twExtrasEl = document.getElementById("twint-extras");
+            const bkExtrasEl = document.getElementById("bank-extras");
+
+            const feeTwint = 1;
+            const feeBank = 0;
+
+            const twTotal = Math.round(
+              totalBase + bowlFee + donation + feeTwint,
+            );
+            const bkTotal = Math.round(
+              totalBase + bowlFee + donation + feeBank,
+            );
+
+            if (twTotalEl) twTotalEl.textContent = String(twTotal);
+            if (bkTotalEl) bkTotalEl.textContent = String(bkTotal);
+
+            const fmt = getFormatLabel();
+            if (twFmtEl) twFmtEl.textContent = fmt;
+            if (bkFmtEl) bkFmtEl.textContent = fmt;
+
+            const extrasParts = [];
+            if (meta.bowlAllowed && dishSelected) {
+              const dish = (
+                document.querySelector('input[name="poke_bowl"]:checked')
+                  ?.value || ""
+              ).trim();
+              extrasParts.push(
+                `Happy Bowl${dish ? ` – ${dish}` : ""} (+17 CHF)`,
+              );
+            }
+            if (donation > 0) {
+              extrasParts.push(`Don GVRM (+${donation} CHF)`);
+            }
+            const extrasText = extrasParts.join(" • ");
+
+            if (twExtrasEl) {
+              twExtrasEl.textContent = extrasText;
+              twExtrasEl.hidden = !extrasText;
+            }
+            if (bkExtrasEl) {
+              bkExtrasEl.textContent = extrasText;
+              bkExtrasEl.hidden = !extrasText;
+            }
+
+            if (method === "twint") {
+              if (twintDetails) twintDetails.hidden = false;
+              if (bankDetails) bankDetails.hidden = true;
+
+              const twLink = document.getElementById("twint-pay-link");
+              if (twLink && !twLink.dataset.popupBound) {
+                twLink.addEventListener("click", (e) => {
+                  e.preventDefault();
+                  const url = twLink.href;
+                  const winX =
+                    typeof window.screenX === "number" ? window.screenX : 0;
+                  const winY =
+                    typeof window.screenY === "number" ? window.screenY : 0;
+                  const outerW =
+                    typeof window.outerWidth === "number"
+                      ? window.outerWidth
+                      : window.innerWidth;
+                  const popupW = Math.max(
+                    360,
+                    Math.min(520, Math.floor(window.innerWidth * 0.35)),
+                  );
+                  const popupH = Math.max(
+                    480,
+                    Math.min(720, Math.floor(window.innerHeight * 0.85)),
+                  );
+                  let left = winX + outerW - popupW - 16;
+                  let top = winY + 16;
+                  if (left < 0) left = 16;
+                  if (top < 0) top = 16;
+                  const features = `toolbar=no,location=no,status=no,menubar=no,scrollbars=yes,resizable=yes,width=${popupW},height=${popupH},left=${left},top=${top}`;
+                  const w = window.open(url, "twintPayment", features);
+                  if (w) {
+                    try {
+                      w.focus();
+                    } catch (_) {}
+                  }
+                });
+                twLink.dataset.popupBound = "1";
+              }
+            } else {
+              if (twintDetails) twintDetails.hidden = true;
+              if (bankDetails) bankDetails.hidden = false;
+            }
+
+            window.scrollTo({
+              top: detailsWrapper.offsetTop - 80,
+              behavior: "smooth",
+            });
+          }
+
+          cards.forEach((card) => {
+            const method = card.getAttribute("data-method") || "";
+            card.addEventListener("click", (e) => {
+              e.preventDefault();
+              showDetails(method);
+            });
+            card.addEventListener("keypress", (e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                showDetails(method);
+              }
+            });
+          });
+        }
+
+        function showPaymentSection(registrationStatus) {
+          if (goPaymentBtn) {
+            goPaymentBtn.disabled = false;
+            goPaymentBtn.textContent = "Passer au paiement";
+          }
+          if (formatsWrapper) {
+            formatsWrapper.hidden = true;
+            formatsWrapper.style.display = "none";
+          }
+          if (formWrapper) {
+            formWrapper.hidden = true;
+            formWrapper.style.display = "none";
+          }
+
+          paymentSection.hidden = false;
+          paymentSection.style.display = "";
+
+          const choiceWrapper = document.querySelector(
+            ".payment-choices-wrapper",
+          );
+          const detailsWrapper = document.querySelector(
+            ".payment-details-wrapper",
+          );
+          if (choiceWrapper) choiceWrapper.hidden = true;
+          if (detailsWrapper) detailsWrapper.hidden = true;
+
+          const psFmt = document.getElementById("payment-summary-format");
+          const psPrice = document.getElementById("payment-summary-price");
+          const meta = getFormatMeta();
+          let totalBase = meta.basePrice;
+          const dishSelected = !!document.querySelector(
+            'input[name="poke_bowl"]:checked',
+          );
+          if (meta.bowlAllowed && dishSelected) totalBase += BOWL_FEE;
+
+          totalBase += getDonationAmount();
+
+          if (psFmt) psFmt.textContent = getFormatLabel();
+          if (psPrice) psPrice.textContent = String(totalBase);
+
+          if (registrationStatus.waitlist) {
+            showWaitlistOnly(registrationStatus.message);
+          } else {
+            const sentTitle = paymentSentBox?.querySelector(
+              ".payment-sent-title",
+            );
+            if (sentTitle && registrationStatus.message) {
+              sentTitle.textContent = registrationStatus.message;
+            }
+            initPaymentCards();
+          }
+
+          window.scrollTo({
+            top: paymentSection.offsetTop - 80,
+            behavior: "smooth",
+          });
+        }
+
+        if (goPaymentBtn) {
+          goPaymentBtn.addEventListener("click", () => {
+            if (!getFormatKey()) {
+              alert(
+                "Veuillez d'abord choisir un format (INFINITY ou EXPLORER).",
+              );
+              // If user somehow reached the button without selecting format, show chooser
+              if (formWrapper) {
+                formWrapper.hidden = true;
+                formWrapper.style.display = "none";
+              }
+              if (formatsWrapper) {
+                formatsWrapper.hidden = false;
+                formatsWrapper.style.display = "grid";
+              }
+              window.scrollTo({ top: 0, behavior: "smooth" });
+              return;
+            }
+
+            if (
+              typeof window.isRegistrationFormatOpen !== "function" ||
+              !window.isRegistrationFormatOpen(getFormatKey())
+            ) {
+              alert(
+                window.REGISTRATION_CLOSED_MESSAGE ||
+                  "Les inscriptions ouvriront prochainement.",
+              );
+              return;
+            }
+
+            const form = document.getElementById("inscription-form");
+            if (!form.checkValidity()) {
+              form.reportValidity();
+              return;
+            }
+
+            goPaymentBtn.disabled = true;
+            goPaymentBtn.textContent = "Envoi…";
+
+            const fd = new FormData(form);
+            const payload = {};
+            for (const [k, v] of fd.entries()) {
+              if (k === "parental_doc") continue;
+              payload[k] = typeof v === "string" ? v : String(v);
+            }
+
+            // Ensure format is always present and consistent for Apps Script routing
+            // (Infinity sheet vs Explorer sheet)
+            const fmtKey = getFormatKey();
+            if (fmtKey === "INFINITY") payload.format = "Infinity";
+            if (fmtKey === "EXPLORER") payload.format = "Explorer";
+
+            // Normalize donation
+            const donation = getDonationAmount();
+            if (donation > 0) {
+              payload.donation_amount = String(donation);
+            } else {
+              delete payload.donation_amount;
+            }
+            payload["agree_rules"] = form.querySelector("#agree-rules")?.checked
+              ? "yes"
+              : "no";
+
+            const fileInput = form.querySelector("#parental_doc");
+            const file =
+              fileInput && fileInput.files && fileInput.files[0]
+                ? fileInput.files[0]
+                : null;
+
+            const url =
+              typeof window !== "undefined" &&
+              typeof window.GOOGLE_SHEETS_WEB_APP_URL_INSCRIPTION !==
+                "undefined" &&
+              window.GOOGLE_SHEETS_WEB_APP_URL_INSCRIPTION
+                ? window.GOOGLE_SHEETS_WEB_APP_URL_INSCRIPTION
+                : typeof GOOGLE_SHEETS_WEB_APP_URL !== "undefined" &&
+                    GOOGLE_SHEETS_WEB_APP_URL
+                  ? GOOGLE_SHEETS_WEB_APP_URL
+                  : "";
+
+            if (!url) {
+              if (goPaymentBtn) {
+                goPaymentBtn.disabled = false;
+                goPaymentBtn.textContent = defaultGoPaymentText;
+              }
+              window.alert(
+                "L'URL d'inscription est manquante. Votre inscription n'a pas été envoyée.",
+              );
+              return;
+            }
+
+            const createRequestId_ = () => {
+              const bytes = new Uint8Array(16);
+              window.crypto.getRandomValues(bytes);
+              return Array.from(bytes, (byte) =>
+                byte.toString(16).padStart(2, "0"),
+              ).join("");
+            };
+
+            const requestRegistrationStatus_ = (requestId) =>
+              new Promise((resolve, reject) => {
+                const callbackName =
+                  "__buvRegistrationStatus_" + requestId;
+                const script = document.createElement("script");
+                let timeoutId;
+                let settled = false;
+
+                const finish = (error, status) => {
+                  if (settled) return;
+                  settled = true;
+                  window.clearTimeout(timeoutId);
+                  delete window[callbackName];
+                  script.remove();
+                  if (error) reject(error);
+                  else resolve(status);
+                };
+
+                window[callbackName] = (status) => finish(null, status);
+                script.onerror = () =>
+                  finish(new Error("Could not retrieve registration status"));
+                timeoutId = window.setTimeout(
+                  () =>
+                    finish(new Error("Registration status request timed out")),
+                  5000,
+                );
+
+                const separator = url.includes("?") ? "&" : "?";
+                script.src =
+                  url +
+                  separator +
+                  "action=registration-status&request_id=" +
+                  encodeURIComponent(requestId) +
+                  "&callback=" +
+                  encodeURIComponent(callbackName) +
+                  "&t=" +
+                  Date.now();
+                document.head.appendChild(script);
+              });
+
+            const waitForRegistrationStatus_ = async (requestId) => {
+              const deadline = Date.now() + 30000;
+              while (Date.now() < deadline) {
+                const status = await requestRegistrationStatus_(requestId);
+                if (!status.pending) return status;
+                await new Promise((resolve) =>
+                  window.setTimeout(resolve, 500),
+                );
+              }
+              throw new Error("Timed out waiting for registration confirmation");
+            };
+
+            const sendPayload = async (pl) => {
+              let abortTimer;
+              try {
+                const requestId = createRequestId_();
+                pl.request_id = requestId;
+                const controller = new AbortController();
+                abortTimer = window.setTimeout(() => {
+                  controller.abort();
+                }, 20000);
+
+                try {
+                  await fetch(url, {
+                    method: "POST",
+                    headers: { "Content-Type": "text/plain;charset=UTF-8" },
+                    body: JSON.stringify(pl),
+                    mode: "no-cors",
+                    signal: controller.signal,
+                  });
+                } catch (error) {
+                  console.warn(
+                    "Registration POST did not return normally; checking its status",
+                    error,
+                  );
+                }
+
+                const status = await waitForRegistrationStatus_(requestId);
+                if (
+                  status.ok !== true ||
+                  typeof status.waitlist !== "boolean"
+                ) {
+                  throw new Error(
+                    status.error || "Invalid registration status response",
+                  );
+                }
+                showPaymentSection(status);
+              } catch (error) {
+                console.error("Could not confirm registration", error);
+                if (goPaymentBtn) {
+                  goPaymentBtn.disabled = false;
+                  goPaymentBtn.textContent = defaultGoPaymentText;
+                }
+                window.alert(
+                  "Impossible de confirmer votre inscription. Vérifiez que le Web App Apps Script a été redéployé avec la dernière version, puis vérifiez la feuille avant de réessayer pour éviter un doublon.",
+                );
+              } finally {
+                if (abortTimer) window.clearTimeout(abortTimer);
+              }
+            };
+
+            if (file) {
+              const reader = new FileReader();
+              reader.onload = () => {
+                try {
+                  const result = String(reader.result || "");
+                  const comma = result.indexOf(",");
+                  const base64 = comma >= 0 ? result.slice(comma + 1) : result;
+                  payload.parental_doc = {
+                    filename: file.name,
+                    contentType: file.type || "application/octet-stream",
+                    base64: base64,
+                  };
+                } catch (e) {
+                  console.warn("Lecture fichier échouée", e);
+                }
+
+                // Same cleanup as no-file flow
+                const meta = getFormatMeta();
+                if (!meta.bowlAllowed || !payload.poke_bowl) {
+                  delete payload.poke_bowl;
+                }
+                sendPayload(payload);
+              };
+              reader.onerror = () => {
+                console.warn("Impossible de lire le fichier parental_doc");
+
+                // Same cleanup as no-file flow
+                const meta = getFormatMeta();
+                if (!meta.bowlAllowed || !payload.poke_bowl) {
+                  delete payload.poke_bowl;
+                }
+                sendPayload(payload);
+              };
+              reader.readAsDataURL(file);
+            } else {
+              const meta = getFormatMeta();
+              if (!meta.bowlAllowed || !payload.poke_bowl) {
+                delete payload.poke_bowl;
+              }
+              sendPayload(payload);
+            }
+          });
+        }
+
+        // Setup initial visibility
+        paymentSection.hidden = true;
+        // Start with the format chooser visible (form hidden until selection)
+        if (formWrapper) {
+          formWrapper.hidden = true;
+          formWrapper.style.display = "none";
+        }
+        if (formatsWrapper) {
+          formatsWrapper.hidden = false;
+          formatsWrapper.style.display = "grid";
+        }
+        updateFormatDependentUI();
+
+        // Keep format-dependent UI in sync with selection (main.js sets the hidden input)
+        const formatChoiceCards = document.querySelectorAll(
+          '.inscription-format[data-format-choice="true"]',
+        );
+        formatChoiceCards.forEach((card) => {
+          card.addEventListener("click", () => {
+            setTimeout(updateFormatDependentUI, 0);
+          });
+        });
+
+        const performanceSliders = [
+          ["record_pers", "record_pers_value"],
+          ["objective_boucle", "objective_boucle_value"],
+        ];
+        performanceSliders.forEach(([sliderId, outputId]) => {
+          const slider = document.getElementById(sliderId);
+          const output = document.getElementById(outputId);
+          if (!slider || !output) return;
+
+          const updateSliderOutput = () => {
+            const value = slider.value;
+            output.textContent =
+              value + (value === "1" ? " boucle" : " boucles");
+          };
+          slider.addEventListener("input", updateSliderOutput);
+          updateSliderOutput();
+        });
+
+        const donationEl = document.getElementById("donation_amount");
+        const donationCustom = document.getElementById("donation-custom");
+        const donationOptions = document.querySelectorAll(".donation-option");
+        donationOptions.forEach((button) => {
+          button.addEventListener("click", () => {
+            const wasSelected = button.getAttribute("aria-pressed") === "true";
+            const isCustom = button.dataset.custom === "true";
+
+            donationOptions.forEach((option) =>
+              option.setAttribute("aria-pressed", "false"),
+            );
+
+            if (wasSelected) {
+              if (donationCustom) donationCustom.hidden = true;
+              if (donationEl) {
+                donationEl.required = false;
+                donationEl.value = "";
+              }
+            } else if (isCustom) {
+              button.setAttribute("aria-pressed", "true");
+              if (donationCustom) donationCustom.hidden = false;
+              if (donationEl) {
+                donationEl.required = true;
+                donationEl.value = "";
+                donationEl.focus();
+              }
+            } else {
+              button.setAttribute("aria-pressed", "true");
+              if (donationCustom) donationCustom.hidden = true;
+              if (donationEl) {
+                donationEl.required = false;
+                donationEl.value = button.dataset.amount || "";
+              }
+            }
+
+            updateGoPaymentPrice();
+          });
+        });
+        donationEl?.addEventListener("input", () => {
+          setTimeout(updateGoPaymentPrice, 0);
+        });
+
+        const backBtn = document.querySelector(".back-to-formats");
+        backBtn?.addEventListener("click", () => {
+          setTimeout(updateFormatDependentUI, 0);
+        });
+      })();
+    </script>
+  </body>
+</html>

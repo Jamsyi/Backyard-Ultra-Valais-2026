@@ -11,13 +11,13 @@
 // - OU uniquement l'ID de déploiement: AKfycb...
 window.GOOGLE_SHEETS_WEB_APP_URL_INSCRIPTION =
   window.GOOGLE_SHEETS_WEB_APP_URL_INSCRIPTION ||
-  "AKfycbwNjuiBvLmFWouZsgDyH6sR5FsQAaRcIH34P_0IzH9HiRw5rfzlUge25XZaso6oYzkcTQ";
+  "AKfycbz8-NrXKfO3RfZXbkzByzOo3LjNvET5kxce8Q4q6xS0MjMVwrOWmPef9JdiWeat4zYHkw";
 
 // Optional: Google Sheet used by the inscriptions GAS (for waitlist auto-detection)
 // Must be shared as "Accessible à tous avec le lien" for the site to read counts.
 window.GOOGLE_SHEETS_REGISTRATION_SHEET_ID =
   window.GOOGLE_SHEETS_REGISTRATION_SHEET_ID ||
-  "1ZmjHiPT54VBkTBw70IktrgPF2K7-mItSXJAo6P8eF00";
+  "1--_ObJY5VYF1OzI6mq1-qEtM1fc5q4IO7hDzo0bINXw";
 window.GOOGLE_SHEETS_REGISTRATION_SHEET_INFINITY =
   window.GOOGLE_SHEETS_REGISTRATION_SHEET_INFINITY || "Infinity";
 window.GOOGLE_SHEETS_REGISTRATION_SHEET_EXPLORER =

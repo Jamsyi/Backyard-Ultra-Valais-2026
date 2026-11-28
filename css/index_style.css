@@ -49,9 +49,9 @@
 }
 
 :root {
-  --primary-color: #c0256d;
-  --primary-color-light: #a5123e;
-  --primary-color-background: #63001e;
+  --primary-color: #852f88;
+  --primary-color-light: #6c1d70;
+  --primary-color-background: #8a2390;
   --secondary-color: #bec92b;
   --light-color: #f4f4f6;
   --dark-color: #111;
@@ -427,6 +427,28 @@ body:not(.has-header) .hamburger-button .hamburger-line {
     #ffd900 60px
     );
     */
+}
+
+.hero-video {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 63%;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1s ease;
+}
+
+.hero.video-visible .hero-video {
+  opacity: 1;
+}
+
+.hero > .container-sc {
+  position: relative;
+  z-index: 3;
 }
 
 .hero::after {

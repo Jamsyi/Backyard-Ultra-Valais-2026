@@ -19,6 +19,31 @@ if (headerElement) {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+    const hero = document.querySelector('.hero');
+    const heroVideo = hero && hero.querySelector('.hero-video');
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (hero && heroVideo && !prefersReducedMotion) {
+        const showImage = () => {
+            hero.classList.remove('video-visible');
+            heroVideo.pause();
+            if (heroVideo.readyState > 0) heroVideo.currentTime = 0;
+            window.setTimeout(showVideo, 6000);
+        };
+
+        const showVideo = () => {
+            if (heroVideo.readyState > 0) heroVideo.currentTime = 0;
+            heroVideo.play().then(() => {
+                hero.classList.add('video-visible');
+            }).catch(error => {
+                console.warn('Hero video playback failed; keeping the hero image.', error);
+            });
+        };
+
+        heroVideo.addEventListener('ended', showImage);
+        window.setTimeout(showVideo, 6000);
+    }
+
     const navbar = document.querySelector('.navbar');
     const hamburgerButton = document.querySelector('.hamburger-button');
     const mobileMenu = document.querySelector('.mobile-menu');
@@ -282,6 +307,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const formatLabelSpan = document.querySelector('.selected-format-label');
         const hiddenFormatInput = document.getElementById('selected-format-input');
         const backBtn = document.querySelector('.back-to-formats');
+        const infinityAgeWarning = document.getElementById('infinity-age-warning');
             const parentalRow = document.getElementById('parental-upload-row');
             const parentalInput = document.getElementById('parental_doc');
 
@@ -294,6 +320,9 @@ document.addEventListener('DOMContentLoaded', () => {
             formWrapper.style.display = '';
             formatLabelSpan.textContent = formatName.toUpperCase();
             hiddenFormatInput.value = formatName;
+            if (infinityAgeWarning) {
+                infinityAgeWarning.hidden = formatName.toUpperCase() !== 'INFINITY';
+            }
         }
 
         function showFormats() {
@@ -304,17 +333,31 @@ document.addEventListener('DOMContentLoaded', () => {
             soonNote && soonNote.removeAttribute('hidden');
             hiddenFormatInput.value = '';
             formatLabelSpan.textContent = '';
+            if (infinityAgeWarning) infinityAgeWarning.hidden = true;
+        }
+
+        function isRegistrationFormatOpen(formatName) {
+            return (
+                typeof window.isRegistrationFormatOpen === 'function' &&
+                window.isRegistrationFormatOpen(formatName)
+            );
         }
 
         formatCards.forEach(card => {
+            const formatName = card.getAttribute('data-format') || '';
+            const isOpen = isRegistrationFormatOpen(formatName);
+            const closedNote = card.querySelector('.registration-closed-note');
+            card.classList.toggle('format-closed', !isOpen);
+            card.setAttribute('aria-disabled', String(!isOpen));
+            if (closedNote) closedNote.hidden = isOpen;
+
             card.addEventListener('click', (e) => {
                 e.preventDefault();
                 const title = card.querySelector('h2');
                 const picked = (card.getAttribute('data-format') || (title ? title.textContent : '') || '').trim();
-                if (!picked) return;
+                if (!picked || !isRegistrationFormatOpen(picked)) return;
                 showForm(picked);
             });
-            card.removeAttribute('aria-disabled'); // allow interaction now
         });
 
         backBtn && backBtn.addEventListener('click', () => showFormats());

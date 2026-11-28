@@ -67,6 +67,22 @@
     box-shadow 0.4s ease,
     background 0.4s ease;
 }
+.inscription-format[data-format="INFINITY"] {
+  --accent: var(--primary-color);
+  border-color: var(--primary-color);
+}
+
+.inscription-format[data-format="INFINITY"] .status-tag {
+  background: var(--primary-color);
+}
+.inscription-format[data-format="INFINITY"]:hover,
+.inscription-format[data-format="INFINITY"]:focus {
+  border-color: var(--primary-color);
+  outline-color: var(--primary-color);
+  box-shadow:
+    0 14px 32px -8px rgba(0, 0, 0, 0.75),
+    0 0 0 4px var(--primary-color);
+}
 .inscription-format[aria-disabled="true"] {
   cursor: not-allowed;
 }
@@ -91,6 +107,24 @@
 .inscription-format:focus {
   outline: 3px solid var(--accent);
   outline-offset: 3px;
+}
+.inscription-format.format-closed {
+  filter: grayscale(100%);
+  opacity: 0.55;
+  border-color: #777;
+  cursor: not-allowed;
+}
+.inscription-format.format-closed:hover,
+.inscription-format.format-closed:focus {
+  transform: none;
+  box-shadow: 0 0 0 4px rgba(0, 0, 0, 0.35);
+  outline: none;
+}
+.inscription-format .registration-closed-note {
+  margin-top: 0.75rem;
+  color: #ffd166;
+  font-weight: 600;
+  opacity: 1;
 }
 .inscription-format h2 {
   font-family: "Russo One", sans-serif;
@@ -250,6 +284,15 @@ select {
   opacity: 0.85;
   font-weight: 300;
 }
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--primary-color, var(--secondary-color));
+}
+fieldset.performance-fields output {
+  color: var(--primary-color, var(--secondary-color));
+  font-weight: 700;
+  text-align: right;
+}
 input:focus,
 select:focus {
   outline: 2px solid var(--secondary-color);
@@ -308,6 +351,14 @@ fieldset.form-row {
   font-size: 0.8rem;
   opacity: 0.75;
   margin: 0.4rem 0 0.2rem;
+}
+.age-requirement-warning {
+  margin: 0.75rem 0 1rem;
+  padding: 0.75rem 1rem;
+  border-left: 4px solid #ffc107;
+  border-radius: 4px;
+  background: rgba(255, 193, 7, 0.12);
+  color: #fff;
 }
 .form-hint {
   font-size: 0.7rem;
@@ -805,7 +856,8 @@ fieldset.form-row {
     0 0 0 2px rgba(241, 132, 40, 0.12);
 }
 
-#donation-row > label {
+#donation-row > label,
+#donation-row > .donation-title {
   color: var(--primary-color);
   font-weight: 600;
 }
@@ -848,6 +900,39 @@ fieldset.form-row {
 
 #donation-row input[type="number"] {
   width: min(260px, 100%);
+}
+
+.donation-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.5rem 0;
+}
+
+#donation-row .donation-option {
+  padding: 0.55rem 0.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+  background: #161616;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+
+#donation-row .donation-option:hover,
+#donation-row .donation-option[aria-pressed="true"] {
+  border-color: var(--primary-color, var(--secondary-color));
+  background: var(--primary-color, var(--secondary-color));
+  color: #111;
+}
+
+#donation-row .donation-option:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+#donation-custom[hidden] {
+  display: none !important;
 }
 
 #parental-upload-row {
