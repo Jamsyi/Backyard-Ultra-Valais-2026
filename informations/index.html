@@ -1290,12 +1290,13 @@
                 settled = true;
                 window.clearTimeout(timeoutId);
                 delete window[callbackName];
-                script.remove();
+                if (error) script.remove();
                 if (error) reject(error);
                 else resolve(status);
               };
 
               window[callbackName] = (status) => finish(null, status);
+              script.onload = () => script.remove();
               script.onerror = () =>
                 finish(new Error("Could not retrieve waitlist status"));
               timeoutId = window.setTimeout(
