@@ -1,14 +1,4 @@
-// Inscriptions (Infinity/Explorer) – Google Apps Script Web App URL
-//
-// 1) Déploie `gas/inscription.gs` en Web App (Execute as: Me, Access: Anyone)
-// 2) Colle l'URL de déploiement ici.
-//
-// Exemple:
-// window.GOOGLE_SHEETS_WEB_APP_URL_INSCRIPTION = 'https://script.google.com/macros/s/XXX/exec';
 
-// Tu peux mettre soit:
-// - l'URL complète (recommandé): https://script.google.com/macros/s/XXX/exec
-// - OU uniquement l'ID de déploiement: AKfycb...
 window.GOOGLE_SHEETS_WEB_APP_URL_INSCRIPTION =
   window.GOOGLE_SHEETS_WEB_APP_URL_INSCRIPTION ||
   "AKfycbz8-NrXKfO3RfZXbkzByzOo3LjNvET5kxce8Q4q6xS0MjMVwrOWmPef9JdiWeat4zYHkw";
