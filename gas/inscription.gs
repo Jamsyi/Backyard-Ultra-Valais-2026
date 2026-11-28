@@ -70,12 +70,16 @@ const REG_OBJECTIVE_BOUCLE_COLUMN = 24;
 // ===========================
 
 function doPost(e) {
+  const fields = parseIncomingFields_(e);
+  if (safe_(fields.action) === "waitlist-check") {
+    return handleWaitlistCheck_(fields);
+  }
+
   const lock = LockService.getScriptLock();
   let lockAcquired = false;
   let requestId = "";
 
   try {
-    const fields = parseIncomingFields_(e);
     requestId = safe_(fields.request_id);
     lock.waitLock(30000);
     lockAcquired = true;
@@ -264,6 +268,177 @@ function doPost(e) {
     });
   } finally {
     if (lockAcquired) lock.releaseLock();
+  }
+}
+
+function handleWaitlistCheck_(fields) {
+  const requestId = safe_(fields.request_id);
+  const email = safe_(fields.email).trim().toLowerCase();
+  const birthdate = normalizeRegistrationDate_(fields.birthdate);
+
+  if (
+    !/^[a-f0-9]{32}$/i.test(requestId) ||
+    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
+    !birthdate
+  ) {
+    return json_({ ok: false, error: "Invalid waitlist check request" });
+  }
+
+  try {
+    return registrationResponse_(requestId, findWaitlistEntry_(email, birthdate));
+  } catch (err) {
+    console.error("Could not check waitlist", err);
+    return registrationResponse_(requestId, {
+      ok: false,
+      error: "Could not check waitlist",
+    });
+  }
+}
+
+function findWaitlistEntry_(email, birthdate) {
+  let confirmedEntry = null;
+  const waitlistSheetNames = [
+    { formatKey: "INFINITY", waitlist: REG_WAITLIST_SHEETS.INFINITY },
+    { formatKey: "EXPLORER", waitlist: REG_WAITLIST_SHEETS.EXPLORER },
+  ];
+  const spreadsheet = SpreadsheetApp.openById(REG_SHEET_ID);
+
+  for (const format of waitlistSheetNames) {
+    const mainSheet = spreadsheet.getSheetByName(REG_SHEETS[format.formatKey]);
+    const sources = [
+      {
+        sheet: spreadsheet.getSheetByName(format.waitlist),
+        isWaitlist: true,
+        sourceOrder: 0,
+      },
+      { sheet: mainSheet, isWaitlist: false, sourceOrder: 1 },
+    ];
+    const entries = [];
+    const uniqueEntries = new Map();
+
+    sources.forEach((source) => {
+      if (!source.sheet || source.sheet.getLastRow() <= 1) return;
+      const rows = source.sheet
+        .getRange(2, 1, source.sheet.getLastRow() - 1, 10)
+        .getValues();
+
+      rows.forEach((row, index) => {
+        if (!source.isWaitlist && safe_(row[0]).trim()) return;
+        if (!row.some((value) => safe_(value).trim())) return;
+
+        const rowEmail = safe_(row[7]).trim().toLowerCase();
+        const rowBirthdate = normalizeRegistrationDate_(row[5]);
+        const key =
+          rowEmail && rowBirthdate ? rowEmail + "|" + rowBirthdate : "";
+        const submitted = registrationTimestamp_(row[9]);
+        const existing = key ? uniqueEntries.get(key) : null;
+        if (existing && existing.sourceOrder !== source.sourceOrder) {
+          if (existing.submitted === null && submitted !== null) {
+            existing.submitted = submitted;
+          }
+          return;
+        }
+
+        const entry = {
+          email: rowEmail,
+          birthdate: rowBirthdate,
+          submitted: submitted,
+          rowIndex: index,
+          sourceOrder: source.sourceOrder,
+        };
+        if (key && !existing) uniqueEntries.set(key, entry);
+        entries.push(entry);
+      });
+    });
+
+    entries.sort(
+      (a, b) =>
+        a.sourceOrder - b.sourceOrder || a.rowIndex - b.rowIndex,
+    );
+
+    const position = entries.findIndex(
+      (entry) => entry.email === email && entry.birthdate === birthdate,
+    );
+    if (position >= 0) {
+      return {
+        ok: true,
+        found: true,
+        isWaitlist: true,
+        formatKey: format.formatKey,
+        position: position + 1,
+        total: entries.length,
+        registrationDatetime:
+          entries[position].submitted === null
+            ? null
+            : new Date(entries[position].submitted).toISOString(),
+      };
+    }
+
+    if (mainSheet && mainSheet.getLastRow() > 1) {
+      const rows = mainSheet
+        .getRange(2, 1, mainSheet.getLastRow() - 1, 10)
+        .getValues();
+      if (
+        rows.some(
+          (row) =>
+            safe_(row[0]).trim() &&
+            safe_(row[7]).trim().toLowerCase() === email &&
+            normalizeRegistrationDate_(row[5]) === birthdate,
+        )
+      ) {
+        confirmedEntry = { formatKey: format.formatKey };
+      }
+    }
+  }
+
+  return confirmedEntry
+    ? { ok: true, found: true, isWaitlist: false }
+    : { ok: true, found: false };
+}
+
+function normalizeRegistrationDate_(value) {
+  if (value instanceof Date && !Number.isNaN(value.getTime())) {
+    return Utilities.formatDate(
+      value,
+      Session.getScriptTimeZone(),
+      "yyyy-MM-dd",
+    );
+  }
+
+  const raw = safe_(value).trim();
+  if (/^\d{4}-\d{2}-\d{2}$/.test(raw)) return raw;
+
+  const swissDate = raw.match(/^(\d{1,2})[./-](\d{1,2})[./-](\d{4})$/);
+  if (swissDate) {
+    return (
+      swissDate[3] +
+      "-" +
+      String(swissDate[2]).padStart(2, "0") +
+      "-" +
+      String(swissDate[1]).padStart(2, "0")
+    );
+  }
+  return "";
+}
+
+function registrationTimestamp_(value) {
+  if (value instanceof Date && !Number.isNaN(value.getTime())) {
+    return value.getTime();
+  }
+
+  const raw = safe_(value).trim();
+  const match = raw.match(
+    /^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2}):(\d{2})$/,
+  );
+  if (!match) return null;
+  try {
+    return Utilities.parseDate(
+      raw,
+      Session.getScriptTimeZone(),
+      "yyyy-MM-dd HH:mm:ss",
+    ).getTime();
+  } catch (err) {
+    return null;
   }
 }
 

@@ -1016,8 +1016,8 @@
         const submitBtn = document.getElementById("waitlist-submit");
         if (!form || !emailEl || !birthEl || !resultEl) return;
 
-        const SHEET_ID = String(
-          window.GOOGLE_SHEETS_REGISTRATION_SHEET_ID || "",
+        const WEB_APP_URL = String(
+          window.GOOGLE_SHEETS_WEB_APP_URL_INSCRIPTION || "",
         ).trim();
         const SHEETS = {
           INFINITY: String(
@@ -1254,95 +1254,80 @@
         }
 
         async function findEntry(email, birthdate) {
-          const targets = ["INFINITY", "EXPLORER"];
-          let hasReadableSheet = false;
-          for (const key of targets) {
-            const fetched = await fetchSheetRows(key);
-            if (!fetched) continue;
-            hasReadableSheet = true;
-            const waitlist = [];
-            let confirmedEntry = null;
+          if (!WEB_APP_URL) throw new Error("Missing registration endpoint");
 
-            for (const source of fetched) {
-              const rows = source.rows || [];
-              for (let i = 0; i < rows.length; i++) {
-                const row = rows[i];
-                const bib = getBib(getCell(row, 0));
-                const bd = parseGvizDateCell(getCell(row, 1));
-                const em = normalizeEmail(
-                  getCell(row, 2)?.v || getCell(row, 2)?.f,
-                );
-                const submitted = parseSubmittedAt(getCell(row, 3));
-                const isWaitlistRow = source.isAttente || !bib;
+          const bytes = new Uint8Array(16);
+          window.crypto.getRandomValues(bytes);
+          const requestId = Array.from(bytes, (byte) =>
+            byte.toString(16).padStart(2, "0"),
+          ).join("");
 
-                if (isWaitlistRow && em && bd) {
-                  waitlist.push({
-                    em,
-                    bd,
-                    submitted,
-                    rowIndex: i,
-                    sourceOrder: source.sourceOrder,
-                  });
-                }
-
-                if (em !== email || bd !== birthdate) continue;
-                if (isWaitlistRow) {
-                  continue;
-                }
-
-                confirmedEntry = {
-                  formatKey: key,
-                  bib,
-                };
-              }
-            }
-
-            const uniqueWaitlist = new Map();
-            waitlist.forEach((entry) => {
-              const entryKey = entry.em + "|" + entry.bd;
-              if (!uniqueWaitlist.has(entryKey)) {
-                uniqueWaitlist.set(entryKey, entry);
-              }
+          try {
+            await fetch(WEB_APP_URL, {
+              method: "POST",
+              headers: { "Content-Type": "text/plain;charset=UTF-8" },
+              body: JSON.stringify({
+                action: "waitlist-check",
+                request_id: requestId,
+                email: email,
+                birthdate: birthdate,
+              }),
+              mode: "no-cors",
             });
-            const sortedWaitlist = Array.from(uniqueWaitlist.values()).sort(
-              (a, b) => {
-                const ta = a.submitted ? a.submitted.getTime() : Infinity;
-                const tb = b.submitted ? b.submitted.getTime() : Infinity;
-                if (ta !== tb) return ta - tb;
-                if (a.sourceOrder !== b.sourceOrder) {
-                  return a.sourceOrder - b.sourceOrder;
-                }
-                return a.rowIndex - b.rowIndex;
-              },
-            );
-            const waitlistIndex = sortedWaitlist.findIndex(
-              (entry) => entry.em === email && entry.bd === birthdate,
-            );
-            if (waitlistIndex >= 0) {
-              const registrationSubmitted = sortedWaitlist[waitlistIndex].submitted;
-              return {
-                found: true,
-                formatKey: key,
-                isWaitlist: true,
-                position: waitlistIndex + 1,
-                total: sortedWaitlist.length,
-                registrationDatetime: registrationSubmitted
-                  ? registrationSubmitted.toISOString()
-                  : null,
-              };
-            }
-
-            if (confirmedEntry) {
-              return {
-                found: true,
-                formatKey: key,
-                isWaitlist: false,
-                bib: confirmedEntry.bib,
-              };
-            }
+          } catch (error) {
+            console.warn("Waitlist check POST did not return normally", error);
           }
 
-          return { found: false, unavailable: !hasReadableSheet };
+          const requestStatus = () =>
+            new Promise((resolve, reject) => {
+              const callbackName = "__buvWaitlistStatus_" + requestId;
+              const script = document.createElement("script");
+              let timeoutId;
+              let settled = false;
+
+              const finish = (error, status) => {
+                if (settled) return;
+                settled = true;
+                window.clearTimeout(timeoutId);
+                delete window[callbackName];
+                script.remove();
+                if (error) reject(error);
+                else resolve(status);
+              };
+
+              window[callbackName] = (status) => finish(null, status);
+              script.onerror = () =>
+                finish(new Error("Could not retrieve waitlist status"));
+              timeoutId = window.setTimeout(
+                () => finish(new Error("Waitlist check timed out")),
+                5000,
+              );
+
+              const separator = WEB_APP_URL.includes("?") ? "&" : "?";
+              script.src =
+                WEB_APP_URL +
+                separator +
+                "action=registration-status&request_id=" +
+                encodeURIComponent(requestId) +
+                "&callback=" +
+                encodeURIComponent(callbackName) +
+                "&t=" +
+                Date.now();
+              document.head.appendChild(script);
+            });
+
+          const deadline = Date.now() + 30000;
+          while (Date.now() < deadline) {
+            const status = await requestStatus();
+            if (!status.pending) {
+              if (status.ok !== true) {
+                throw new Error(status.error || "Waitlist check failed");
+              }
+              return status;
+            }
+            await new Promise((resolve) => window.setTimeout(resolve, 500));
+          }
+          throw new Error("Waitlist check timed out");
         }
 
         form.addEventListener("submit", async (e) => {
@@ -1358,7 +1343,7 @@
             );
             return;
           }
-          if (!SHEET_ID) {
+          if (!WEB_APP_URL) {
             setResult("Vérification indisponible pour l'instant.", "error");
             return;
           }
@@ -1371,11 +1356,16 @@
 
           try {
             const res = await findEntry(email, birthdate);
+            if (res.ok !== true) {
+              setResult(
+                "Vérification indisponible pour le moment. Réessaie plus tard.",
+                "error",
+              );
+              return;
+            }
             if (!res.found) {
               setResult(
-                res.unavailable
-                  ? "Vérification indisponible pour le moment. Réessaie plus tard."
-                  : "Aucune inscription trouvée avec cet e-mail et cette date de naissance.",
+                "Aucune inscription trouvée avec cet e-mail et cette date de naissance.",
                 "error",
               );
               return;
