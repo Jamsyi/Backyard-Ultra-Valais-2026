@@ -349,7 +349,12 @@ document.addEventListener('DOMContentLoaded', () => {
             const closedNote = card.querySelector('.registration-closed-note');
             card.classList.toggle('format-closed', !isOpen);
             card.setAttribute('aria-disabled', String(!isOpen));
-            if (closedNote) closedNote.hidden = isOpen;
+            if (closedNote) {
+                if (typeof window.getRegistrationClosedMessage === 'function') {
+                    closedNote.textContent = window.getRegistrationClosedMessage(formatName);
+                }
+                closedNote.hidden = isOpen;
+            }
 
             card.addEventListener('click', (e) => {
                 e.preventDefault();

@@ -20,7 +20,7 @@
       document.documentElement.classList.add("has-header-page");
     </script>
     <!-- Update the cache key when js/switches.js changes. -->
-    <script src="../js/switches.js?v=71ecd0fb"></script>
+    <script src="../js/switches.js?v=6a001664"></script>
     <script src="../js/inscription-config.js"></script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -1392,8 +1392,10 @@
               !window.isRegistrationFormatOpen(getFormatKey())
             ) {
               alert(
-                window.REGISTRATION_CLOSED_MESSAGE ||
-                  "Les inscriptions ouvriront prochainement.",
+                typeof window.getRegistrationClosedMessage === "function"
+                  ? window.getRegistrationClosedMessage(getFormatKey())
+                  : window.REGISTRATION_CLOSED_MESSAGE ||
+                    "Les inscriptions ouvriront prochainement.",
               );
               return;
             }

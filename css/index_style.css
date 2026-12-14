@@ -597,7 +597,19 @@ body:not(.has-header) .hamburger-button .hamburger-line {
   text-decoration: none;
   text-align: center;
   font-family: inherit;
+  line-height: 1.2;
   margin: 0;
+}
+.hero-actions .gvrm-cta-button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  padding: calc(30px - 0.275em) 30px;
+}
+.gvrm-cta-cause {
+  font-size: 0.75em;
 }
 .hero-actions .gvrm-cta-button {
   background-color: rgba(0, 0, 0, 0.75);
@@ -703,6 +715,9 @@ body:not(.has-header) .hamburger-button .hamburger-line {
   .inscription-btn {
     font-size: 1rem;
     padding: 11px 16px;
+  }
+  .hero-actions .gvrm-cta-button {
+    padding: calc(11px - 0.275em) 16px;
   }
 }
 
