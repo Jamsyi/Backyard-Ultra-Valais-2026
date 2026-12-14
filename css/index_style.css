@@ -607,12 +607,10 @@ body:not(.has-header) .hamburger-button .hamburger-line {
   justify-content: center;
   line-height: 1;
   padding: calc(30px - 0.275em) 30px;
+  background-color: rgba(0, 0, 0, 0.75);
 }
 .gvrm-cta-cause {
   font-size: 0.75em;
-}
-.hero-actions .gvrm-cta-button {
-  background-color: rgba(0, 0, 0, 0.75);
 }
 .hero-actions .gvrm-cta-button:hover {
   background-color: rgba(0, 0, 0, 0.9);
