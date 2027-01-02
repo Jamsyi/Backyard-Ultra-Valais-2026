@@ -1,8 +1,8 @@
 window.REGISTRATIONS_OPEN = true;
 window.INFINITY_REGISTRATIONS_OPEN = false;
-window.EXPLORER_REGISTRATIONS_OPEN = true;
+window.EXPLORER_REGISTRATIONS_OPEN = false;
 window.INFINITY_REGISTRATIONS_FINISHED = true;
-window.EXPLORER_REGISTRATIONS_FINISHED = false;
+window.EXPLORER_REGISTRATIONS_FINISHED = true;
 
 window.REGISTRATION_CLOSED_MESSAGE =
   "Les inscriptions ouvriront prochainement.";
